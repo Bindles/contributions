@@ -330,7 +330,7 @@ do not fix a reported issue.
 | laravel/rust #186 | no checks reported | — | — |
 | laravel/rust #187 | no checks reported | — | — |
 | laravel/rust #188 | no checks reported | — | — |
-| Byron/dua-cli #455 | 2 (2 in progress) | 0 | 0 |
+| Byron/dua-cli #455 | 0 (4 pending) | 0 | 0 |
 | jpechaves/steam_api #197 | 1 (GitGuardian) | 0 | 0 |
 | jpechaves/steam_api #198 | 1 (GitGuardian) | 0 | 0 |
 | jpechaves/steam_api #199 | 1 (GitGuardian) | 0 | 0 |
@@ -390,7 +390,9 @@ gem build steam_api_client.gemspec
   repository, so a maintainer may need to approve the workflow run.
 - laravel/rust #189 was closed as a repeat of closed PR #177 and #152.
 - laravel/rust #183 was closed as a duplicate of open PR #182.
-- dua-cli #455 has four checks. The two macOS jobs pass; `build-and-test` and
-  `Windows (nightly)` were in progress when this record was updated.
+- dua-cli #455 has four checks, all pending when this record was updated:
+  `build-and-test`, `build-and-test-on-macos`,
+  `build-and-test-macos-fallback` and `Windows (nightly)`. This is the first
+  contribution from this account to that repository.
 - steam_api #197 and #198 show only the GitGuardian check. The project CI may
   need approval for a new contributor.
