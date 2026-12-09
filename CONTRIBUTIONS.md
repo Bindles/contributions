@@ -33,8 +33,11 @@ Rules used for all work:
 | [184](https://github.com/laravel/rust/pull/184) | laravel/rust | — | Handle missing Rust tools in the docs-path helper | `4f7e18f` | 1 file, +10/−1 |
 | [185](https://github.com/laravel/rust/pull/185) | laravel/rust | — | Assert the welcome page component and version value | `1c3339c` | 1 file, +6/−1 |
 | [186](https://github.com/laravel/rust/pull/186) | laravel/rust | — | Return Inertia forms to their page when the session expires | `5c27e10` | 1 file, +15/−0 |
+| [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `be505f8` | 1 file, +10/−0 |
+| [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `b0d404c` | 1 file, +1/−0 |
+| [189](https://github.com/laravel/rust/pull/189) | laravel/rust | — | List the local requirements in the README | `0d53704` | 1 file, +9/−0 |
 
-All twelve are open, mergeable, non-draft, and have one commit each. None has a
+All fifteen are open, mergeable, non-draft, and have one commit each. None has a
 review or a comment yet.
 
 ## Pull request details
@@ -195,6 +198,40 @@ and `cargo fmt --check` pass with Rust 1.99.0. The renderer is compile-checked
 only: this machine has no PostgreSQL server, and the test client marks requests
 same-origin, so a CSRF failure cannot occur in tests. CI runs the suite.
 
+### laravel/rust #187
+
+Branch `bindles/error-page-test`.
+
+`src/routes/web.rs` ends with a 404 fallback, and `HandleInertiaRequests`
+returns the `Error` component, so the skeleton renders an Inertia error page for
+missing URLs. No test covered that path. The new `tests/errors.rs` requests a
+missing path and asserts the `404` status, an Inertia page and the `Error`
+component.
+
+Check: `cargo check --all-targets` and `cargo fmt --check` pass. The test needs
+PostgreSQL, so CI runs it.
+
+### laravel/rust #188
+
+Branch `bindles/testing-skill-csrf`.
+
+The test client sends `Sec-Fetch-Site: same-origin`, so CSRF checks pass by
+default and the testing skill did not say how to make one fail. The skill now
+lists the `cross-site` header and the `403` response with the
+`X-CSRF-Error: token-mismatch` header, matching the 0.3.0 testing guide.
+
+Check: documentation only; no build step.
+
+### laravel/rust #189
+
+Branch `bindles/readme-requirements`.
+
+The README listed features but not the tools a user needs before the first
+build. A Requirements section now lists Rust 1.99, Node.js 22.18 or newer and
+PostgreSQL, with a link to the installation guide.
+
+Check: documentation only; no build step.
+
 ## Closed pull requests
 
 | # | Repository | Reason |
@@ -235,6 +272,9 @@ do not fix a reported issue.
 | laravel/rust #184 | no checks reported | — | — |
 | laravel/rust #185 | no checks reported | — | — |
 | laravel/rust #186 | no checks reported | — | — |
+| laravel/rust #187 | no checks reported | — | — |
+| laravel/rust #188 | no checks reported | — | — |
+| laravel/rust #189 | no checks reported | — | — |
 
 The semver failure is the Rust 1.68 job: `serde_core 1.0.230` needs Rust 1.71.
 That dependency issue is not caused by this change.
@@ -244,7 +284,7 @@ pull requests. The `check-docs` job passes.
 
 ## Repository state
 
-All branches listed above are pushed to their forks. For all twelve pull
+All branches listed above are pushed to their forks. For all fifteen pull
 requests, local HEAD equals the fork branch and the pull request head.
 
 All working trees are clean. No uncommitted change remains.
@@ -285,7 +325,7 @@ bundle exec ruby -Itest test/test_new_command.rb
   a local build on Rust 1.97.1.
 - Terminal-table #150 has no checks reported yet, so the workflow has not run
   on the branch.
-- The three open laravel/rust pull requests (#184 to #186) have no checks
+- The six open laravel/rust pull requests (#184 to #189) have no checks
   reported yet. This is the first contribution from this account to that
   repository, so a maintainer may need to approve the workflow run.
 - laravel/rust #183 was closed as a duplicate of open PR #182.
