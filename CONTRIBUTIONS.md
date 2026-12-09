@@ -6,7 +6,7 @@ GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
 This file records every contribution made by Bindles: the open pull
-requests, the closed duplicate, the branches kept without a pull request, the
+requests, the closed pull requests, the branches kept without a pull request, the
 checks that were run, and the items still open.
 
 Rules used for all work:
@@ -14,6 +14,7 @@ Rules used for all work:
 - One issue per branch and per pull request.
 - A fix comes with a test, unless the change is documentation only.
 - No pull request is opened for an issue that already has an open pull request.
+- A change that a closed pull request already made is not opened again unless a maintainer asks.
 - Commits use `Bindles <bindles2@gmail.com>` and no AI attribution.
 - Every pull request body is checked against the final diff.
 
