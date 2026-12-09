@@ -5,7 +5,7 @@ Last checked: 2026-12-09
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
-This file records every contribution made from this workspace: the open pull
+This file records every contribution made by Bindles: the open pull
 requests, the closed duplicate, the branches kept without a pull request, the
 checks that were run, and the items still open.
 
@@ -150,7 +150,7 @@ non-ASCII hex input and covered both the short and long forms.
 
 | Branch | Repository | Head | Base | Content |
 |---|---|---|---|---|
-| `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master` | Documentation pass, work journal, docs test, stats fix |
+| `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
 | `bindles/terminal-table-polish` | tj/terminal-table fork | `a123521` | upstream `master`, 4 commits | Packaging, equality result, stale-row invalidation, docs, specs; 13 files, +151/−62 |
 | `bindles/walkdir-polish` | BurntSushi/walkdir fork | `5798a00` | `c9b5568`, 3 commits | Docs, error messages, dead 2.x sources, clippy fixes; 16 files, +222/−1583 |
 | `bindles/heck-number-casing` | BurntSushi/heck fork | `4b55c69` | — | Regression coverage only |
@@ -159,11 +159,6 @@ non-ASCII hex input and covered both the short and long forms.
 
 The three coverage-only branches were kept back on purpose: they add tests but
 do not fix a reported issue.
-
-The xsv branch has no pull request because upstream is unmaintained. It holds a
-full README rewrite, `BLOG.md`, a test that keeps README examples and `--help`
-text in step with the code, and a stats correction with its test. `cargo test`
-passes 451 tests.
 
 ## Continuous integration
 
