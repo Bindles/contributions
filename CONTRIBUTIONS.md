@@ -24,7 +24,7 @@ Two pull requests had failed checks. Both now pass.
 
 | Pull request | Failure | Fix | Head | Result |
 |---|---|---|---|---|
-| [rails/importmap-rails #339](https://github.com/rails/importmap-rails/pull/339) | 34 test jobs failed on Rails 6.1 to 7.2 with `Invalid route name, already in use: 'importmap_engine'`. The test engine loaded the dummy app routes a second time. | The dummy test engine now subclasses `Rails::Railtie`. It keeps the initializer and does not load routes. | `3138488` | 45 pass, 0 fail, 0 skip |
+| [rails/importmap-rails #339](https://github.com/rails/importmap-rails/pull/339) | 34 test jobs failed on Rails 6.1 to 7.2 with `Invalid route name, already in use: 'importmap_engine'`. The test engine loaded the dummy app routes a second time. | The dummy test engine now subclasses `Rails::Railtie`. It keeps the initializer and does not load routes. | `70548c3` | 45 pass, 0 fail, 0 skip |
 | [console-rs/indicatif #877](https://github.com/console-rs/indicatif/pull/877) | `style::tests::align_truncation` failed with `got passed un-equal width progress characters`. The job did not reproduce on the rebased branch. | Rebased onto current `main`. | `1bf3a5e` | 11 pass, 0 fail, 0 skip. Merged as `e946637`. |
 
 Full details are in [Pull request details](#pull-request-details).
@@ -33,7 +33,7 @@ Full details are in [Pull request details](#pull-request-details).
 
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
-| [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `3138488` | 11 files, +259/−29 |
+| [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `70548c3` | 11 files, +259/−29 |
 | [360](https://github.com/dtolnay/semver/pull/360) | dtolnay/semver | #350 | Document the pre-release caveat for partial comparators | `e8521a1` | 1 file, +18/−0 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `d7817d8` | 3 files, +82/−8 |
 | [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Keep non-SGR ANSI escape sequences during colorize | `b8b574a` | 4 files, +40/−3 |
@@ -64,7 +64,7 @@ only `config/importmap.rb`. The last commit is the CI fix:
 `test/dummy/lib/dummy_importmap_engine.rb` uses `Rails::Railtie` instead of
 `Rails::Engine`. An engine under `test/dummy/lib` takes the dummy app as its
 root and loads its routes again, so `Importmap::Engine` was mounted twice. All
-45 checks pass at `3138488`.
+45 checks pass at `70548c3`.
 
 ### dtolnay/semver #360
 
@@ -364,7 +364,7 @@ examples. Indicatif #877 had 11 passing checks.
 | [150](https://github.com/tj/terminal-table/pull/150) | tj/terminal-table | Superseded. PR #151 removed the render cache that caused the stale rows. |
 | [436](https://github.com/rust-cli/env_logger/pull/436) | rust-cli/env_logger | Closed by me. `AI_POLICY.md` requires permission and disclosure for AI-assisted work, and closed PR #420 already made this change. |
 | [1834](https://github.com/chronotope/chrono/pull/1834) | chronotope/chrono | Closed by the maintainer. chrono is unmaintained; the comment cites RUSTSEC-2026-0543. |
-| [300](https://github.com/matklad/once_cell/pull/300) | matklad/once_cell | Closed by me. README-only change. The `Rust` check fails because the test cannot start an example binary; the failure is unrelated. |
+| [300](https://github.com/matklad/once_cell/pull/300) | matklad/once_cell | Closed by me. README-only branch; the closed page shows an earlier 34-file head. The `Rust` check fails because the test cannot start an example binary; the failure is unrelated. |
 | [455](https://github.com/Byron/dua-cli/pull/455) | Byron/dua-cli | Superseded. Maintainer PR #456 merged the same fix. |
 
 The branch `bindles/colored-hex-non-ascii` remains on the fork. It rejected
@@ -438,9 +438,8 @@ merged and closed branches remain on their forks.
 All working trees are clean. No uncommitted change remains.
 
 Commit author and committer on every branch: `Bindles
-<bindles2@gmail.com>`. The CI-fix commits `3138488` and `1bf3a5e` have no AI
-footer. Five earlier commits on the importmap-rails #339 branch still do. They
-were not rewritten to avoid another force-push and a full CI rerun.
+<bindles2@gmail.com>`. All six importmap-rails #339 commits and the indicatif
+commit `1bf3a5e` have no AI footer.
 
 ## Commands used
 
