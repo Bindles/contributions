@@ -79,7 +79,8 @@ Check: `cargo test` passes 34 tests; `cargo test --doc` passes 5 doctests.
 ### matklad/once_cell #300
 
 Branch `docs/no-std-readme`. Closed on 2026-12-09; the pull request was not
-merged.
+merged. GitHub keeps the closed page at an earlier head, so its diff still
+shows 34 files. The branch is restored to the README-only change.
 
 The README did not say that the crate supports `no_std`. The change adds that
 section.
