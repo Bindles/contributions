@@ -36,8 +36,12 @@ Rules used for all work:
 | [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `9f81472` | 1 file, +11/−0 |
 | [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `0b9b735` | 1 file, +1/−0 |
 | [155](https://github.com/tj/terminal-table/pull/155) | tj/terminal-table | — | Return false from `Table#==` for non-table objects | `677a356` | 2 files, +6/−0 |
+| [436](https://github.com/rust-cli/env_logger/pull/436) | rust-cli/env_logger | #419 | Escape control bytes when the `color` feature is off | `3938339` | 1 file, +54/−0 |
+| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec description, duplicate metadata and push host | `61d4854` | 2 files, +8/−3 |
+| [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `ad4f8bc` | 2 files, +44/−6 |
+| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Skip git updates during a release dry run | `3416143` | 2 files, +18/−2 |
 
-All fourteen are open, mergeable, non-draft, and have one commit each.
+All eighteen are open, mergeable, non-draft, and have one commit each.
 
 ## Pull request details
 
@@ -220,6 +224,60 @@ returns a `303` instead for `X-Inertia` requests.
 
 Check: documentation only; no build step.
 
+### rust-cli/env_logger #436
+
+Branch `bindles/sanitize-without-color`.
+
+Without the `color` feature, log records were written unchanged, so ANSI
+escapes and other control bytes reached the terminal. The change escapes C0
+bytes and DEL as a visible `\xNN` sequence in the buffer writer,
+keeping newline and tab, for every target. Three unit tests cover ANSI input,
+CR/NUL/DEL, and printable UTF-8.
+
+Check: `cargo test --no-default-features` gives 30 tests and 1 doctest, 0
+failures; `cargo test` (default features) gives 19 + 30 tests and the doctests,
+0 failures; `cargo fmt --check` is clean; `cargo clippy --all-targets -- -D
+warnings` is clean with default features. Clippy without default features
+fails in `crates/env_filter` on `spec.to_string()`, outside this change.
+
+### jpechaves/steam_api #197
+
+Branch `bindles/gemspec-metadata`.
+
+The description said Faraday was the only dependency, but the gem also uses
+`faraday-retry`; `source_code_uri` repeated `homepage_uri`, so `gem build`
+warned; and `allowed_push_host` was missing. The change names both
+dependencies, drops the duplicate source link, sets the push host to
+rubygems.org, and extends the gemspec test.
+
+Check: the full minitest suite gives 302 runs, 1080 assertions, 0 failures;
+`gem build` succeeds with no warnings. `standardrb` was not run locally.
+
+### jpechaves/steam_api #198
+
+Branch `bindles/release-untracked`.
+
+`spec.files` globs the filesystem, but the clean-tree check ignored untracked
+files, so an untracked file could be published without being in the tag. The
+change checks `--untracked-files=all`, and after the build compares the gem
+file list from `gem specification` with `git ls-files` before pushing. Two
+tests cover an untracked working-tree file and a gem with an extra file.
+
+Check: the full minitest suite gives 303 runs, 1090 assertions, 0 failures;
+`ruby -c` is clean on both changed files.
+
+### jpechaves/steam_api #199
+
+Branch `bindles/release-dry-run`.
+
+`bin/release --dry-run` ran `git checkout main` and `git pull` before the
+dry-run gate, so a preview changed the tree. The change skips those two
+commands in a dry run; the clean-tree check and read-only lookups still run.
+Two tests assert that no mutating command runs.
+
+Check: the full minitest suite gives 303 runs, 1084 assertions, 0 failures;
+`ruby -c` is clean.
+
 ## Closed pull requests
 
 | # | Repository | Reason |
@@ -264,6 +322,10 @@ do not fix a reported issue.
 | laravel/rust #186 | no checks reported | — | — |
 | laravel/rust #187 | no checks reported | — | — |
 | laravel/rust #188 | no checks reported | — | — |
+| rust-cli/env_logger #436 | no checks reported | — | — |
+| jpechaves/steam_api #197 | 1 (GitGuardian) | 0 | 0 |
+| jpechaves/steam_api #198 | 1 (GitGuardian) | 0 | 0 |
+| jpechaves/steam_api #199 | 1 (GitGuardian, in progress) | 0 | 0 |
 
 The semver failure is the Rust 1.68 job: `serde_core 1.0.230` needs Rust 1.71.
 That dependency issue is not caused by this change.
@@ -273,7 +335,7 @@ pull requests. The `check-docs` job passes.
 
 ## Repository state
 
-All branches listed above are pushed to their forks. For all fourteen pull
+All branches listed above are pushed to their forks. For all eighteen pull
 requests, local HEAD equals the fork branch and the pull request head.
 
 All working trees are clean. No uncommitted change remains.
@@ -289,6 +351,7 @@ Rust checks:
 cargo test
 cargo test --doc
 cargo test fmt
+cargo test --no-default-features
 cargo fmt --check
 ```
 
@@ -300,6 +363,7 @@ bundle exec rake
 bundle exec minitest
 bundle exec standardrb
 bundle exec ruby -Itest test/test_new_command.rb
+gem build steam_api_client.gemspec
 ```
 
 ## Open items
@@ -318,3 +382,10 @@ bundle exec ruby -Itest test/test_new_command.rb
   repository, so a maintainer may need to approve the workflow run.
 - laravel/rust #189 was closed as a repeat of closed PR #177 and #152.
 - laravel/rust #183 was closed as a duplicate of open PR #182.
+- env_logger #436 has no checks reported yet. This is the first contribution
+  from this account to that repository, so a maintainer may need to approve
+  the workflow run.
+- steam_api #197 and #198 show only the GitGuardian check. The project CI may
+  need approval for a new contributor.
+- steam_api #199 GitGuardian was still in progress when this record was
+  updated.
