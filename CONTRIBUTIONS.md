@@ -30,8 +30,12 @@ Rules used for all work:
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `3008892` | 3 files, +11/−3 |
 | [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `a8bf43e` | 36 files, +88/−0 |
 | [150](https://github.com/tj/terminal-table/pull/150) | tj/terminal-table | — | Invalidate rendered rows when a table changes | `1f521fb` | 3 files, +106/−2 |
+| [183](https://github.com/laravel/rust/pull/183) | laravel/rust | — | Use `Transaction` and `Connection` in the database skill | `b3aeeb8` | 1 file, +3/−3 |
+| [184](https://github.com/laravel/rust/pull/184) | laravel/rust | — | Handle a missing `rustc` in the docs-path helper | `220c041` | 1 file, +9/−1 |
+| [185](https://github.com/laravel/rust/pull/185) | laravel/rust | — | Assert the welcome page component and version prop | `d3608c4` | 1 file, +6/−1 |
+| [186](https://github.com/laravel/rust/pull/186) | laravel/rust | — | Return Inertia forms to their page when the session expires | `5c27e10` | 1 file, +15/−0 |
 
-All nine are open, mergeable, non-draft, and have one commit each. None has a
+All thirteen are open, mergeable, non-draft, and have one commit each. None has a
 review or a comment yet.
 
 ## Pull request details
@@ -155,6 +159,53 @@ Note: the branch `bindles/terminal-table-polish` holds the same fix plus
 packaging and documentation work. Only the stale-render change is in this pull
 request.
 
+### laravel/rust #183
+
+Branch `bindles/fix-database-transaction-types`.
+
+`laravel-rust` 0.3.0 replaced the `Any*` database types. The bundled upgrade
+guide maps `AnyTransaction` to `Transaction` and `AnyConnection` to
+`Connection`. The database skill still used the old names, so its migration
+example would not compile. The guidance and the example now use the 0.3.0
+names, which match the skeleton's users migration.
+
+Check: documentation only; no build step.
+
+### laravel/rust #184
+
+Branch `bindles/docs-path-missing-rustc`.
+
+The helper that finds the installed framework docs called `rustc` without a
+guard. If the toolchain was missing, Node printed a stack trace. It now prints
+a short message and exits with status 1.
+
+Check: with `rustc` removed from `PATH` the helper prints the message and exits
+1; with the normal toolchain it prints the docs path and exits 0.
+
+### laravel/rust #185
+
+Branch `bindles/welcome-test-inertia`.
+
+The welcome test only checked for `200`. It now also asserts the Inertia
+component `Welcome` and the `laravelVersion` prop.
+
+Check: `cargo check --all-targets` passes. The HTTP test needs PostgreSQL, so
+CI runs it.
+
+### laravel/rust #186
+
+Branch `bindles/inertia-expired-forms`.
+
+`laravel-rust` 0.3.0 reports a CSRF failure as `403 TokenMismatch`, so an
+expired form renders the built-in error page in an Inertia modal. The app now
+registers the documented `TokenMismatch` renderer: Inertia visits redirect back
+with `303` and a `status` flash message, while JSON clients and cross-site
+submissions keep the normal 403 response.
+
+Check: `cargo check --all-targets`, `cargo clippy --all-targets -- -D warnings`
+and `cargo fmt --check` pass with Rust 1.99.0. The HTTP tests need PostgreSQL,
+so CI runs them.
+
 ## Closed pull request
 
 | # | Repository | Reason |
@@ -191,6 +242,10 @@ do not fix a reported issue.
 | jekyll/jekyll #10080 | no checks reported | — | — |
 | jpechaves/steam_api #196 | 1 (GitGuardian) | 0 | 0 |
 | tj/terminal-table #150 | no checks reported | — | — |
+| laravel/rust #183 | no checks reported | — | — |
+| laravel/rust #184 | no checks reported | — | — |
+| laravel/rust #185 | no checks reported | — | — |
+| laravel/rust #186 | no checks reported | — | — |
 
 The semver failure is the Rust 1.68 job: `serde_core 1.0.230` needs Rust 1.71.
 That dependency issue is not caused by this change.
@@ -200,7 +255,7 @@ pull requests. The `check-docs` job passes.
 
 ## Repository state
 
-All branches listed above are pushed to their forks. For all nine pull
+All branches listed above are pushed to their forks. For all thirteen pull
 requests, local HEAD equals the fork branch and the pull request head.
 
 All working trees are clean. No uncommitted change remains.
@@ -241,3 +296,6 @@ bundle exec ruby -Itest test/test_new_command.rb
   a local build on Rust 1.97.1.
 - Terminal-table #150 has no checks reported yet, so the workflow has not run
   on the branch.
+- The four laravel/rust pull requests (#183 to #186) have no checks reported
+  yet. This is the first contribution from this account to that repository, so
+  a maintainer may need to approve the workflow run.
