@@ -150,7 +150,7 @@ Branch `bindles/table-equality`.
 Ruby expects `==` to return `true` or `false`. `Table#==` returned `nil` when
 the other object did not respond to `render` and `rows`, because the `if` had
 no `else` branch. The change returns `false` and adds a spec for the exact
-result.
+result. The spec fails on `master`, which returns `nil`.
 
 Check: the focused spec passes, and `bundle exec rspec` gives 167 examples, 0
 failures with Ruby 4.0.6.
