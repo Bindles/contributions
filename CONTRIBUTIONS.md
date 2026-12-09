@@ -36,7 +36,7 @@ Rules used for all work:
 | [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `9f81472` | 1 file, +11/−0 |
 | [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `0b9b735` | 1 file, +1/−0 |
 | [155](https://github.com/tj/terminal-table/pull/155) | tj/terminal-table | — | Return false from `Table#==` for non-table objects | `677a356` | 2 files, +6/−0 |
-| [455](https://github.com/Byron/dua-cli/pull/455) | Byron/dua-cli | #454 | Fix walk roots that end in a parent component | `66413c0` | 4 files, +46/−8 |
+| [455](https://github.com/Byron/dua-cli/pull/455) | Byron/dua-cli | #454 | Fix walk roots that end in a parent component | `99f07ce` | 4 files, +46/−8 |
 | [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `ce4b47d` | 2 files, +10/−4 |
 | [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `ad4f8bc` | 2 files, +44/−6 |
 | [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `656b2a4` | 2 files, +26/−8 |
