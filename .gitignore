@@ -1,0 +1,6 @@
+# The work trees are separate git clones with their own remotes.
+work/
+
+# Editor and OS files.
+.DS_Store
+*.swp
