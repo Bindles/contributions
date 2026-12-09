@@ -30,12 +30,12 @@ Rules used for all work:
 | [1834](https://github.com/chronotope/chrono/pull/1834) | chronotope/chrono | #1758 | Document that subtracting `DateTime` values cannot overflow | `504dcbc` | 1 file, +18/−0 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `3008892` | 3 files, +11/−3 |
 | [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `a8bf43e` | 36 files, +88/−0 |
-| [150](https://github.com/tj/terminal-table/pull/150) | tj/terminal-table | — | Invalidate rendered rows when a table changes | `1f521fb` | 3 files, +106/−2 |
 | [184](https://github.com/laravel/rust/pull/184) | laravel/rust | — | Handle missing Rust tools in the docs-path helper | `4f7e18f` | 1 file, +10/−1 |
 | [185](https://github.com/laravel/rust/pull/185) | laravel/rust | — | Assert the welcome page component and version value | `1c3339c` | 1 file, +6/−1 |
 | [186](https://github.com/laravel/rust/pull/186) | laravel/rust | — | Return Inertia forms to their page when the session expires | `5c27e10` | 1 file, +15/−0 |
 | [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `9f81472` | 1 file, +11/−0 |
 | [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `0b9b735` | 1 file, +1/−0 |
+| [155](https://github.com/tj/terminal-table/pull/155) | tj/terminal-table | — | Return false from `Table#==` for non-table objects | `677a356` | 2 files, +6/−0 |
 
 All fourteen are open, mergeable, non-draft, and have one commit each.
 
@@ -143,22 +143,17 @@ entry under `[Unreleased]`.
 Check: `bundle exec minitest` gives 302 runs, 1080 assertions, 0 failures, with
 100% line and branch coverage; `bundle exec standardrb` reports no offences.
 
-### tj/terminal-table #150
+### tj/terminal-table #155
 
-Branch `bindles/terminal-table-stale-render`.
+Branch `bindles/table-equality`.
 
-`elaborate_rows` replaced `@rows` with its buffer, and `render` read the table
-back from `@rows`. After the first render, new rows, headings, a title or a
-border change did not reset the elaboration, so the old output stayed. The
-change keeps the buffer in `@elaborated_rows`, leaves the caller's rows in
-`@rows`, and resets the elaborated flag from each setter and style callback.
+Ruby expects `==` to return `true` or `false`. `Table#==` returned `nil` when
+the other object did not respond to `render` and `rows`, because the `if` had
+no `else` branch. The change returns `false` and adds a spec for the exact
+result.
 
-Check: `bundle exec rspec` gives 140 examples, 0 failures. The six new specs
-all fail on `master`.
-
-Note: the branch `bindles/terminal-table-polish` holds the same fix plus
-packaging and documentation work. Only the stale-render change is in this pull
-request.
+Check: the focused spec passes, and `bundle exec rspec` gives 167 examples, 0
+failures with Ruby 4.0.6.
 
 ### laravel/rust #184
 
@@ -232,6 +227,7 @@ Check: documentation only; no build step.
 | [234](https://github.com/colored-rs/colored/pull/234) | colored-rs/colored | Duplicate. Open PR #230 already fixed issue #228 in the same file. |
 | [183](https://github.com/laravel/rust/pull/183) | laravel/rust | Duplicate. Open PR #182 makes the same three-line change to the database skill. |
 | [189](https://github.com/laravel/rust/pull/189) | laravel/rust | Repeat. Closed PR #177 already added README setup instructions, and #152 was declined. |
+| [150](https://github.com/tj/terminal-table/pull/150) | tj/terminal-table | Superseded. PR #151 removed the render cache that caused the stale rows. |
 
 The branch `bindles/colored-hex-non-ascii` remains on the fork. It rejected
 non-ASCII hex input and covered both the short and long forms.
@@ -241,7 +237,7 @@ non-ASCII hex input and covered both the short and long forms.
 | Branch | Repository | Head | Base | Content |
 |---|---|---|---|---|
 | `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
-| `bindles/terminal-table-polish` | tj/terminal-table fork | `a123521` | upstream `master`, 4 commits | No PR. Packaging, equality, stale-row fix (now PR #150) and docs; 13 files, +151/−62 |
+| `bindles/terminal-table-polish` | tj/terminal-table fork | `a123521` | upstream `master`, 4 commits | No PR. Packaging, equality, stale-row fix (PR #150 closed after #151 removed the cache) and docs; 13 files, +151/−62 |
 | `bindles/walkdir-polish` | BurntSushi/walkdir fork | `5798a00` | `c9b5568`, 3 commits | Docs, error messages, dead 2.x sources, clippy fixes; 16 files, +222/−1583 |
 | `bindles/heck-number-casing` | BurntSushi/heck fork | `4b55c69` | — | Regression coverage only |
 | `bindles/sinatra-http-origin-spec` | sinatra/sinatra fork | `51e94e7e` | — | Regression coverage only |
@@ -262,7 +258,7 @@ do not fix a reported issue.
 | chronotope/chrono #1834 | 11 | 0 | 21 |
 | jekyll/jekyll #10080 | no checks reported | — | — |
 | jpechaves/steam_api #196 | 1 (GitGuardian) | 0 | 0 |
-| tj/terminal-table #150 | no checks reported | — | — |
+| tj/terminal-table #155 | no checks reported | — | — |
 | laravel/rust #184 | no checks reported | — | — |
 | laravel/rust #185 | no checks reported | — | — |
 | laravel/rust #186 | no checks reported | — | — |
@@ -315,7 +311,7 @@ bundle exec ruby -Itest test/test_new_command.rb
   same jobs fail on other open pull requests.
 - The fd #2259 Windows toolchain problem is unrelated to this change but stops
   a local build on Rust 1.97.1.
-- Terminal-table #150 has no checks reported yet, so the workflow has not run
+- Terminal-table #155 has no checks reported yet, so the workflow has not run
   on the branch.
 - The five open laravel/rust pull requests (#184 to #188) have no checks
   reported yet. This is the first contribution from this account to that
