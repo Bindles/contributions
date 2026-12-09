@@ -33,12 +33,10 @@ Rules used for all work:
 | [184](https://github.com/laravel/rust/pull/184) | laravel/rust | — | Handle missing Rust tools in the docs-path helper | `4f7e18f` | 1 file, +10/−1 |
 | [185](https://github.com/laravel/rust/pull/185) | laravel/rust | — | Assert the welcome page component and version value | `1c3339c` | 1 file, +6/−1 |
 | [186](https://github.com/laravel/rust/pull/186) | laravel/rust | — | Return Inertia forms to their page when the session expires | `5c27e10` | 1 file, +15/−0 |
-| [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `be505f8` | 1 file, +10/−0 |
-| [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `b0d404c` | 1 file, +1/−0 |
-| [189](https://github.com/laravel/rust/pull/189) | laravel/rust | — | List the local requirements in the README | `0d53704` | 1 file, +9/−0 |
+| [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `9f81472` | 1 file, +11/−0 |
+| [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `0b9b735` | 1 file, +1/−0 |
 
-All fifteen are open, mergeable, non-draft, and have one commit each. None has a
-review or a comment yet.
+All fourteen are open, mergeable, non-draft, and have one commit each.
 
 ## Pull request details
 
@@ -208,6 +206,8 @@ missing URLs. No test covered that path. The new `tests/errors.rs` requests a
 missing path and asserts the `404` status, an Inertia page and the `Error`
 component.
 
+The test also checks the `404` value in the `error` prop.
+
 Check: `cargo check --all-targets` and `cargo fmt --check` pass. The test needs
 PostgreSQL, so CI runs it.
 
@@ -218,17 +218,9 @@ Branch `bindles/testing-skill-csrf`.
 The test client sends `Sec-Fetch-Site: same-origin`, so CSRF checks pass by
 default and the testing skill did not say how to make one fail. The skill now
 lists the `cross-site` header and the `403` response with the
-`X-CSRF-Error: token-mismatch` header, matching the 0.3.0 testing guide.
-
-Check: documentation only; no build step.
-
-### laravel/rust #189
-
-Branch `bindles/readme-requirements`.
-
-The README listed features but not the tools a user needs before the first
-build. A Requirements section now lists Rust 1.99, Node.js 22.18 or newer and
-PostgreSQL, with a link to the installation guide.
+`X-CSRF-Error: token-mismatch` header. The `TestRequest` docs give the header;
+`upgrade.md` gives the status. An app that redirects expired Inertia forms
+returns a `303` instead for `X-Inertia` requests.
 
 Check: documentation only; no build step.
 
@@ -238,6 +230,7 @@ Check: documentation only; no build step.
 |---|---|---|
 | [234](https://github.com/colored-rs/colored/pull/234) | colored-rs/colored | Duplicate. Open PR #230 already fixed issue #228 in the same file. |
 | [183](https://github.com/laravel/rust/pull/183) | laravel/rust | Duplicate. Open PR #182 makes the same three-line change to the database skill. |
+| [189](https://github.com/laravel/rust/pull/189) | laravel/rust | Repeat. Closed PR #177 already added README setup instructions, and #152 was declined. |
 
 The branch `bindles/colored-hex-non-ascii` remains on the fork. It rejected
 non-ASCII hex input and covered both the short and long forms.
@@ -274,7 +267,6 @@ do not fix a reported issue.
 | laravel/rust #186 | no checks reported | — | — |
 | laravel/rust #187 | no checks reported | — | — |
 | laravel/rust #188 | no checks reported | — | — |
-| laravel/rust #189 | no checks reported | — | — |
 
 The semver failure is the Rust 1.68 job: `serde_core 1.0.230` needs Rust 1.71.
 That dependency issue is not caused by this change.
@@ -284,7 +276,7 @@ pull requests. The `check-docs` job passes.
 
 ## Repository state
 
-All branches listed above are pushed to their forks. For all fifteen pull
+All branches listed above are pushed to their forks. For all fourteen pull
 requests, local HEAD equals the fork branch and the pull request head.
 
 All working trees are clean. No uncommitted change remains.
@@ -315,8 +307,7 @@ bundle exec ruby -Itest test/test_new_command.rb
 
 ## Open items
 
-- Maintainer review and merge are outside my control. No pull request has a
-  review yet.
+- Maintainer review and merge are outside my control.
 - The semver #360 Rust 1.68 job will stay red until `serde_core` lowers its
   minimum or the job updates. Do not change that branch for it.
 - The chrono #1834 failures need a decision from the maintainers, since the
@@ -325,7 +316,8 @@ bundle exec ruby -Itest test/test_new_command.rb
   a local build on Rust 1.97.1.
 - Terminal-table #150 has no checks reported yet, so the workflow has not run
   on the branch.
-- The six open laravel/rust pull requests (#184 to #189) have no checks
+- The five open laravel/rust pull requests (#184 to #188) have no checks
   reported yet. This is the first contribution from this account to that
   repository, so a maintainer may need to approve the workflow run.
+- laravel/rust #189 was closed as a repeat of closed PR #177 and #152.
 - laravel/rust #183 was closed as a duplicate of open PR #182.
