@@ -36,10 +36,10 @@ Rules used for all work:
 | [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `9f81472` | 1 file, +11/−0 |
 | [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `0b9b735` | 1 file, +1/−0 |
 | [155](https://github.com/tj/terminal-table/pull/155) | tj/terminal-table | — | Return false from `Table#==` for non-table objects | `677a356` | 2 files, +6/−0 |
-| [436](https://github.com/rust-cli/env_logger/pull/436) | rust-cli/env_logger | #419 | Escape control bytes when the `color` feature is off | `3938339` | 1 file, +54/−0 |
-| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec description, duplicate metadata and push host | `61d4854` | 2 files, +8/−3 |
+| [455](https://github.com/Byron/dua-cli/pull/455) | Byron/dua-cli | #454 | Fix walk roots that end in a parent component | `66413c0` | 4 files, +46/−8 |
+| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `ce4b47d` | 2 files, +10/−4 |
 | [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `ad4f8bc` | 2 files, +44/−6 |
-| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Skip git updates during a release dry run | `3416143` | 2 files, +18/−2 |
+| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `656b2a4` | 2 files, +26/−8 |
 
 All eighteen are open, mergeable, non-draft, and have one commit each.
 
@@ -224,31 +224,36 @@ returns a `303` instead for `X-Inertia` requests.
 
 Check: documentation only; no build step.
 
-### rust-cli/env_logger #436
+### Byron/dua-cli #455
 
-Branch `bindles/sanitize-without-color`.
+Branch `bindles/walk-root-dotdot`.
 
-Without the `color` feature, log records were written unchanged, so ANSI
-escapes and other control bytes reached the terminal. The change escapes C0
-bytes and DEL as a visible `\xNN` sequence in the buffer writer,
-keeping newline and tab, for every target. Three unit tests cover ANSI input,
-CR/NUL/DEL, and printable UTF-8.
+`Entry::from_path` split a root such as `sub/..` into the file name `sub/..`
+and the parent `sub`, so `path()` returned `sub/sub/..` and the walk could not
+read the directory. The change keeps the full path as the file name with an
+empty parent when `file_name()` is none, in the Unix, macOS and Windows
+variants. The new test walks a relative `sub/..` root; it fails without the
+change and passes with it.
 
-Check: `cargo test --no-default-features` gives 30 tests and 1 doctest, 0
-failures; `cargo test` (default features) gives 19 + 30 tests and the doctests,
-0 failures; `cargo fmt --check` is clean; `cargo clippy --all-targets -- -D
-warnings` is clean with default features. Clippy without default features
-fails in `crates/env_filter` on `spec.to_string()`, outside this change.
+Check: `cargo test -p dua-core --test dua` gives 8 tests, 0 failures;
+`cargo fmt --check` and `cargo clippy -p dua-core --all-targets -- -D warnings`
+are clean. The lib suite gives 38 passed and 1 failed because this Windows
+account cannot create directory symlinks (`os error 1314`); that test and
+failure are unrelated to the change.
+
+Note: `AGENTS.md` in the repository requires agents to identify themselves, so
+the PR body has an "AI assistance" line. Commit messages have no AI footer.
 
 ### jpechaves/steam_api #197
 
 Branch `bindles/gemspec-metadata`.
 
 The description said Faraday was the only dependency, but the gem also uses
-`faraday-retry`; `source_code_uri` repeated `homepage_uri`, so `gem build`
-warned; and `allowed_push_host` was missing. The change names both
-dependencies, drops the duplicate source link, sets the push host to
-rubygems.org, and extends the gemspec test.
+`faraday-retry`, and `lib/steam_api_client.rb` requires `json` without a
+declaration. `source_code_uri` repeated `homepage_uri`, so `gem build` warned,
+and `allowed_push_host` was missing. The change names both HTTP dependencies,
+declares `json`, drops the duplicate source link, sets the push host to
+rubygems.org, and updates the gemspec test.
 
 Check: the full minitest suite gives 302 runs, 1080 assertions, 0 failures;
 `gem build` succeeds with no warnings. `standardrb` was not run locally.
@@ -270,12 +275,14 @@ Check: the full minitest suite gives 303 runs, 1090 assertions, 0 failures;
 
 Branch `bindles/release-dry-run`.
 
-`bin/release --dry-run` ran `git checkout main` and `git pull` before the
-dry-run gate, so a preview changed the tree. The change skips those two
-commands in a dry run; the clean-tree check and read-only lookups still run.
-Two tests assert that no mutating command runs.
+`bin/release --dry-run` ran `git checkout main`, `git pull` and the clean-tree
+check before the dry-run gate, so a preview changed the tree and failed while
+a release was being prepared. The change skips those steps in a dry run; the
+read-only lookups and the printed plan still run. Tests cover no mutating
+command, no checkout or pull, and a dirty tree. The clean-tree assertion
+accepts both `--untracked-files` forms, so #198 can merge first.
 
-Check: the full minitest suite gives 303 runs, 1084 assertions, 0 failures;
+Check: the full minitest suite gives 304 runs, 1087 assertions, 0 failures;
 `ruby -c` is clean.
 
 ## Closed pull requests
@@ -286,6 +293,7 @@ Check: the full minitest suite gives 303 runs, 1084 assertions, 0 failures;
 | [183](https://github.com/laravel/rust/pull/183) | laravel/rust | Duplicate. Open PR #182 makes the same three-line change to the database skill. |
 | [189](https://github.com/laravel/rust/pull/189) | laravel/rust | Repeat. Closed PR #177 already added README setup instructions, and #152 was declined. |
 | [150](https://github.com/tj/terminal-table/pull/150) | tj/terminal-table | Superseded. PR #151 removed the render cache that caused the stale rows. |
+| [436](https://github.com/rust-cli/env_logger/pull/436) | rust-cli/env_logger | Closed by me. `AI_POLICY.md` requires permission and disclosure for AI-assisted work, and closed PR #420 already made this change. |
 
 The branch `bindles/colored-hex-non-ascii` remains on the fork. It rejected
 non-ASCII hex input and covered both the short and long forms.
@@ -322,10 +330,10 @@ do not fix a reported issue.
 | laravel/rust #186 | no checks reported | — | — |
 | laravel/rust #187 | no checks reported | — | — |
 | laravel/rust #188 | no checks reported | — | — |
-| rust-cli/env_logger #436 | no checks reported | — | — |
+| Byron/dua-cli #455 | 2 (2 in progress) | 0 | 0 |
 | jpechaves/steam_api #197 | 1 (GitGuardian) | 0 | 0 |
 | jpechaves/steam_api #198 | 1 (GitGuardian) | 0 | 0 |
-| jpechaves/steam_api #199 | 1 (GitGuardian, in progress) | 0 | 0 |
+| jpechaves/steam_api #199 | 1 (GitGuardian) | 0 | 0 |
 
 The semver failure is the Rust 1.68 job: `serde_core 1.0.230` needs Rust 1.71.
 That dependency issue is not caused by this change.
@@ -351,7 +359,7 @@ Rust checks:
 cargo test
 cargo test --doc
 cargo test fmt
-cargo test --no-default-features
+cargo test -p dua-core --test dua
 cargo fmt --check
 ```
 
@@ -382,10 +390,7 @@ gem build steam_api_client.gemspec
   repository, so a maintainer may need to approve the workflow run.
 - laravel/rust #189 was closed as a repeat of closed PR #177 and #152.
 - laravel/rust #183 was closed as a duplicate of open PR #182.
-- env_logger #436 has no checks reported yet. This is the first contribution
-  from this account to that repository, so a maintainer may need to approve
-  the workflow run.
+- dua-cli #455 has four checks. The two macOS jobs pass; `build-and-test` and
+  `Windows (nightly)` were in progress when this record was updated.
 - steam_api #197 and #198 show only the GitGuardian check. The project CI may
   need approval for a new contributor.
-- steam_api #199 GitGuardian was still in progress when this record was
-  updated.
