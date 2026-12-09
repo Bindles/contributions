@@ -29,8 +29,9 @@ Rules used for all work:
 | [1834](https://github.com/chronotope/chrono/pull/1834) | chronotope/chrono | #1758 | Document that subtracting `DateTime` values cannot overflow | `504dcbc` | 1 file, +18/−0 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `3008892` | 3 files, +11/−3 |
 | [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `a8bf43e` | 36 files, +88/−0 |
+| [150](https://github.com/tj/terminal-table/pull/150) | tj/terminal-table | — | Invalidate rendered rows when a table changes | `1f521fb` | 3 files, +106/−2 |
 
-All eight are open, mergeable, non-draft, and have one commit each. None has a
+All nine are open, mergeable, non-draft, and have one commit each. None has a
 review or a comment yet.
 
 ## Pull request details
@@ -137,6 +138,23 @@ entry under `[Unreleased]`.
 Check: `bundle exec minitest` gives 302 runs, 1080 assertions, 0 failures, with
 100% line and branch coverage; `bundle exec standardrb` reports no offences.
 
+### tj/terminal-table #150
+
+Branch `bindles/terminal-table-stale-render`.
+
+`elaborate_rows` replaced `@rows` with its buffer, and `render` read the table
+back from `@rows`. After the first render, new rows, headings, a title or a
+border change did not reset the elaboration, so the old output stayed. The
+change keeps the buffer in `@elaborated_rows`, leaves the caller's rows in
+`@rows`, and resets the elaborated flag from each setter and style callback.
+
+Check: `bundle exec rspec` gives 140 examples, 0 failures. The six new specs
+all fail on `master`.
+
+Note: the branch `bindles/terminal-table-polish` holds the same fix plus
+packaging and documentation work. Only the stale-render change is in this pull
+request.
+
 ## Closed pull request
 
 | # | Repository | Reason |
@@ -151,7 +169,7 @@ non-ASCII hex input and covered both the short and long forms.
 | Branch | Repository | Head | Base | Content |
 |---|---|---|---|---|
 | `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
-| `bindles/terminal-table-polish` | tj/terminal-table fork | `a123521` | upstream `master`, 4 commits | Packaging, equality result, stale-row invalidation, docs, specs; 13 files, +151/−62 |
+| `bindles/terminal-table-polish` | tj/terminal-table fork | `a123521` | upstream `master`, 4 commits | No PR. Packaging, equality, stale-row fix (now PR #150) and docs; 13 files, +151/−62 |
 | `bindles/walkdir-polish` | BurntSushi/walkdir fork | `5798a00` | `c9b5568`, 3 commits | Docs, error messages, dead 2.x sources, clippy fixes; 16 files, +222/−1583 |
 | `bindles/heck-number-casing` | BurntSushi/heck fork | `4b55c69` | — | Regression coverage only |
 | `bindles/sinatra-http-origin-spec` | sinatra/sinatra fork | `51e94e7e` | — | Regression coverage only |
@@ -172,6 +190,7 @@ do not fix a reported issue.
 | chronotope/chrono #1834 | 11 | 0 | 21 |
 | jekyll/jekyll #10080 | no checks reported | — | — |
 | jpechaves/steam_api #196 | 1 (GitGuardian) | 0 | 0 |
+| tj/terminal-table #150 | no checks reported | — | — |
 
 The semver failure is the Rust 1.68 job: `serde_core 1.0.230` needs Rust 1.71.
 That dependency issue is not caused by this change.
@@ -181,7 +200,7 @@ pull requests. The `check-docs` job passes.
 
 ## Repository state
 
-All branches listed above are pushed to their forks. For all eight pull
+All branches listed above are pushed to their forks. For all nine pull
 requests, local HEAD equals the fork branch and the pull request head.
 
 All working trees are clean. No uncommitted change remains.
@@ -220,3 +239,5 @@ bundle exec ruby -Itest test/test_new_command.rb
   same jobs fail on other open pull requests.
 - The fd #2259 Windows toolchain problem is unrelated to this change but stops
   a local build on Rust 1.97.1.
+- Terminal-table #150 has no checks reported yet, so the workflow has not run
+  on the branch.
