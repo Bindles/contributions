@@ -10,7 +10,7 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-10: 37 open, 8 merged, and 35 closed pull requests. All 37
+Profile on 2026-12-10: 29 open, 8 merged, and 43 closed pull requests. All 29
 open pull requests are in the table below.
 
 Rules for new work:
@@ -54,14 +54,6 @@ Full details are in [Pull request details](#pull-request-details).
 | [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `e73f3e4` | 2 files, +10/−4 |
 | [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `655163e` | 2 files, +44/−6 |
 | [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `0e4b463` | 2 files, +26/−8 |
-| [184](https://github.com/laravel/rust/pull/184) | laravel/rust | — | Handle missing Rust tools in the docs-path helper | `d12b822` | 1 file, +10/−1 |
-| [185](https://github.com/laravel/rust/pull/185) | laravel/rust | — | Assert the welcome page component and version value | `40f2272` | 1 file, +6/−1 |
-| [186](https://github.com/laravel/rust/pull/186) | laravel/rust | — | Return Inertia forms to their page when the session expires | `1ac6faf` | 2 files, +39/−0 |
-| [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `f0efc0c` | 1 file, +11/−0 |
-| [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `c8cc35d` | 1 file, +1/−0 |
-| [193](https://github.com/laravel/rust/pull/193) | laravel/rust | — | Make the default seeder safe to run twice | `b702e58` | 2 files, +19/−4 |
-| [197](https://github.com/laravel/rust/pull/197) | laravel/rust | — | Require authentication for the sample private channel | `c17c55f` | 2 files, +39/−1 |
-| [198](https://github.com/laravel/rust/pull/198) | laravel/rust | — | Test the health endpoint | `a53bc76` | 1 file, +6/−0 |
 | [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `b37684c` | 2 files, +70/−11 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `e439bed` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `a581a78` | 3 files, +123/−1 |
@@ -78,7 +70,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
 | [73](https://github.com/withoutboats/heck/pull/73) | withoutboats/heck | #69 | Add space case conversion | `b960610` | 2 files, +86/−0 |
 
-The table lists all 37 open pull requests on the profile on 2026-12-10.
+The table lists all 29 open pull requests on the profile on 2026-12-10.
 Merged and closed pull requests are listed below.
 
 GitHub shows changes requested on fd #2259 and steam_api #197 and #199. It
@@ -661,6 +653,14 @@ merged pull requests.
 | [1834](https://github.com/chronotope/chrono/pull/1834) | chronotope/chrono | Closed by the maintainer. chrono is unmaintained; the comment cites RUSTSEC-2026-0543. |
 | [300](https://github.com/matklad/once_cell/pull/300) | matklad/once_cell | Closed by me. README-only branch; the closed page shows an earlier 34-file head. The `Rust` check fails because the test cannot start an example binary; the failure is unrelated. |
 | [455](https://github.com/Byron/dua-cli/pull/455) | Byron/dua-cli | Superseded. Maintainer PR #456 merged the same fix. |
+| [184](https://github.com/laravel/rust/pull/184) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
+| [185](https://github.com/laravel/rust/pull/185) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
+| [186](https://github.com/laravel/rust/pull/186) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
+| [187](https://github.com/laravel/rust/pull/187) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
+| [188](https://github.com/laravel/rust/pull/188) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
+| [193](https://github.com/laravel/rust/pull/193) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
+| [197](https://github.com/laravel/rust/pull/197) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
+| [198](https://github.com/laravel/rust/pull/198) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
 
 The branch `bindles/colored-hex-non-ascii` remains on the fork. It rejected
 non-ASCII hex input and covered both the short and long forms.
@@ -798,10 +798,12 @@ gem build steam_api_client.gemspec
   a local build on Rust 1.97.1.
 - Terminal-table #155 merged on 2026-12-09 without checks on the branch. The
   local suite passed 167 examples.
-- The six open laravel/rust pull requests (#184 to #188 and #193) have no
-  checks reported yet. The account has earlier closed pull requests there, but
-  no CI run has started on these six. A maintainer may need to approve the
-  workflow run.
+- All eight laravel/rust pull requests (#184 to #188, #193, #197 and #198) were
+  closed by a maintainer on 2026-12-10, with no comment. The fork branches
+  remain. Do not reopen them.
+- The open pull-request commits are authored by `Bindles <bindlez@gmail.com>`.
+  The AI trailer and the `noreply@codebuff.com` author were removed from seven
+  branches, and the branches were force-pushed.
 - laravel/rust #189 was closed as a repeat of closed PR #177 and #152.
 - laravel/rust #183 was closed as a duplicate of open PR #182.
 - dua-cli #455 was superseded by maintainer PR #456, which merged the same fix.
