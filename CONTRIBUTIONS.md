@@ -707,7 +707,7 @@ is the current head on GitHub. Local clones are clean where they exist; this
 record does not keep a local clone for every open pull request. The merged and
 closed branches remain on their forks.
 
-All checked working trees are clean. No uncommitted change remains.
+The checked working trees are clean. This record is committed and pushed.
 
 Commits in the local workspace use `Bindles <bindles2@gmail.com>`. All six
 importmap-rails #339 commits and the indicatif commit `1bf3a5e` have no AI
