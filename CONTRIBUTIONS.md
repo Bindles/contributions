@@ -1,6 +1,6 @@
 # Open-source contribution record
 
-Author: Bindles <bindles2@gmail.com>
+Author: Bindles <bindlez@gmail.com>
 Last checked: 2026-12-10
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
@@ -22,7 +22,7 @@ Rules for new work:
   from this account. Some earlier pull requests were closed as duplicates.
 - A change that a closed pull request already made is not opened again unless a
   maintainer asks.
-- Commits use `Bindles <bindles2@gmail.com>` and no AI attribution.
+- Commits use `Bindles <bindlez@gmail.com>` and no AI attribution.
 - Check each new pull request body against the final diff before it is opened.
 
 ## CI fixes
@@ -31,7 +31,7 @@ Two pull requests had failed checks. Both now pass.
 
 | Pull request | Failure | Fix | Head | Result |
 |---|---|---|---|---|
-| [rails/importmap-rails #339](https://github.com/rails/importmap-rails/pull/339) | 34 test jobs failed on Rails 6.1 to 7.2 with `Invalid route name, already in use: 'importmap_engine'`. The test engine loaded the dummy app routes a second time. | The dummy test engine now subclasses `Rails::Railtie`. It keeps the initializer and does not load routes. | `70548c3` | 45 pass, 0 fail, 0 skip |
+| [rails/importmap-rails #339](https://github.com/rails/importmap-rails/pull/339) | 34 test jobs failed on Rails 6.1 to 7.2 with `Invalid route name, already in use: 'importmap_engine'`. The test engine loaded the dummy app routes a second time. | The dummy test engine now subclasses `Rails::Railtie`. It keeps the initializer and does not load routes. | `c94370e` | 45 pass, 0 fail, 0 skip |
 | [console-rs/indicatif #877](https://github.com/console-rs/indicatif/pull/877) | `style::tests::align_truncation` failed with `got passed un-equal width progress characters`. The job did not reproduce on the rebased branch. | Rebased onto current `main`. | `1bf3a5e` | 11 pass, 0 fail, 0 skip. Merged as `e946637`. |
 
 Full details are in [Pull request details](#pull-request-details).
@@ -40,20 +40,20 @@ Full details are in [Pull request details](#pull-request-details).
 
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
-| [554](https://github.com/bkeepers/dotenv/pull/554) | bkeepers/dotenv | #530 | Preserve quoted values in command substitutions | `f180734` | 3 files, +28/−4 |
-| [357](https://github.com/dtolnay/semver/pull/357) | dtolnay/semver | #354 | Document `Comparator` invariants | `22ce808` | 1 file, +11/−0 |
-| [358](https://github.com/dtolnay/semver/pull/358) | dtolnay/semver | #326 | Implement `PartialEq` and `Eq` for `Error` | `02dba53` | 3 files, +26/−0 |
-| [359](https://github.com/dtolnay/semver/pull/359) | dtolnay/semver | #322 | Document wildcard aliases in version requirements | `e734d1d` | 1 file, +3/−1 |
-| [360](https://github.com/dtolnay/semver/pull/360) | dtolnay/semver | #350 | Document the pre-release caveat for partial comparators | `e8521a1` | 1 file, +18/−0 |
-| [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Keep non-SGR ANSI escape sequences during colorize | `b8b574a` | 4 files, +40/−3 |
+| [554](https://github.com/bkeepers/dotenv/pull/554) | bkeepers/dotenv | #530 | Preserve quoted values in command substitutions | `94ebf77` | 3 files, +28/−4 |
+| [357](https://github.com/dtolnay/semver/pull/357) | dtolnay/semver | #354 | Document `Comparator` invariants | `0d28687` | 1 file, +11/−0 |
+| [358](https://github.com/dtolnay/semver/pull/358) | dtolnay/semver | #326 | Implement `PartialEq` and `Eq` for `Error` | `60f5626` | 3 files, +26/−0 |
+| [359](https://github.com/dtolnay/semver/pull/359) | dtolnay/semver | #322 | Document wildcard aliases in version requirements | `0171187` | 1 file, +3/−1 |
+| [360](https://github.com/dtolnay/semver/pull/360) | dtolnay/semver | #350 | Document the pre-release caveat for partial comparators | `7dd6f07` | 1 file, +18/−0 |
+| [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Keep non-SGR ANSI escape sequences during colorize | `5ffad4a` | 4 files, +40/−3 |
 | [457](https://github.com/indexmap-rs/indexmap/pull/457) | indexmap-rs/indexmap | #326 | Add insertion-order example to README | `5b09591` | 1 file, +17/−0 |
 | [458](https://github.com/indexmap-rs/indexmap/pull/458) | indexmap-rs/indexmap | #453 | Document consistency guarantees | `9444ac4` | 1 file, +12/−0 |
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `e837df5` | 2 files, +45/−4 |
-| [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `3008892` | 3 files, +11/−3 |
-| [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `a8bf43e` | 36 files, +88/−0 |
-| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `ce4b47d` | 2 files, +10/−4 |
-| [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `ad4f8bc` | 2 files, +44/−6 |
-| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `656b2a4` | 2 files, +26/−8 |
+| [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
+| [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `50fe23e` | 36 files, +88/−0 |
+| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `e73f3e4` | 2 files, +10/−4 |
+| [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `655163e` | 2 files, +44/−6 |
+| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `0e4b463` | 2 files, +26/−8 |
 | [184](https://github.com/laravel/rust/pull/184) | laravel/rust | — | Handle missing Rust tools in the docs-path helper | `d12b822` | 1 file, +10/−1 |
 | [185](https://github.com/laravel/rust/pull/185) | laravel/rust | — | Assert the welcome page component and version value | `40f2272` | 1 file, +6/−1 |
 | [186](https://github.com/laravel/rust/pull/186) | laravel/rust | — | Return Inertia forms to their page when the session expires | `1ac6faf` | 2 files, +39/−0 |
@@ -65,16 +65,16 @@ Full details are in [Pull request details](#pull-request-details).
 | [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `b37684c` | 2 files, +70/−11 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `114c594` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `649a651` | 3 files, +123/−1 |
-| [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `70548c3` | 11 files, +259/−29 |
+| [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `c94370e` | 11 files, +259/−29 |
 | [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `317681c` | 1 file, +10/−0 |
 | [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `7932156` | 14 files, +71/−5 |
 | [1420](https://github.com/redis/redis-rb/pull/1420) | redis/redis-rb | #1340 | Make unsubscribe commands no-ops when not subscribed | `71a64ef` | 2 files, +8/−12 |
 | [1154](https://github.com/rust-itertools/itertools/pull/1154) | rust-itertools/itertools | — | Fix documentation typos | `ad6333d` | 2 files, +3/−3 |
 | [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in `get_disjoint_mut` | `630a674` | 1 file, +6/−2 |
-| [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Prefix `./` to a dash basename in `{/}` | `2c059a7` | 2 files, +20/−1 |
+| [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Prefix `./` to a dash basename in `{/}` | `bdee827` | 2 files, +20/−1 |
 | [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `399f2cf` | 2 files, +18/−0 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement `From<Cow<'static, str>>` for `Bytes` | `3067a18` | 2 files, +20/−1 |
-| [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `d7817d8` | 3 files, +82/−8 |
+| [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `b303b97` | 3 files, +82/−8 |
 | [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
 | [73](https://github.com/withoutboats/heck/pull/73) | withoutboats/heck | #69 | Add space case conversion | `b960610` | 2 files, +86/−0 |
 
@@ -96,7 +96,7 @@ only `config/importmap.rb`. The last commit is the CI fix:
 `test/dummy/lib/dummy_importmap_engine.rb` uses `Rails::Railtie` instead of
 `Rails::Engine`. An engine under `test/dummy/lib` takes the dummy app as its
 root and loads its routes again, so `Importmap::Engine` was mounted twice. All
-45 checks pass at `70548c3`.
+45 checks pass at `c94370e`.
 
 ### dtolnay/semver #360
 
@@ -757,7 +757,7 @@ closed branches remain on their forks.
 
 The checked working trees are clean. This record is committed and pushed.
 
-Commits in the local workspace use `Bindles <bindles2@gmail.com>`. All six
+Commits in the local workspace use `Bindles <bindlez@gmail.com>`. All six
 importmap-rails #339 commits, the indicatif commit `1bf3a5e`, and the three new
 laravel/rust commits have no AI footer.
 
