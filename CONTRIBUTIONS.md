@@ -10,7 +10,7 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-10: 34 open, 8 merged, and 35 closed pull requests. All 34
+Profile on 2026-12-10: 36 open, 8 merged, and 35 closed pull requests. All 36
 open pull requests are in the table below.
 
 Rules for new work:
@@ -60,6 +60,8 @@ Full details are in [Pull request details](#pull-request-details).
 | [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `f0efc0c` | 1 file, +11/−0 |
 | [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `c8cc35d` | 1 file, +1/−0 |
 | [193](https://github.com/laravel/rust/pull/193) | laravel/rust | — | Make the default seeder safe to run twice | `b702e58` | 2 files, +19/−4 |
+| [197](https://github.com/laravel/rust/pull/197) | laravel/rust | — | Require authentication for the sample private channel | `c17c55f` | 2 files, +39/−1 |
+| [198](https://github.com/laravel/rust/pull/198) | laravel/rust | — | Test the health endpoint | `a53bc76` | 1 file, +6/−0 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `114c594` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `649a651` | 3 files, +123/−1 |
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `70548c3` | 11 files, +259/−29 |
@@ -75,7 +77,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
 | [73](https://github.com/withoutboats/heck/pull/73) | withoutboats/heck | #69 | Add space case conversion | `b960610` | 2 files, +86/−0 |
 
-The table lists all 34 open pull requests on the profile on 2026-12-10.
+The table lists all 36 open pull requests on the profile on 2026-12-10.
 Merged and closed pull requests are listed below.
 
 GitHub shows changes requested on fd #2259 and steam_api #197 and #199. It
@@ -467,6 +469,32 @@ Check: `cargo test --test seeding` passes against PostgreSQL 19; `cargo fmt
 --check` and `cargo clippy --all-targets -- -D warnings` pass. No CI checks
 reported.
 
+### laravel/rust #197
+
+Branch `bindles/require-auth-example-channel`, two commits, 2 files, +39/−1.
+
+The private `example-channel` callback returned `true` without checking the
+user, so a guest could get an authorization signature. The callback now takes
+`Authenticated<User>`, so guests get `403` and members get `200`. The tests use
+a real test Reverb connection, because the test environment normally uses the
+`discard` driver and denies every subscription. Without the fix, the guest test
+returns `200` with a signature.
+
+Check: `cargo test --test channels` passes against PostgreSQL 18.7; `cargo fmt
+--check` and `cargo clippy --all-targets -- -D warnings` pass. No CI checks
+reported.
+
+### laravel/rust #198
+
+Branch `bindles/test-health-endpoint`, one commit, 1 file, +6/−0.
+
+The `/up` health route had no test. The new test sends `GET /up` and asserts
+`200`. This pull request changes tests only.
+
+Check: `cargo test --test health` passes against PostgreSQL 18.7; `cargo fmt
+--check` and `cargo clippy --all-targets -- -D warnings` pass. No CI checks
+reported.
+
 ### meilisearch/meilisearch-ruby #725
 
 Branch `feat-render-template`, one commit, 3 files, +70/−0.
@@ -657,6 +685,8 @@ do not fix a reported issue.
 | laravel/rust #187 | no checks reported | — | — |
 | laravel/rust #188 | no checks reported | — | — |
 | laravel/rust #193 | no checks reported | — | — |
+| laravel/rust #197 | no checks reported | — | — |
+| laravel/rust #198 | no checks reported | — | — |
 | meilisearch/meilisearch-ruby #725 | 1 (CodeRabbit) | 0 | 0 |
 | meilisearch/meilisearch-ruby #726 | 1 (CodeRabbit) | 0 | 0 |
 | rails/importmap-rails #339 | 45 | 0 | 0 |
@@ -710,8 +740,8 @@ closed branches remain on their forks.
 The checked working trees are clean. This record is committed and pushed.
 
 Commits in the local workspace use `Bindles <bindles2@gmail.com>`. All six
-importmap-rails #339 commits and the indicatif commit `1bf3a5e` have no AI
-footer.
+importmap-rails #339 commits, the indicatif commit `1bf3a5e`, and the three new
+laravel/rust commits have no AI footer.
 
 ## Commands used
 
