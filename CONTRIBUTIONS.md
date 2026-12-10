@@ -1,22 +1,29 @@
 # Open-source contribution record
 
 Author: Bindles <bindles2@gmail.com>
-Last checked: 2026-12-09
+Last checked: 2026-12-10
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
-This file records every contribution made by Bindles: the open pull
-requests, the closed pull requests, the branches kept without a pull request, the
-checks that were run, and the items still open.
+This file records every open pull request on the profile, the merged and
+closed pull requests that have notes here, the branches kept without a pull
+request, the checks that were run, and the items still open. The profile has
+other closed work that is not part of this record.
 
-Rules used for all work:
+Profile on 2026-12-10: 34 open, 8 merged, and 35 closed pull requests. All 34
+open pull requests are in the table below.
 
-- One issue per branch and per pull request.
-- A fix comes with a test, unless the change is documentation only.
-- No pull request is opened for an issue that already has an open pull request.
-- A change that a closed pull request already made is not opened again unless a maintainer asks.
+Rules for new work:
+
+- One purpose per branch and per pull request.
+- A fix comes with a test, unless the change is documentation only or the
+  repository has no test path.
+- Do not open a pull request for an issue that already has an open pull request
+  from this account. Some earlier pull requests were closed as duplicates.
+- A change that a closed pull request already made is not opened again unless a
+  maintainer asks.
 - Commits use `Bindles <bindles2@gmail.com>` and no AI attribution.
-- Every pull request body is checked against the final diff.
+- Check each new pull request body against the final diff before it is opened.
 
 ## CI fixes
 
@@ -33,25 +40,47 @@ Full details are in [Pull request details](#pull-request-details).
 
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
-| [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `70548c3` | 11 files, +259/−29 |
-| [360](https://github.com/dtolnay/semver/pull/360) | dtolnay/semver | #350 | Document the pre-release caveat for partial comparators | `e8521a1` | 1 file, +18/−0 |
-| [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `d7817d8` | 3 files, +82/−8 |
-| [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Keep non-SGR ANSI escape sequences during colorize | `b8b574a` | 4 files, +40/−3 |
 | [554](https://github.com/bkeepers/dotenv/pull/554) | bkeepers/dotenv | #530 | Preserve quoted values in command substitutions | `f180734` | 3 files, +28/−4 |
-| [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Prefix `./` to a dash basename in `{/}` | `2c059a7` | 2 files, +20/−1 |
+| [357](https://github.com/dtolnay/semver/pull/357) | dtolnay/semver | #354 | Document `Comparator` invariants | `22ce808` | 1 file, +11/−0 |
+| [358](https://github.com/dtolnay/semver/pull/358) | dtolnay/semver | #326 | Implement `PartialEq` and `Eq` for `Error` | `02dba53` | 3 files, +26/−0 |
+| [359](https://github.com/dtolnay/semver/pull/359) | dtolnay/semver | #322 | Document wildcard aliases in version requirements | `e734d1d` | 1 file, +3/−1 |
+| [360](https://github.com/dtolnay/semver/pull/360) | dtolnay/semver | #350 | Document the pre-release caveat for partial comparators | `e8521a1` | 1 file, +18/−0 |
+| [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Keep non-SGR ANSI escape sequences during colorize | `b8b574a` | 4 files, +40/−3 |
+| [457](https://github.com/indexmap-rs/indexmap/pull/457) | indexmap-rs/indexmap | #326 | Add insertion-order example to README | `5b09591` | 1 file, +17/−0 |
+| [458](https://github.com/indexmap-rs/indexmap/pull/458) | indexmap-rs/indexmap | #453 | Document consistency guarantees | `9444ac4` | 1 file, +12/−0 |
+| [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `e837df5` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `3008892` | 3 files, +11/−3 |
 | [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `a8bf43e` | 36 files, +88/−0 |
-| [184](https://github.com/laravel/rust/pull/184) | laravel/rust | — | Handle missing Rust tools in the docs-path helper | `4f7e18f` | 1 file, +10/−1 |
-| [185](https://github.com/laravel/rust/pull/185) | laravel/rust | — | Assert the welcome page component and version value | `1c3339c` | 1 file, +6/−1 |
-| [186](https://github.com/laravel/rust/pull/186) | laravel/rust | — | Return Inertia forms to their page when the session expires | `5c27e10` | 1 file, +15/−0 |
-| [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `9f81472` | 1 file, +11/−0 |
-| [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `0b9b735` | 1 file, +1/−0 |
 | [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `ce4b47d` | 2 files, +10/−4 |
 | [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `ad4f8bc` | 2 files, +44/−6 |
 | [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `656b2a4` | 2 files, +26/−8 |
+| [184](https://github.com/laravel/rust/pull/184) | laravel/rust | — | Handle missing Rust tools in the docs-path helper | `d12b822` | 1 file, +10/−1 |
+| [185](https://github.com/laravel/rust/pull/185) | laravel/rust | — | Assert the welcome page component and version value | `40f2272` | 1 file, +6/−1 |
+| [186](https://github.com/laravel/rust/pull/186) | laravel/rust | — | Return Inertia forms to their page when the session expires | `1ac6faf` | 2 files, +39/−0 |
+| [187](https://github.com/laravel/rust/pull/187) | laravel/rust | — | Test the Inertia error page for missing routes | `f0efc0c` | 1 file, +11/−0 |
+| [188](https://github.com/laravel/rust/pull/188) | laravel/rust | — | Document how to test a CSRF failure | `c8cc35d` | 1 file, +1/−0 |
+| [193](https://github.com/laravel/rust/pull/193) | laravel/rust | — | Make the default seeder safe to run twice | `b702e58` | 2 files, +19/−4 |
+| [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `114c594` | 3 files, +70/−0 |
+| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `649a651` | 3 files, +123/−1 |
+| [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `70548c3` | 11 files, +259/−29 |
+| [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `317681c` | 1 file, +10/−0 |
+| [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `7932156` | 14 files, +71/−5 |
+| [1420](https://github.com/redis/redis-rb/pull/1420) | redis/redis-rb | #1340 | Make unsubscribe commands no-ops when not subscribed | `71a64ef` | 2 files, +8/−12 |
+| [1154](https://github.com/rust-itertools/itertools/pull/1154) | rust-itertools/itertools | — | Fix documentation typos | `ad6333d` | 2 files, +3/−3 |
+| [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in `get_disjoint_mut` | `630a674` | 1 file, +6/−2 |
+| [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Prefix `./` to a dash basename in `{/}` | `2c059a7` | 2 files, +20/−1 |
+| [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `399f2cf` | 2 files, +18/−0 |
+| [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement `From<Cow<'static, str>>` for `Bytes` | `3067a18` | 2 files, +20/−1 |
+| [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `d7817d8` | 3 files, +82/−8 |
+| [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
+| [73](https://github.com/withoutboats/heck/pull/73) | withoutboats/heck | #69 | Add space case conversion | `b960610` | 2 files, +86/−0 |
 
-The table lists the open pull requests tracked in this record. Merged and
-closed pull requests are listed below.
+The table lists all 34 open pull requests on the profile on 2026-12-10.
+Merged and closed pull requests are listed below.
+
+GitHub shows changes requested on fd #2259 and steam_api #197 and #199. It
+shows approval on steam_api #198 and rust-itertools #1154. The other open pull
+requests have no review decision, or they need review.
 
 ## Pull request details
 
@@ -136,7 +165,8 @@ Check: `cargo test fmt` passes 21 tests; `cargo fmt --check` is clean.
 Note: on Windows with Rust 1.97.1, `cargo build` fails in `src/filesystem.rs`
 because `Path::is_empty` is unstable. That line is untouched by this change.
 The tests were run with a temporary local edit to that line, which is not
-committed.
+committed. CI: 19 checks pass and 1 is skipped. Review: changes requested; the
+reviewer linked a comment on issue #2256.
 
 ### chronotope/chrono #1834
 
@@ -188,6 +218,8 @@ entry under `[Unreleased]`.
 
 Check: `bundle exec minitest` gives 302 runs, 1080 assertions, 0 failures, with
 100% line and branch coverage; `bundle exec standardrb` reports no offences.
+CI: 10 checks pass and `bundler-audit` fails on `addressable 2.9.2` advisories
+(CVE-2026-141524 and others). The change does not touch dependencies.
 
 ### console-rs/indicatif #877
 
@@ -234,8 +266,8 @@ Branch `bindles/welcome-test-inertia`.
 The welcome test only checked for `200`. It now also asserts the Inertia
 component `Welcome` and the exact `laravelVersion` prop value.
 
-Check: `cargo check --all-targets` passes. The HTTP test needs PostgreSQL, so
-CI runs it.
+Check: `cargo test --test welcome` passes against a local PostgreSQL 19
+server, and `cargo check --all-targets` passes. No CI check has run.
 
 ### laravel/rust #186
 
@@ -243,14 +275,17 @@ Branch `bindles/inertia-expired-forms`.
 
 `laravel-rust` 0.3.0 reports a CSRF failure as `403 TokenMismatch`, so an
 expired form renders the built-in error page in an Inertia modal. The app now
-registers the documented `TokenMismatch` renderer: Inertia visits redirect back
-with `303` and a `status` flash message, while JSON clients and cross-site
+registers the documented `TokenMismatch` renderer: Inertia requests redirect
+back with `303` and a `status` flash message, while JSON clients and cross-site
 submissions keep the normal 403 response.
 
-Check: `cargo check --all-targets`, `cargo clippy --all-targets -- -D warnings`
-and `cargo fmt --check` pass with Rust 1.99.0. The renderer is compile-checked
-only: this machine has no PostgreSQL server, and the test client marks requests
-same-origin, so a CSRF failure cannot occur in tests. CI runs the suite.
+The branch now has two commits. The second adds `tests/expired_forms.rs`, which
+sends an `X-Inertia` form with a stale token and asserts a `303` back to the
+form page.
+
+Check: `cargo test --test expired_forms` passes against PostgreSQL 19. `cargo
+check --all-targets`, `cargo clippy --all-targets -- -D warnings` and `cargo
+fmt --check` pass. No CI check has run.
 
 ### laravel/rust #187
 
@@ -264,8 +299,8 @@ component.
 
 The test also checks the `404` value in the `error` prop.
 
-Check: `cargo check --all-targets` and `cargo fmt --check` pass. The test needs
-PostgreSQL, so CI runs it.
+Check: `cargo test --test errors` passes against PostgreSQL 19, and `cargo
+check --all-targets` passes. No CI check has run.
 
 ### laravel/rust #188
 
@@ -315,7 +350,10 @@ declares `json`, drops the duplicate source link, sets the push host to
 rubygems.org, and updates the gemspec test.
 
 Check: the full minitest suite gives 302 runs, 1080 assertions, 0 failures;
-`gem build` succeeds with no warnings. `standardrb` was not run locally.
+`gem build` succeeds with no warnings. `standardrb` passes on the branch.
+Review: changes requested. The reviewer asks for an updated `Gemfile.lock`, a
+lower bound on the `json` dependency, and a `CHANGELOG` entry. CI shows only
+GitGuardian passing.
 
 ### jpechaves/steam_api #198
 
@@ -328,7 +366,9 @@ file list from `gem specification` with `git ls-files` before pushing. Two
 tests cover an untracked working-tree file and a gem with an extra file.
 
 Check: the full minitest suite gives 303 runs, 1090 assertions, 0 failures;
-`ruby -c` is clean on both changed files.
+`ruby -c` is clean on both changed files. CI: 10 checks pass and
+`bundler-audit` fails on the same `addressable 2.9.2` advisories. The pull
+request is approved.
 
 ### jpechaves/steam_api #199
 
@@ -342,7 +382,213 @@ command, no checkout or pull, and a dirty tree. The clean-tree assertion
 accepts both `--untracked-files` forms, so #198 can merge first.
 
 Check: the full minitest suite gives 304 runs, 1087 assertions, 0 failures;
-`ruby -c` is clean.
+`ruby -c` is clean. Review: changes requested. The reviewer asks to rebase on
+#198, keep the clean-tree check in a dry run, print skipped steps, and update
+the release docs. CI shows only GitGuardian passing.
+
+### dtolnay/semver #357
+
+Branch `docs/comparator-invariants`, one commit, 1 file, +11/−0.
+
+`Comparator` has public fields, but `patch` only has meaning when `minor` is
+set, and a pre-release only has meaning when `patch` is set. The change
+documents that relationship, says parsing never produces a value that violates
+it, and marks matching a manually built invalid comparator as unspecified. It
+fixes #354.
+
+Check: 11 CI checks pass and 2 are skipped.
+
+### dtolnay/semver #358
+
+Branch `error-equality`, one commit, 3 files, +26/−0.
+
+`semver::Error` had no equality. The change implements `PartialEq` and `Eq` by
+comparing the private `ErrorKind`, including the position and offending
+character. This lets callers derive equality on error enums that contain a
+`semver::Error`. It fixes #326.
+
+Check: `cargo test` adds `tests/test_error.rs`; 11 CI checks pass and 2 are
+skipped.
+
+### dtolnay/semver #359
+
+Branch `docs/wildcard-aliases`, one commit, 1 file, +3/−1.
+
+The `Op::Wildcard` docs now say that `*`, `x`, and `X` are equivalent wildcard
+characters. It fixes #322.
+
+Check: `cargo test --doc` passes 4 tests; 11 CI checks pass and 2 are skipped.
+
+### indexmap-rs/indexmap #457
+
+Branch `docs/readme-example`, one commit, 1 file, +17/−0.
+
+The README now shows that iteration follows insertion order and that an entry
+can be read by its insertion index. The example was compiled against the local
+crate. It fixes #326.
+
+Check: no checks reported.
+
+### indexmap-rs/indexmap #458
+
+Branch `docs/consistency-guarantees`, one commit, 1 file, +12/−0.
+
+Adds a "Consistency guarantees" section. `MutableKeys` and `MutableValues` can
+change keys or set values without a rehash, so safe code can leave duplicate
+keys or values and can lose panic safety. These are logic errors, not memory
+safety errors. It fixes #453.
+
+Check: no checks reported.
+
+### jekyll/jekyll #10079
+
+Branch `fix-livereload-without-head`, one commit, 2 files, +45/−4.
+
+`BodyProcessor` only injected LiveReload on a line that contained `<head>`, so
+a valid page without a head tag got no script. The old substring check also
+matched `<header>`. The change uses the head-tag regex, inserts before the
+closing body tag without case sensitivity, and appends the script when there is
+no closing body tag. Tests cover a page with no head tag and a page with only a
+header tag. It fixes #9627.
+
+Check: a direct `BodyProcessor` check passed; the repository tests were not run
+because the full Jekyll bundle is not installed. No CI checks reported.
+
+### laravel/rust #193
+
+Branch `bindles/seed-repeatable`, one commit, 2 files, +19/−4.
+
+The default seeder creates `test@example.com` with a factory. A second run hits
+the unique email index. The change wraps the insert in
+`User::first_or_create(...)`, so it only inserts a missing row. `tests/seeding.rs`
+runs the seeder twice and asserts one row.
+
+Check: `cargo test --test seeding` passes against PostgreSQL 19; `cargo fmt
+--check` and `cargo clippy --all-targets -- -D warnings` pass. No CI checks
+reported.
+
+### meilisearch/meilisearch-ruby #725
+
+Branch `feat-render-template`, one commit, 3 files, +70/−0.
+
+Adds `Client#render_template(template, input = nil)` for `POST /render-template`.
+The template object needs a `kind`, and the input is optional. The experimental
+`renderRoute` feature must be on. A unit spec and a code sample are included. It
+fixes #703.
+
+Check: the focused spec passes 2 examples with stubbed HTTP; 1 CodeRabbit check
+passes.
+
+### meilisearch/meilisearch-ruby #726
+
+Branch `feat-foreign-keys`, one commit, 3 files, +123/−1.
+
+Adds index methods to read, update and reset the experimental `foreignKeys`
+setting. `update_settings` now converts the nested `fieldName` and
+`foreignIndexUid` keys, so a global settings call sends valid objects. It fixes
+#707.
+
+Check: the focused spec passes 4 examples with stubbed HTTP; 1 CodeRabbit check
+passes.
+
+### rails/jbuilder #627
+
+Branch `docs-key-format-callable`, one commit, 1 file, +10/−0.
+
+The README now shows a callable passed to `key_format!`. Selected keys keep
+their names while the other keys are camelized. The issue comments said this
+worked but was not documented. It fixes #428.
+
+Check: a standalone probe produced `{"userId":1,"id":2}`; 25 CI checks pass.
+
+### rails/sprockets-rails #565
+
+Branch `warn-empty-resolve-with`, two commits, 14 files, +71/−5.
+
+An empty `config.assets.resolve_with` turns off asset resolution without a
+message. The change adds a boot warning that names the setting and the
+available resolvers. The second commit repairs the current test matrix: it pins
+`json` below 3 for Sprockets 3, loads `logger` before ActiveSupport on Ruby 2.5,
+uses a logger double, isolates caches and asset prefixes, and removes a job
+that Rails main no longer supports. It fixes #519.
+
+Check: a control PR on `master` showed 8 of 9 failing jobs fail without the
+change; the ninth was a cache flake. All 12 CI checks pass.
+
+### redis/redis-rb #1420
+
+Branch `fix-unsubscribe-without-subscription`, one commit, 2 files, +8/−12.
+
+`unsubscribe`, `punsubscribe` and `sunsubscribe` raised `SubscriptionError`
+when the client had no subscription. Teardown code can call them without a
+check, and the Redis server accepts them. The change returns `nil` when there is
+no subscription client. Block-less `subscribe` still raises. It fixes #1340.
+
+Check: a focused local check passed; the full pub/sub suite needs a Redis
+server, which was not available. No CI checks reported.
+
+### rust-itertools/itertools #1154
+
+Branch `docs/fix-typos`, one commit, 2 files, +3/−3.
+
+Corrects `asser_equal`, `ParitalEq` and `clonable` in the changelog and
+contributor guide. No issue is linked.
+
+Check: no checks reported; the pull request is approved.
+
+### rust-lang/hashbrown #777
+
+Branch `docs/get-disjoint-mut-panic`, one commit, 1 file, +6/−2.
+
+`RawTable::get_disjoint_mut` panics when two lookups resolve to the same entry.
+The docs said duplicate hashes return `None`, but duplicate hashes with
+different keys can still find separate entries; the panic is about the resolved
+entry. The change corrects the internal contract and adds a `# Panics` section.
+It fixes #775.
+
+Check: 26 CI checks pass.
+
+### sinatra/sinatra #2207
+
+Branch `fix-disable-protection-host-authorization`, one commit, 2 files, +18/−0.
+
+`setup_host_authorization` always added `Rack::Protection::HostAuthorization`,
+even when the `protection` setting was disabled, so `disable :protection` still
+checked the host. The change skips host authorization when protection is off.
+It fixes #2106.
+
+Check: `test/host_authorization_test.rb` passes 16 runs, 33 assertions, 0
+failures. No CI checks reported.
+
+### tokio-rs/bytes #879
+
+Branch `feat/from-cow-str`, one commit, 2 files, +20/−1.
+
+Adds `From<Cow<'static, str>> for Bytes` beside the existing `&'static str` and
+`String` impls. A borrowed cow stays zero-copy, and an owned cow reuses the
+`String` allocation. Tests cover both forms. It fixes #861.
+
+Check: no CI checks reported.
+
+### withoutboats/heck #72
+
+Branch `docs/number-word-boundaries`, one commit, 1 file, +9/−0.
+
+The docs now say that digits do not start a new word and stay attached to the
+word before them. A doctest shows `v1alpha1` becoming `V1alpha1` in Pascal
+case. It fixes #58.
+
+Check: no CI checks reported.
+
+### withoutboats/heck #73
+
+Branch `add-space-case`, one commit, 2 files, +86/−0.
+
+Adds `ToSpaceCase` and `AsSpaceCase`. They are `snake_case` with spaces instead
+of underscores. The code reuses the word-boundary logic, and tests cover
+Unicode, acronyms and numbers. It fixes #69.
+
+Check: `cargo test` passes; no CI checks reported.
 
 ## Merged pull requests
 
@@ -353,6 +599,9 @@ Check: the full minitest suite gives 304 runs, 1087 assertions, 0 failures;
 
 Terminal-table #155 had no checks on its branch. Its local suite passed 167
 examples. Indicatif #877 had 11 passing checks.
+
+These are the merged pull requests with notes here. The profile has six other
+merged pull requests.
 
 ## Closed pull requests
 
@@ -388,32 +637,51 @@ do not fix a reported issue.
 
 | Pull request | Pass | Skip | Fail |
 |---|---|---|---|
-| rails/importmap-rails #339 | 45 | 0 | 0 |
-| dtolnay/semver #360 | 10 | 2 | 1 |
-| matklad/once_cell #300 | 0 | 0 | 1 |
-| tokio-rs/bytes #881 | no checks reported | — | — |
-| fazibear/colorize #107 | no checks reported | — | — |
 | bkeepers/dotenv #554 | no checks reported | — | — |
-| sharkdp/fd #2259 | 19 | 1 | 0 |
-| chronotope/chrono #1834 | 11 | 0 | 21 |
+| dtolnay/semver #357 | 11 | 2 | 0 |
+| dtolnay/semver #358 | 11 | 2 | 0 |
+| dtolnay/semver #359 | 11 | 2 | 0 |
+| dtolnay/semver #360 | 10 | 2 | 1 |
+| fazibear/colorize #107 | no checks reported | — | — |
+| indexmap-rs/indexmap #457 | no checks reported | — | — |
+| indexmap-rs/indexmap #458 | no checks reported | — | — |
+| jekyll/jekyll #10079 | no checks reported | — | — |
 | jekyll/jekyll #10080 | no checks reported | — | — |
-| jpechaves/steam_api #196 | 1 (GitGuardian) | 0 | 0 |
-| tj/terminal-table #155 | no checks reported | — | — |
+| jpechaves/steam_api #196 | 10 | 0 | 1 |
+| jpechaves/steam_api #197 | 1 (GitGuardian) | 0 | 0 |
+| jpechaves/steam_api #198 | 10 | 0 | 1 |
+| jpechaves/steam_api #199 | 1 (GitGuardian) | 0 | 0 |
 | laravel/rust #184 | no checks reported | — | — |
 | laravel/rust #185 | no checks reported | — | — |
 | laravel/rust #186 | no checks reported | — | — |
 | laravel/rust #187 | no checks reported | — | — |
 | laravel/rust #188 | no checks reported | — | — |
+| laravel/rust #193 | no checks reported | — | — |
+| meilisearch/meilisearch-ruby #725 | 1 (CodeRabbit) | 0 | 0 |
+| meilisearch/meilisearch-ruby #726 | 1 (CodeRabbit) | 0 | 0 |
+| rails/importmap-rails #339 | 45 | 0 | 0 |
+| rails/jbuilder #627 | 25 | 0 | 0 |
+| rails/sprockets-rails #565 | 12 | 0 | 0 |
+| redis/redis-rb #1420 | no checks reported | — | — |
+| rust-itertools/itertools #1154 | no checks reported | — | — |
+| rust-lang/hashbrown #777 | 26 | 0 | 0 |
+| sharkdp/fd #2259 | 19 | 1 | 0 |
+| sinatra/sinatra #2207 | no checks reported | — | — |
+| tokio-rs/bytes #879 | no checks reported | — | — |
+| tokio-rs/bytes #881 | no checks reported | — | — |
+| withoutboats/heck #72 | no checks reported | — | — |
+| withoutboats/heck #73 | no checks reported | — | — |
+| matklad/once_cell #300 | 0 | 0 | 1 |
 | Byron/dua-cli #455 | 4 | 0 | 0 |
+| chronotope/chrono #1834 | 11 | 0 | 21 |
+| tj/terminal-table #155 | no checks reported | — | — |
 | console-rs/indicatif #877 | 11 | 0 | 0 |
-| jpechaves/steam_api #197 | 1 (GitGuardian) | 0 | 0 |
-| jpechaves/steam_api #198 | 1 (GitGuardian) | 0 | 0 |
-| jpechaves/steam_api #199 | 1 (GitGuardian) | 0 | 0 |
 
 Terminal-table #155 and indicatif #877 are merged. Chrono #1834, dua-cli #455
 and once_cell #300 are closed. All other rows are open.
 
-The chrono, semver and once_cell failures are unrelated to the changes.
+The chrono, semver, once_cell and steam_api failures are unrelated to the
+changes.
 
 - chrono #1834: 21 jobs fail. The failures include a `rust_msrv` dependency
   problem (`serde_core` needs Rust 1.71; the job uses 1.62), deprecation
@@ -426,20 +694,24 @@ The chrono, semver and once_cell failures are unrelated to the changes.
 - once_cell #300: the Rust job fails because the test cannot start the
   `reentrant_init_deadlocks` example binary. The change touches only the
   README.
+- steam_api #196 and #198: `bundler-audit` fails on `addressable 2.9.2`
+  advisories (CVE-2026-141524 and others). The branch does not change
+  dependencies.
 
 No failure comes from these changes.
 
 ## Repository state
 
-All branches listed above are pushed to their forks. For every open pull
-request, local HEAD equals the fork branch and the pull request head. The
-merged and closed branches remain on their forks.
+The open pull-request branches are on their forks. The head in each table row
+is the current head on GitHub. Local clones are clean where they exist; this
+record does not keep a local clone for every open pull request. The merged and
+closed branches remain on their forks.
 
-All working trees are clean. No uncommitted change remains.
+All checked working trees are clean. No uncommitted change remains.
 
-Commit author and committer on every branch: `Bindles
-<bindles2@gmail.com>`. All six importmap-rails #339 commits and the indicatif
-commit `1bf3a5e` have no AI footer.
+Commits in the local workspace use `Bindles <bindles2@gmail.com>`. All six
+importmap-rails #339 commits and the indicatif commit `1bf3a5e` have no AI
+footer.
 
 ## Commands used
 
@@ -478,12 +750,16 @@ gem build steam_api_client.gemspec
   a local build on Rust 1.97.1.
 - Terminal-table #155 merged on 2026-12-09 without checks on the branch. The
   local suite passed 167 examples.
-- The five open laravel/rust pull requests (#184 to #188) have no checks
-  reported yet. This is the first contribution from this account to that
-  repository, so a maintainer may need to approve the workflow run.
+- The six open laravel/rust pull requests (#184 to #188 and #193) have no
+  checks reported yet. The account has earlier closed pull requests there, but
+  no CI run has started on these six. A maintainer may need to approve the
+  workflow run.
 - laravel/rust #189 was closed as a repeat of closed PR #177 and #152.
 - laravel/rust #183 was closed as a duplicate of open PR #182.
 - dua-cli #455 was superseded by maintainer PR #456, which merged the same fix.
   All four checks on #455 passed before it was closed.
-- steam_api #197, #198 and #199 show only the GitGuardian check. The project CI
-  may need approval for a new contributor.
+- steam_api #196 and #198 show 11 checks: 10 pass and `bundler-audit` fails on
+  `addressable 2.9.2` advisories. #197 and #199 show only the GitGuardian
+  check. The workflow for those two may need approval for a new contributor.
+- GitHub shows changes requested on fd #2259 and steam_api #197 and #199. It
+  shows approval on steam_api #198 and rust-itertools #1154.
