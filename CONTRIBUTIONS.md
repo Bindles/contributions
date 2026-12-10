@@ -48,7 +48,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Keep non-SGR ANSI escape sequences during colorize | `5ffad4a` | 4 files, +40/−3 |
 | [457](https://github.com/indexmap-rs/indexmap/pull/457) | indexmap-rs/indexmap | #326 | Add insertion-order example to README | `5b09591` | 1 file, +17/−0 |
 | [458](https://github.com/indexmap-rs/indexmap/pull/458) | indexmap-rs/indexmap | #453 | Document consistency guarantees | `9444ac4` | 1 file, +12/−0 |
-| [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `e837df5` | 2 files, +45/−4 |
+| [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
 | [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `50fe23e` | 36 files, +88/−0 |
 | [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `e73f3e4` | 2 files, +10/−4 |
@@ -63,16 +63,16 @@ Full details are in [Pull request details](#pull-request-details).
 | [197](https://github.com/laravel/rust/pull/197) | laravel/rust | — | Require authentication for the sample private channel | `c17c55f` | 2 files, +39/−1 |
 | [198](https://github.com/laravel/rust/pull/198) | laravel/rust | — | Test the health endpoint | `a53bc76` | 1 file, +6/−0 |
 | [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `b37684c` | 2 files, +70/−11 |
-| [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `114c594` | 3 files, +70/−0 |
-| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `649a651` | 3 files, +123/−1 |
+| [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `e439bed` | 3 files, +70/−0 |
+| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `a581a78` | 3 files, +123/−1 |
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `c94370e` | 11 files, +259/−29 |
-| [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `317681c` | 1 file, +10/−0 |
-| [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `7932156` | 14 files, +71/−5 |
-| [1420](https://github.com/redis/redis-rb/pull/1420) | redis/redis-rb | #1340 | Make unsubscribe commands no-ops when not subscribed | `71a64ef` | 2 files, +8/−12 |
+| [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `d214a7d` | 1 file, +10/−0 |
+| [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `f2d65c6` | 14 files, +71/−5 |
+| [1420](https://github.com/redis/redis-rb/pull/1420) | redis/redis-rb | #1340 | Make unsubscribe commands no-ops when not subscribed | `1335afa` | 2 files, +8/−12 |
 | [1154](https://github.com/rust-itertools/itertools/pull/1154) | rust-itertools/itertools | — | Fix documentation typos | `ad6333d` | 2 files, +3/−3 |
-| [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in `get_disjoint_mut` | `630a674` | 1 file, +6/−2 |
+| [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in `get_disjoint_mut` | `ffba150` | 1 file, +6/−2 |
 | [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Prefix `./` to a dash basename in `{/}` | `bdee827` | 2 files, +20/−1 |
-| [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `399f2cf` | 2 files, +18/−0 |
+| [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `e7cd167` | 2 files, +18/−0 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement `From<Cow<'static, str>>` for `Bytes` | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `b303b97` | 3 files, +82/−8 |
 | [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
