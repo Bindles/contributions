@@ -10,7 +10,7 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-10: 36 open, 8 merged, and 35 closed pull requests. All 36
+Profile on 2026-12-10: 37 open, 8 merged, and 35 closed pull requests. All 37
 open pull requests are in the table below.
 
 Rules for new work:
@@ -62,6 +62,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [193](https://github.com/laravel/rust/pull/193) | laravel/rust | — | Make the default seeder safe to run twice | `b702e58` | 2 files, +19/−4 |
 | [197](https://github.com/laravel/rust/pull/197) | laravel/rust | — | Require authentication for the sample private channel | `c17c55f` | 2 files, +39/−1 |
 | [198](https://github.com/laravel/rust/pull/198) | laravel/rust | — | Test the health endpoint | `a53bc76` | 1 file, +6/−0 |
+| [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `6c0f5bb` | 2 files, +70/−11 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `114c594` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `649a651` | 3 files, +123/−1 |
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `70548c3` | 11 files, +259/−29 |
@@ -77,7 +78,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
 | [73](https://github.com/withoutboats/heck/pull/73) | withoutboats/heck | #69 | Add space case conversion | `b960610` | 2 files, +86/−0 |
 
-The table lists all 36 open pull requests on the profile on 2026-12-10.
+The table lists all 37 open pull requests on the profile on 2026-12-10.
 Merged and closed pull requests are listed below.
 
 GitHub shows changes requested on fd #2259 and steam_api #197 and #199. It
@@ -494,6 +495,23 @@ The `/up` health route had no test. The new test sends `GET /up` and asserts
 Check: `cargo test --test health` passes against PostgreSQL 18.7; `cargo fmt
 --check` and `cargo clippy --all-targets -- -D warnings` pass. No CI checks
 reported.
+
+### pandaman64/lean-regex #186
+
+Branch `bindles/parser-error-messages`, one commit, 2 files, +70/−11.
+
+`Regex.Syntax.Parser.Error` now quotes the characters in each message, adds a
+hint line for common mistakes, and prints an invalid code point as a number.
+The old code printed the result of `Nat.toDigits` as a list. The new `#guard`
+tests in `Regex/Syntax/Parser/Test.lean` check the message text. This is the
+message part of #94. The position and caret need a position in `Result.error`,
+which is a larger change.
+
+Lean 4.36.0 was installed through elan for this work. Check: `lake build`
+passes 94 jobs and `lake build RegexTest` passes 98 jobs, including the new
+guards. This repository accepts outside pull requests. The two other clear
+`good first issue` tasks already have open pull requests (#40237 and #46318 in
+mathlib4).
 
 ### meilisearch/meilisearch-ruby #725
 
