@@ -51,9 +51,9 @@ Full details are in [Pull request details](#pull-request-details).
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
 | [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `50fe23e` | 36 files, +88/−0 |
-| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `e73f3e4` | 2 files, +10/−4 |
-| [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `655163e` | 2 files, +44/−6 |
-| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `0e4b463` | 2 files, +26/−8 |
+| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `e8e17e1` | 4 files, +15/−4 |
+| [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `8a65cef` | 2 files, +44/−6 |
+| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `d823c5b` | 2 files, +26/−8 |
 | [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `b37684c` | 2 files, +70/−11 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `e439bed` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `a581a78` | 3 files, +123/−1 |
@@ -64,7 +64,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [1154](https://github.com/rust-itertools/itertools/pull/1154) | rust-itertools/itertools | — | Fix documentation typos | `ad6333d` | 2 files, +3/−3 |
 | [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in `get_disjoint_mut` | `ffba150` | 1 file, +6/−2 |
 | [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Prefix `./` to a dash basename in `{/}` | `bdee827` | 2 files, +20/−1 |
-| [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `e7cd167` | 2 files, +18/−0 |
+| [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `624999d` | 4 files, +24/−0 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement `From<Cow<'static, str>>` for `Bytes` | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `b303b97` | 3 files, +82/−8 |
 | [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
@@ -811,5 +811,15 @@ gem build steam_api_client.gemspec
 - steam_api #196 and #198 show 11 checks: 10 pass and `bundler-audit` fails on
   `addressable 2.9.2` advisories. #197 and #199 show only the GitGuardian
   check. The workflow for those two may need approval for a new contributor.
-- GitHub shows changes requested on fd #2259 and steam_api #197 and #199. It
-  shows approval on steam_api #198 and rust-itertools #1154.
+- Maintainer review on 2026-12-10: changes requested on fd #2259, steam_api
+  #197 and #199; approval on steam_api #198 and rust-itertools #1154.
+- fd #2259 needs a design answer: a `./` prefix is not the real basename when
+  the file is in a subfolder.
+- redis #1420 is declined on approach. The maintainer suggests a README note
+  about pub/sub with a connection pool instead of returning `nil`.
+- steam_api #197 now has the `json >= 2.0` bound, the lockfile line and the
+  CHANGELOG entry. No Ruby is installed here, so the changelog check and the
+  tests did not run.
+- steam_api #196 to #199 and sinatra #2207 are rebased on current `main`.
+  sinatra #2207 adds the CHANGELOG entry and the README sentence from the
+  review.
