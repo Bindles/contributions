@@ -62,7 +62,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [193](https://github.com/laravel/rust/pull/193) | laravel/rust | — | Make the default seeder safe to run twice | `b702e58` | 2 files, +19/−4 |
 | [197](https://github.com/laravel/rust/pull/197) | laravel/rust | — | Require authentication for the sample private channel | `c17c55f` | 2 files, +39/−1 |
 | [198](https://github.com/laravel/rust/pull/198) | laravel/rust | — | Test the health endpoint | `a53bc76` | 1 file, +6/−0 |
-| [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `6c0f5bb` | 2 files, +70/−11 |
+| [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `b37684c` | 2 files, +70/−11 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `114c594` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `649a651` | 3 files, +123/−1 |
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `70548c3` | 11 files, +259/−29 |
