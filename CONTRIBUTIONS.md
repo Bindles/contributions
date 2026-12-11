@@ -63,7 +63,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [1421](https://github.com/redis/redis-rb/pull/1421) | redis/redis-rb | #1340 | Document that pub/sub needs a dedicated connection | `8d4b2f5` | 1 file, +30/−0 |
 | [1154](https://github.com/rust-itertools/itertools/pull/1154) | rust-itertools/itertools | — | Fix documentation typos | `ad6333d` | 2 files, +3/−3 |
 | [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in `get_disjoint_mut` | `ffba150` | 1 file, +6/−2 |
-| [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Prefix `./` to a dash basename in `{/}` | `bdee827` | 2 files, +20/−1 |
+| [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Use the path for `{/}` and `{/.}` when the name starts with a dash | `438aac8` | 5 files, +147/−8 |
 | [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `624999d` | 4 files, +24/−0 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement `From<Cow<'static, str>>` for `Bytes` | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `b303b97` | 3 files, +82/−8 |
@@ -148,20 +148,27 @@ Check: `bundle exec rspec` gives 198 examples, 0 failures.
 
 ### sharkdp/fd #2259
 
-Branch `bindles/fd-exec-dash-basename`.
+Branch `bindles/fd-exec-dash-basename`, one commit, 5 files, +147/−8.
 
 With `{/}`, a file named `-rf.jpg` was passed to `--exec` as `-rf.jpg`, so a
-command could read it as an option. `{}` already keeps the `./` prefix, and
-`{/.}` does too through `remove_extension`. The change adds the prefix to the
-`{/}` token only when the basename starts with a dash.
+command could read it as an option. The first version added a `./` prefix to the
+basename. The reviewer declined it: for `a/b/-rf.jpg`, `./-rf.jpg` names a
+different file, or no file.
 
-Check: `cargo test fmt` passes 21 tests; `cargo fmt --check` is clean.
+The new design makes every placeholder value safe. `{/}` and `{/.}` return the
+path of the search result when the file name starts with `-`
+(`./a/b/-rf.jpg`, `./a/b/-rf`). `{//}` keeps the `./` prefix when the directory
+starts with `-`. `{.}` already did this. Normal names are unchanged. The design
+is in a comment on the pull request.
 
-Note: on Windows with Rust 1.97.1, `cargo build` fails in `src/filesystem.rs`
-because `Path::is_empty` is unstable. That line is untouched by this change.
-The tests were run with a temporary local edit to that line, which is not
-committed. CI: 19 checks pass and 1 is skipped. Review: changes requested; the
-reviewer linked a comment on issue #2256.
+Check: `cargo test --bin fd` passes 175 tests; `cargo fmt --check` is clean. A
+manual run on Windows with `a/b/-rf.jpg` gave the expected values. The new
+integration tests are `#[cfg(unix)]` and did not run here; CI runs them.
+
+Note: on Windows with Rust 1.97.1, the build fails in `src/filesystem.rs`
+because `Path::is_empty` is unstable. The tests were run with toolchain 1.99.0.
+That line is untouched by this change. Review: changes were requested on the
+first version; the maintainer has not reviewed the new version.
 
 ### chronotope/chrono #1834
 
@@ -718,7 +725,7 @@ do not fix a reported issue.
 | redis/redis-rb #1421 | no checks reported | — | — |
 | rust-itertools/itertools #1154 | no checks reported | — | — |
 | rust-lang/hashbrown #777 | 26 | 0 | 0 |
-| sharkdp/fd #2259 | 19 | 1 | 0 |
+| sharkdp/fd #2259 | run in progress | — | — |
 | sinatra/sinatra #2207 | no checks reported | — | — |
 | tokio-rs/bytes #879 | no checks reported | — | — |
 | tokio-rs/bytes #881 | no checks reported | — | — |
@@ -818,8 +825,9 @@ gem build steam_api_client.gemspec
   check. The workflow for those two may need approval for a new contributor.
 - Maintainer review on 2026-12-10: changes requested on fd #2259, steam_api
   #197 and #199; approval on steam_api #198 and rust-itertools #1154.
-- fd #2259 needs a design answer: a `./` prefix is not the real basename when
-  the file is in a subfolder.
+- fd #2259 has a new design on 2026-12-11: `{/}` and `{/.}` use the path when
+  the file name starts with `-`. The design is posted as a PR comment, and the
+  code is pushed. It waits for the maintainer.
 - redis #1420 is closed. The maintainer declined the approach: returning `nil`
   hides a misconfigured pool and changes public behavior. He suggests a README
   note about pub/sub with a connection pool instead. #1421 adds that note and
