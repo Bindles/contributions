@@ -162,8 +162,9 @@ starts with `-`. `{.}` already did this. Normal names are unchanged. The design
 is in a comment on the pull request.
 
 Check: `cargo test --bin fd` passes 175 tests; `cargo fmt --check` is clean. A
-manual run on Windows with `a/b/-rf.jpg` gave the expected values. The new
-integration tests are `#[cfg(unix)]` and did not run here; CI runs them.
+manual run on Windows with `a/b/-rf.jpg` gave the expected values. The three new
+integration tests are `#[cfg(unix)]`; they ran and passed in the Linux MSRV job
+on CI, with the rest of the suite. CI: 19 checks pass, 1 is skipped, 0 fail.
 
 Note: on Windows with Rust 1.97.1, the build fails in `src/filesystem.rs`
 because `Path::is_empty` is unstable. The tests were run with toolchain 1.99.0.
@@ -725,7 +726,7 @@ do not fix a reported issue.
 | redis/redis-rb #1421 | no checks reported | — | — |
 | rust-itertools/itertools #1154 | no checks reported | — | — |
 | rust-lang/hashbrown #777 | 26 | 0 | 0 |
-| sharkdp/fd #2259 | run in progress | — | — |
+| sharkdp/fd #2259 | 19 | 1 | 0 |
 | sinatra/sinatra #2207 | no checks reported | — | — |
 | tokio-rs/bytes #879 | no checks reported | — | — |
 | tokio-rs/bytes #881 | no checks reported | — | — |
