@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-10
+Last checked: 2026-12-11
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,7 +10,7 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-10: 29 open, 8 merged, and 43 closed pull requests. All 29
+Profile on 2026-12-11: 29 open, 8 merged, and 44 closed pull requests. All 29
 open pull requests are in the table below.
 
 Rules for new work:
@@ -60,7 +60,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `c94370e` | 11 files, +259/−29 |
 | [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `d214a7d` | 1 file, +10/−0 |
 | [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `f2d65c6` | 14 files, +71/−5 |
-| [1420](https://github.com/redis/redis-rb/pull/1420) | redis/redis-rb | #1340 | Make unsubscribe commands no-ops when not subscribed | `1335afa` | 2 files, +8/−12 |
+| [1421](https://github.com/redis/redis-rb/pull/1421) | redis/redis-rb | #1340 | Document that pub/sub needs a dedicated connection | `8d4b2f5` | 1 file, +30/−0 |
 | [1154](https://github.com/rust-itertools/itertools/pull/1154) | rust-itertools/itertools | — | Fix documentation typos | `ad6333d` | 2 files, +3/−3 |
 | [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in `get_disjoint_mut` | `ffba150` | 1 file, +6/−2 |
 | [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Prefix `./` to a dash basename in `{/}` | `bdee827` | 2 files, +20/−1 |
@@ -70,7 +70,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
 | [73](https://github.com/withoutboats/heck/pull/73) | withoutboats/heck | #69 | Add space case conversion | `b960610` | 2 files, +86/−0 |
 
-The table lists all 29 open pull requests on the profile on 2026-12-10.
+The table lists all 29 open pull requests on the profile on 2026-12-11.
 Merged and closed pull requests are listed below.
 
 GitHub shows changes requested on fd #2259 and steam_api #197 and #199. It
@@ -553,17 +553,21 @@ that Rails main no longer supports. It fixes #519.
 Check: a control PR on `master` showed 8 of 9 failing jobs fail without the
 change; the ninth was a cache flake. All 12 CI checks pass.
 
-### redis/redis-rb #1420
+### redis/redis-rb #1421
 
-Branch `fix-unsubscribe-without-subscription`, one commit, 2 files, +8/−12.
+Branch `docs-pubsub-pooling`, one commit, 1 file, +30/−0. This PR follows the
+closed PR #1420 and answers #1340 with documentation.
 
-`unsubscribe`, `punsubscribe` and `sunsubscribe` raised `SubscriptionError`
-when the client had no subscription. Teardown code can call them without a
-check, and the Redis server accepts them. The change returns `nil` when there is
-no subscription client. Block-less `subscribe` still raises. It fixes #1340.
+The connection pooling section of `README.md` now says that a subscription
+belongs to the `Redis` instance that opened it. A `ConnectionPool::Wrapper`
+hands each call a different instance, so `unsubscribe` can reach a connection
+that never subscribed. The new example keeps one dedicated `Redis` instance for
+the listener while other threads publish through the pool.
 
-Check: a focused local check passed; the full pub/sub suite needs a Redis
-server, which was not available. No CI checks reported.
+The note also says that `subscribe` opens a second socket, so the instance keeps
+its command connection free.
+
+Check: documentation only. No tests or CI checks were run.
 
 ### rust-itertools/itertools #1154
 
@@ -661,6 +665,7 @@ merged pull requests.
 | [193](https://github.com/laravel/rust/pull/193) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
 | [197](https://github.com/laravel/rust/pull/197) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
 | [198](https://github.com/laravel/rust/pull/198) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
+| [1420](https://github.com/redis/redis-rb/pull/1420) | redis/redis-rb | Closed by me on 2026-12-11. The maintainer declined the approach: returning `nil` hides a misconfigured pool and changes public behavior. A README note replaces it in #1421. |
 
 The branch `bindles/colored-hex-non-ascii` remains on the fork. It rejected
 non-ASCII hex input and covered both the short and long forms.
@@ -710,7 +715,7 @@ do not fix a reported issue.
 | rails/importmap-rails #339 | 45 | 0 | 0 |
 | rails/jbuilder #627 | 25 | 0 | 0 |
 | rails/sprockets-rails #565 | 12 | 0 | 0 |
-| redis/redis-rb #1420 | no checks reported | — | — |
+| redis/redis-rb #1421 | no checks reported | — | — |
 | rust-itertools/itertools #1154 | no checks reported | — | — |
 | rust-lang/hashbrown #777 | 26 | 0 | 0 |
 | sharkdp/fd #2259 | 19 | 1 | 0 |
@@ -815,8 +820,10 @@ gem build steam_api_client.gemspec
   #197 and #199; approval on steam_api #198 and rust-itertools #1154.
 - fd #2259 needs a design answer: a `./` prefix is not the real basename when
   the file is in a subfolder.
-- redis #1420 is declined on approach. The maintainer suggests a README note
-  about pub/sub with a connection pool instead of returning `nil`.
+- redis #1420 is closed. The maintainer declined the approach: returning `nil`
+  hides a misconfigured pool and changes public behavior. He suggests a README
+  note about pub/sub with a connection pool instead. #1421 adds that note and
+  leaves the behavior unchanged.
 - steam_api #197 now has the `json >= 2.0` bound, the lockfile line and the
   CHANGELOG entry. No Ruby is installed here, so the changelog check and the
   tests did not run.
