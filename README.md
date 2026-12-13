@@ -4,7 +4,7 @@ Pull requests I sent to libraries I use. The full record — every open pull
 request with its branch, diff size, the checks I ran and the result — is in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-**8 merged pull requests.**
+**32 merged pull requests.**
 
 ## Best evidence
 
@@ -18,14 +18,18 @@ request with its branch, diff size, the checks I ran and the result — is in
 
 ## The rest of the record
 
-- **Merged:** `rust-anything` #1541, #1542 and #1784; `console` #321;
-  `terminal-table` #155; plus three documentation fixes in `indicatif`,
-  `dialoguer` and `crossterm`.
+- **Merged:** the `rust-anything` batch #2299 to #2315 (17 pull requests on
+  13 December), `laravel/rust` #205, #206 and #208, `indexmap` #457,
+  `itertools` #1154, `steam_api` #198, plus the earlier `rust-anything` #1541,
+  #1542 and #1784, `console` #321, `terminal-table` #155 and three
+  documentation fixes in `indicatif`, `dialoguer` and `crossterm`.
 - **Open:** listed in
   [CONTRIBUTIONS.md](CONTRIBUTIONS.md#open-pull-requests). The strongest are
-  the two above, `jpechaves/steam_api` #198 and #199 (release tooling),
+  the two above, `jpechaves/steam_api` #199 and #197 (release tooling),
+  `redis/redis-rb` #1424 (fork safety, timeouts, pub/sub errors),
   `bkeepers/dotenv` #554 (quoted values in a command substitution) and
-  `sharkdp/fd` #2259 (a dash basename reached `--exec` as an option).
+  `laravel/rust` #216 (a guest could subscribe to the example private
+  channel).
 
 ## Rules I follow
 

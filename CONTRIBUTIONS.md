@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-11
+Last checked: 2026-12-13
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,7 +10,7 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-11: 29 open, 8 merged, and 44 closed pull requests. All 29
+Profile on 2026-12-13: 24 open, 32 merged, and 53 closed pull requests. All 24
 open pull requests are in the table below.
 
 Rules for new work:
@@ -46,36 +46,61 @@ Full details are in [Pull request details](#pull-request-details).
 | [359](https://github.com/dtolnay/semver/pull/359) | dtolnay/semver | #322 | Document wildcard aliases in version requirements | `0171187` | 1 file, +3/−1 |
 | [360](https://github.com/dtolnay/semver/pull/360) | dtolnay/semver | #350 | Document the pre-release caveat for partial comparators | `7dd6f07` | 1 file, +18/−0 |
 | [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Keep non-SGR ANSI escape sequences during colorize | `5ffad4a` | 4 files, +40/−3 |
-| [457](https://github.com/indexmap-rs/indexmap/pull/457) | indexmap-rs/indexmap | #326 | Add insertion-order example to README | `5b09591` | 1 file, +17/−0 |
-| [458](https://github.com/indexmap-rs/indexmap/pull/458) | indexmap-rs/indexmap | #453 | Document consistency guarantees | `9444ac4` | 1 file, +12/−0 |
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
-| [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `50fe23e` | 36 files, +88/−0 |
-| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `e8e17e1` | 4 files, +15/−4 |
-| [198](https://github.com/jpechaves/steam_api/pull/198) | jpechaves/steam_api | #185 | Reject untracked files before releasing the gem | `8a65cef` | 2 files, +44/−6 |
-| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `d823c5b` | 2 files, +26/−8 |
-| [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `b37684c` | 2 files, +70/−11 |
+| [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `4428784` | 35 files, +72/−0 |
+| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `aa689a3` | 4 files, +15/−4 |
+| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `b601325` | 3 files, +37/−7 |
+| [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `aa6c849` | 4 files, +786/−573 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `e439bed` | 3 files, +70/−0 |
-| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `a581a78` | 3 files, +123/−1 |
+| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `c7c994a` | 4 files, +124/−2 |
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `c94370e` | 11 files, +259/−29 |
 | [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `d214a7d` | 1 file, +10/−0 |
 | [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `f2d65c6` | 14 files, +71/−5 |
-| [1421](https://github.com/redis/redis-rb/pull/1421) | redis/redis-rb | #1340 | Document that pub/sub needs a dedicated connection | `8d4b2f5` | 1 file, +30/−0 |
-| [1154](https://github.com/rust-itertools/itertools/pull/1154) | rust-itertools/itertools | — | Fix documentation typos | `ad6333d` | 2 files, +3/−3 |
+| [1421](https://github.com/redis/redis-rb/pull/1421) | redis/redis-rb | #1340 | Document that pub/sub needs a dedicated connection | `9cab97f` | 1 file, +48/−0 |
+| [1424](https://github.com/redis/redis-rb/pull/1424) | redis/redis-rb | — | Fix fork safety, timeout classes, pub/sub errors and command gaps | `3e98fe8` | 13 files, +545/−33 |
 | [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in `get_disjoint_mut` | `ffba150` | 1 file, +6/−2 |
-| [2259](https://github.com/sharkdp/fd/pull/2259) | sharkdp/fd | #2256 | Use the path for `{/}` and `{/.}` when the name starts with a dash | `438aac8` | 5 files, +147/−8 |
-| [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `624999d` | 4 files, +24/−0 |
+| [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `772b44e` | 4 files, +45/−0 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement `From<Cow<'static, str>>` for `Bytes` | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `b303b97` | 3 files, +82/−8 |
-| [72](https://github.com/withoutboats/heck/pull/72) | withoutboats/heck | #58 | Document number handling in word boundaries | `fa1a019` | 1 file, +9/−0 |
-| [73](https://github.com/withoutboats/heck/pull/73) | withoutboats/heck | #69 | Add space case conversion | `b960610` | 2 files, +86/−0 |
+| [216](https://github.com/laravel/rust/pull/216) | laravel/rust | — | Require a signed-in user for the example private channel | `2722bd9` | 3 files, +74/−2 |
 
-The table lists all 29 open pull requests on the profile on 2026-12-11.
+The table lists all 24 open pull requests on the profile on 2026-12-13.
 Merged and closed pull requests are listed below.
 
-GitHub shows changes requested on fd #2259 and steam_api #197 and #199. It
-shows approval on steam_api #198 and rust-itertools #1154. The other open pull
-requests have no review decision, or they need review.
+GitHub shows changes requested on redis-rb #1421 and steam_api #197 and #199.
+The other open pull requests have no review decision, or they need review.
+
+## Merged and closed since 11 December
+
+Merged: 22 pull requests. The `rust-anything` batch (#2299 to #2315, 17
+pull requests) landed on 13 December, and `laravel/rust` #205, #206 and #208
+landed on 12 December. `indexmap` #457 and `itertools` #1154 also merged.
+
+Closed without merge: `laravel/rust` #204, #207, #209, #210, #211 and #215
+(the skill docs were replaced by a later batch), `sharkdp/fd` #2259 (the
+reviewer declined the `./` prefix design), `redis-rb` #1420 (replaced by
+#1424) and `indexmap` #458.
+
+## 13 December pass
+
+Every open pull request was checked against its review comments. These
+changed:
+
+| Pull request | What changed | Head |
+|---|---|---|
+| steam_api #196 | Rebased on `main`; the style-guard test was removed after the maintainer asked if it earns its place. The PR now only adds the comment to 35 files. | `4428784` |
+| steam_api #197 | Rebased; `json (>= 2.0)` in the lockfile and the gemspec, matching test, CHANGELOG entry. `gem build` is warning-free. | `aa689a3` |
+| steam_api #199 | Rebased, so the conflict and the audit failure are gone. The dry run keeps the clean-tree check, prints the skipped `git` steps, and the docs match. | `b601325` |
+| lean-regex #186 | The corpus CSVs were stale after the new messages. Both were regenerated; no test changed status. | `aa6c849` |
+| redis-rb #1421 | The two requested doc changes were already in the branch; the threads now have a reply with the current wording. | `9cab97f` |
+| redis-rb #1424 | The remaining SELECT tracking gaps are fixed: raw `SELECT`, pipeline and transaction, `dup(db:)`, and reconnect. | `3e98fe8` |
+| meilisearch-ruby #725 | The three CodeRabbit findings were already fixed at the head; each thread has a reply. | `e439bed` |
+| meilisearch-ruby #726 | `Metrics/ClassLength` raised to 556 in `.rubocop_todo.yml`, the same fix the repo used before. | `c7c994a` |
+| sinatra #2207 | README sentence for `host_authorization`, plus a test that an options hash keeps host authorization on. | `772b44e` |
+| laravel/rust #216 | Replaced the closed #197: `Authenticated<User>` on the example private channel, three tests, test-only Reverb config. CI green. | `2722bd9` |
+
+The detail blocks below describe earlier heads. The table above is current.
 
 ## Pull request details
 
