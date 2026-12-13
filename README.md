@@ -44,7 +44,7 @@ request with its branch, diff size, the checks I ran and the result — is in
 
 [`iron`](https://github.com/Bindles/iron) — a backend framework in Rust on tokio
 and axum, with resource routing, controllers, an ActiveRecord-shaped ORM,
-migrations, ERB views, sessions and CSRF. The tree has 1,538 `#[test]`
-functions. The last full gate on 13 December reported 3,020 tests and doc
-examples passing. Two workflows are red: the Browser gate and the supply
-chain.
+migrations, ERB views, sessions and CSRF. About 1,500 test functions. The test
+job is green. Two other workflows are red as of 13 December 2026: the browser
+gate and the supply chain scan. See the
+[workflow page](https://github.com/Bindles/iron/actions).
