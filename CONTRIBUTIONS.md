@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-13, 22:22 UTC
+Last checked: 2026-12-14, 22:18 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,8 +10,8 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-13, 22:22 UTC: 24 open, 32 merged, and 53 closed pull
-requests. All 24 open pull requests are in the table below.
+Profile on 2026-12-14, 22:18 UTC: 23 open, 38 merged, and 54 closed pull
+requests. All 23 open pull requests are in the table below.
 
 Rules for new work:
 
@@ -40,6 +40,7 @@ Full details are in [Pull request details](#pull-request-details).
 
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
+| [1497](https://github.com/BaaRai/ARTEX/pull/1497) | BaaRai/ARTEX | #1295 | Floor the seed-intent budget and name run-deadline pauses | `01e9e6d` | 8 files, +105/−35 |
 | [554](https://github.com/bkeepers/dotenv/pull/554) | bkeepers/dotenv | #530 | Preserve quoted values in command substitutions | `94ebf77` | 3 files, +28/−4 |
 | [357](https://github.com/dtolnay/semver/pull/357) | dtolnay/semver | #354 | Document `Comparator` invariants | `0d28687` | 1 file, +11/−0 |
 | [358](https://github.com/dtolnay/semver/pull/358) | dtolnay/semver | #326 | Implement `PartialEq` and `Eq` for `Error` | `60f5626` | 3 files, +26/−0 |
@@ -48,9 +49,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Keep non-SGR ANSI escape sequences during colorize | `5ffad4a` | 4 files, +40/−3 |
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | Stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
-| [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | #160 | Add `frozen_string_literal` to every lib file | `4428784` | 35 files, +72/−0 |
-| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata and declare its JSON dependency | `aa689a3` | 4 files, +15/−4 |
-| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | #186 | Make release dry runs read-only and tree-independent | `b601325` | 3 files, +37/−7 |
+| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | #191 | Fix gemspec metadata, declare JSON and bound it below 4 | `0b8bd10` | 4 files, +13/−4 |
 | [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | #94 | Improve parser error messages | `aa6c849` | 4 files, +786/−573 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add `render_template` client method | `e439bed` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign-key settings methods | `c7c994a` | 4 files, +124/−2 |
@@ -65,23 +64,26 @@ Full details are in [Pull request details](#pull-request-details).
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `b303b97` | 3 files, +82/−8 |
 | [216](https://github.com/laravel/rust/pull/216) | laravel/rust | — | Require a signed-in user for the example private channel | `2722bd9` | 3 files, +74/−2 |
 
-The table lists all 24 open pull requests on the profile on 2026-12-13,
-22:22 UTC.
+The table lists all 23 open pull requests on the profile on 2026-12-14,
+22:18 UTC.
 Merged and closed pull requests are listed below.
 
-GitHub shows changes requested on redis-rb #1421 and steam_api #197 and #199.
-The other open pull requests have no review decision, or they need review.
+GitHub shows changes requested on redis-rb #1421 and steam_api #197. Both
+threads have replies; they wait for the maintainer to re-review. The other
+open pull requests have no review decision, or they need review.
 
 ## Merged and closed since 11 December
 
-Merged: 22 pull requests. The `rust-anything` batch (#2299 to #2315, 17
-pull requests) landed on 13 December, and `laravel/rust` #205, #206 and #208
-landed on 12 December. `indexmap` #457 and `itertools` #1154 also merged.
+Merged: 28 pull requests. The `rust-anything` batch (#2299 to #2315, 17
+pull requests) landed on 13 December, and #2349 and #2350 landed on 14
+December. `laravel/rust` #205, #206 and #208 landed on 12 December.
+`indexmap` #457 and `itertools` #1154 also merged. `steam_api` #196 and #199
+and `BaaRai/ARTEX` #1493 and #1496 merged on 14 December.
 
 Closed without merge: `laravel/rust` #204, #207, #209, #210, #211 and #215
 (the skill docs were replaced by a later batch), `sharkdp/fd` #2259 (the
 reviewer declined the `./` prefix design), `redis-rb` #1420 (replaced by
-#1424) and `indexmap` #458.
+#1424), `indexmap` #458 and `BaaRai/ARTEX` #1492 (duplicate of #1376).
 
 ## 13 December pass
 
@@ -102,6 +104,15 @@ changed:
 | laravel/rust #216 | Replaced the closed #197: `Authenticated<User>` on the example private channel, three tests, test-only Reverb config. CI green. | `2722bd9` |
 
 The detail blocks below describe earlier heads. The table above is current.
+
+## 14 December pass
+
+- **BaaRai/ARTEX** #1493 and #1496 merged on 14 December at 22:13 UTC. #1497
+  is open with all checks passing. #1492 was closed as a duplicate of #1376,
+  which already made the same sha256 change on `main`.
+- **steam_api #197**: the three review points are fixed at `0b8bd10`; all 11
+  checks pass. The review still shows changes requested until the maintainer
+  re-reviews.
 
 ## Pull request details
 
@@ -380,9 +391,9 @@ rubygems.org, and updates the gemspec test.
 
 Check: the full minitest suite gives 302 runs, 1080 assertions, 0 failures;
 `gem build` succeeds with no warnings. `standardrb` passes on the branch.
-Review: changes requested. The reviewer asks for an updated `Gemfile.lock`, a
-lower bound on the `json` dependency, and a `CHANGELOG` entry. CI shows only
-GitGuardian passing.
+Review: the three requested points (lockfile, `json` lower bound and
+`CHANGELOG`) are fixed at `0b8bd10`. All 11 checks pass; the review state
+stays changes requested until the maintainer re-reviews.
 
 ### jpechaves/steam_api #198
 
@@ -411,9 +422,8 @@ command, no checkout or pull, and a dirty tree. The clean-tree assertion
 accepts both `--untracked-files` forms, so #198 can merge first.
 
 Check: the full minitest suite gives 304 runs, 1087 assertions, 0 failures;
-`ruby -c` is clean. Review: changes requested. The reviewer asks to rebase on
-#198, keep the clean-tree check in a dry run, print skipped steps, and update
-the release docs. CI shows only GitGuardian passing.
+`ruby -c` is clean. Review: the requested changes were made on the rebased
+branch. #199 merged on 2026-12-14 as `4072b4d`; all 11 checks passed.
 
 ### dtolnay/semver #357
 
@@ -666,23 +676,89 @@ Unicode, acronyms and numbers. It fixes #69.
 
 Check: `cargo test` passes; no CI checks reported.
 
+### BaaRai/ARTEX #1493
+
+Branch `fix/1295-runner-canceled`, one commit, 3 files, +27/−5. Merged as
+`e24929dd` on 2026-12-14.
+
+A sandbox call that ended on its own context was wrapped as
+`ErrRunnerUnavailable`, and the guard in `ExecInSandbox` then paused the whole
+task as if the runner had died. The change adds `ErrRunnerCanceled`, returns
+it on the three context-end paths in `sandbox/client.go`, and keeps `ctx.Err()`
+in the error chain. `IsUnavailable` is false for the new sentinel.
+
+Check: `gofmt`, `go build ./...`, `go test ./sandbox -run TestClient`,
+`go test ./agent -run Sandbox` and
+`go test ./server -run 'Sandbox|PausesOnlyForRunnerOutages|MCP'` passed. CI:
+`go`, `go-stable`, `govulncheck` and `helm` passed on the final run.
+
+### BaaRai/ARTEX #1496
+
+Branch `fix/1268-legacy-host-approval`, one commit, 2 files, +85/−0. Merged as
+`77d61730` on 2026-12-14.
+
+An install upgraded from a release that stored a single host as `kind='cidr'`
+with a /32 or /128 mask still had that row. Approving the bare host as
+`kind='ip'` inserted an `ip` twin and left the `cidr` row pending, so the scope
+banner asked again after every refresh. The change promotes a matching `ip` or
+`cidr` row on operator approval, normalizes it to `ip`, and deletes a legacy
+`cidr` twin when an `ip` row already exists.
+
+Check: `gofmt`, `go build ./...`, `go test ./db -run 'Scope'` and the new
+`TestOperatorApprovalPromotesLegacyHostCIDRRow` passed. CI: all checks passed.
+
+### BaaRai/ARTEX #1497
+
+Branch `fix/1295-seed-budget-run-deadline`, one commit, 8 files, +105/−35. Open.
+
+The seed-intent cap was 20% of the task or worker budget: 240 s at the default
+`run_seconds=1200`, and 180 s when nothing was configured. One slow streamed
+completion can take longer, so a normal seed run was killed by its own cap.
+The cap now stays at 20% but has a 10-minute floor (`SeedIntentBudgetFloor`)
+and never exceeds the worker's run timeout. The same change adds a
+`run_deadline` pause cause for a live sandbox call that returns a deadline
+error, and keeps an expired run deadline as a normal per-intent timeout that
+does not pause the task.
+
+Check: `gofmt`, `go build ./...`,
+`go test ./agent -run 'TestSeedIntentBudgetAndFirstWriteNotify|TestAbortCausesAreWellFormed'`
+and `go test ./server -run TestSandbox` passed. CI: all checks passed.
+
+### BaaRai/ARTEX #1492
+
+Branch `fix/1374-sha256-planning-fingerprint`, one commit, 2 files, +44/−2.
+Closed on 2026-12-14.
+
+The planning fingerprint used `md5()`, which a FIPS PostgreSQL rejects. The
+change used `sha256()` from core PostgreSQL. Upstream PR #1376 merged the same
+change first (`caf2cbfb`, follow-up `77037423`) with its own
+`TestPlanningSnapshotFingerprintIsSHA256`. This copy then declared a test with
+the same name, so vet failed. Closed as a duplicate with a comment that links
+#1376.
+
 ## Merged pull requests
 
 | # | Repository | Change | Head | Merge commit | Merged |
 |---|---|---|---|---|---|
 | [155](https://github.com/tj/terminal-table/pull/155) | tj/terminal-table | Return false from `Table#==` for non-table objects | `677a356` | `6e0b661` | 2026-12-09 |
 | [877](https://github.com/console-rs/indicatif/pull/877) | console-rs/indicatif | Fix typo in style docs | `1bf3a5e` | `e946637` | 2026-12-09 |
+| [196](https://github.com/jpechaves/steam_api/pull/196) | jpechaves/steam_api | Add `frozen_string_literal` to every lib file | `4428784` | `b639c4b` | 2026-12-14 |
+| [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | Make release dry runs read-only and tree-independent | `b601325` | `4072b4d` | 2026-12-14 |
+| [1493](https://github.com/BaaRai/ARTEX/pull/1493) | BaaRai/ARTEX | End a sandbox call on its own context as `ErrRunnerCanceled` | `bcb0ef8` | `e24929dd` | 2026-12-14 |
+| [1496](https://github.com/BaaRai/ARTEX/pull/1496) | BaaRai/ARTEX | Promote a legacy host `cidr` scope row on approval | `a6fbdfb` | `77d61730` | 2026-12-14 |
 
 Terminal-table #155 had no checks on its branch. Its local suite passed 167
-examples. Indicatif #877 had 11 passing checks.
+examples. Indicatif #877 had 11 passing checks. The four rows added on 14
+December passed all their checks.
 
-These are the merged pull requests with notes here. The profile has six other
+These are the merged pull requests with notes here. The profile has 32 other
 merged pull requests.
 
 ## Closed pull requests
 
 | # | Repository | Reason |
 |---|---|---|
+| [1492](https://github.com/BaaRai/ARTEX/pull/1492) | BaaRai/ARTEX | Duplicate. #1376 merged the same sha256 change on 2026-12-14 (`caf2cbfb`); the test name collided with the merged test, so vet failed. |
 | [234](https://github.com/colored-rs/colored/pull/234) | colored-rs/colored | Duplicate. Open PR #230 already fixed issue #228 in the same file. |
 | [183](https://github.com/laravel/rust/pull/183) | laravel/rust | Duplicate. Open PR #182 makes the same three-line change to the database skill. |
 | [189](https://github.com/laravel/rust/pull/189) | laravel/rust | Repeat. Closed PR #177 already added README setup instructions, and #152 was declined. |
@@ -708,6 +784,7 @@ non-ASCII hex input and covered both the short and long forms.
 
 | Branch | Repository | Head | Base | Content |
 |---|---|---|---|---|
+| `chore/lf-line-endings` | BaaRai/ARTEX fork | `9daf8da` | upstream `main`, 1 commit | Pin Go and web files to LF so gofmt and Biome do not report CRLF on Windows; no PR |
 | `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
 | `bindles/terminal-table-polish` | tj/terminal-table fork | `a123521` | upstream `master`, 4 commits | No PR. Packaging, equality, stale-row fix (PR #150 closed after #151 removed the cache) and docs; 13 files, +151/−62 |
 | `bindles/walkdir-polish` | BurntSushi/walkdir fork | `5798a00` | `c9b5568`, 3 commits | Docs, error messages, dead 2.x sources, clippy fixes; 16 files, +222/−1583 |
@@ -781,9 +858,10 @@ changes.
 - once_cell #300: the Rust job fails because the test cannot start the
   `reentrant_init_deadlocks` example binary. The change touches only the
   README.
-- steam_api #196 and #198: `bundler-audit` fails on `addressable 2.9.2`
-  advisories (CVE-2026-141524 and others). The branch does not change
-  dependencies.
+- steam_api #196 to #199: `bundler-audit` used to fail on `addressable 2.9.2`
+  advisories (CVE-2026-141524 and others), which the branches do not change.
+  The rebased heads now pass all 11 checks; #196 and #199 merged on
+  2026-12-14.
 
 No failure comes from these changes.
 
@@ -794,7 +872,9 @@ is the current head on GitHub. Local clones are clean where they exist; this
 record does not keep a local clone for every open pull request. The merged and
 closed branches remain on their forks.
 
-The checked working trees are clean. This record is committed and pushed.
+The checked working trees are clean. The ARTEX local `main`, the four PR
+branches and the line-ending branch are pushed to the fork. This record is
+committed and pushed.
 
 Commits in the local workspace use `Bindles <bindlez@gmail.com>`. All six
 importmap-rails #339 commits, the indicatif commit `1bf3a5e`, and the three new
@@ -847,11 +927,12 @@ gem build steam_api_client.gemspec
 - laravel/rust #183 was closed as a duplicate of open PR #182.
 - dua-cli #455 was superseded by maintainer PR #456, which merged the same fix.
   All four checks on #455 passed before it was closed.
-- steam_api #196 and #198 show 11 checks: 10 pass and `bundler-audit` fails on
-  `addressable 2.9.2` advisories. #197 and #199 show only the GitGuardian
-  check. The workflow for those two may need approval for a new contributor.
-- Maintainer review on 2026-12-10: changes requested on fd #2259, steam_api
-  #197 and #199; approval on steam_api #198 and rust-itertools #1154.
+- steam_api #196, #197, #198 and #199 each show 11 checks; all pass. #196 and
+  #199 merged on 2026-12-14.
+- Maintainer review: fd #2259 asked for a new design (done); steam_api #197
+  asked for the json bound, the lockfile line and the changelog move (done,
+  waiting for re-review); #198 and #199 were approved, and #199 merged on
+  2026-12-14.
 - fd #2259 has a new design on 2026-12-11: `{/}` and `{/.}` use the path when
   the file name starts with `-`. The design is posted as a PR comment, and the
   code is pushed. It waits for the maintainer.
@@ -859,9 +940,10 @@ gem build steam_api_client.gemspec
   hides a misconfigured pool and changes public behavior. He suggests a README
   note about pub/sub with a connection pool instead. #1421 adds that note and
   leaves the behavior unchanged.
-- steam_api #197 now has the `json >= 2.0` bound, the lockfile line and the
-  CHANGELOG entry. No Ruby is installed here, so the changelog check and the
-  tests did not run.
-- steam_api #196 to #199 and sinatra #2207 are rebased on current `main`.
-  sinatra #2207 adds the CHANGELOG entry and the README sentence from the
-  review.
+- steam_api #197 now has `json >= 2.0, < 4`, the lockfile line and the
+  CHANGELOG entry under Fixed, all at `0b8bd10`. All 11 checks pass; the review
+  still shows changes requested until the maintainer re-reviews.
+- steam_api #197 and sinatra #2207 are rebased on current `main`. #196 and
+  #199 merged on 2026-12-14. sinatra #2207 adds the CHANGELOG entry and the
+  README sentence from the review.
+- BaaRai/ARTEX #1497 is open with all checks passing. It waits for review.
