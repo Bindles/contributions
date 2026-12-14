@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-14, 22:18 UTC
+Last checked: 2026-12-14, 23:09 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,7 +10,7 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-14, 22:18 UTC: 23 open, 38 merged, and 54 closed pull
+Profile on 2026-12-14, 23:09 UTC: 23 open, 38 merged, and 54 closed pull
 requests. All 23 open pull requests are in the table below.
 
 Rules for new work:
@@ -40,7 +40,7 @@ Full details are in [Pull request details](#pull-request-details).
 
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
-| [1497](https://github.com/BaaRai/ARTEX/pull/1497) | BaaRai/ARTEX | #1295 | Floor the seed-intent budget and name run-deadline pauses | `01e9e6d` | 8 files, +105/−35 |
+| [1497](https://github.com/BaaRai/ARTEX/pull/1497) | BaaRai/ARTEX | #1295 | Floor the seed-intent budget and name run-deadline pauses | `4d2a383` | 12 files, +208/−48 |
 | [554](https://github.com/bkeepers/dotenv/pull/554) | bkeepers/dotenv | #530 | Preserve quoted values in command substitutions | `94ebf77` | 3 files, +28/−4 |
 | [357](https://github.com/dtolnay/semver/pull/357) | dtolnay/semver | #354 | Document `Comparator` invariants | `0d28687` | 1 file, +11/−0 |
 | [358](https://github.com/dtolnay/semver/pull/358) | dtolnay/semver | #326 | Implement `PartialEq` and `Eq` for `Error` | `60f5626` | 3 files, +26/−0 |
@@ -65,12 +65,13 @@ Full details are in [Pull request details](#pull-request-details).
 | [216](https://github.com/laravel/rust/pull/216) | laravel/rust | — | Require a signed-in user for the example private channel | `2722bd9` | 3 files, +74/−2 |
 
 The table lists all 23 open pull requests on the profile on 2026-12-14,
-22:18 UTC.
+23:09 UTC.
 Merged and closed pull requests are listed below.
 
-GitHub shows changes requested on redis-rb #1421 and steam_api #197. Both
-threads have replies; they wait for the maintainer to re-review. The other
-open pull requests have no review decision, or they need review.
+GitHub shows changes requested on redis-rb #1421, steam_api #197 and
+BaaRai/ARTEX #1497. All three threads have replies; they wait for the
+maintainer to re-review. The other open pull requests have no review decision,
+or they need review.
 
 ## Merged and closed since 11 December
 
@@ -108,8 +109,10 @@ The detail blocks below describe earlier heads. The table above is current.
 ## 14 December pass
 
 - **BaaRai/ARTEX** #1493 and #1496 merged on 14 December at 22:13 UTC. #1497
-  is open with all checks passing. #1492 was closed as a duplicate of #1376,
-  which already made the same sha256 change on `main`.
+  is open. The maintainer asked for two fixes: derive the pause cause from the
+  task context, and keep a real HTTP transport timeout as `sandbox_unavailable`.
+  Both are fixed at `4d2a383` with all checks passing. #1492 was closed as a
+  duplicate of #1376, which already made the same sha256 change on `main`.
 - **steam_api #197**: the three review points are fixed at `0b8bd10`; all 11
   checks pass. The review still shows changes requested until the maintainer
   re-reviews.
@@ -709,20 +712,22 @@ Check: `gofmt`, `go build ./...`, `go test ./db -run 'Scope'` and the new
 
 ### BaaRai/ARTEX #1497
 
-Branch `fix/1295-seed-budget-run-deadline`, one commit, 8 files, +105/−35. Open.
+Branch `fix/1295-seed-budget-run-deadline`, one commit, 12 files, +208/−48. Open.
 
 The seed-intent cap was 20% of the task or worker budget: 240 s at the default
 `run_seconds=1200`, and 180 s when nothing was configured. One slow streamed
 completion can take longer, so a normal seed run was killed by its own cap.
 The cap now stays at 20% but has a 10-minute floor (`SeedIntentBudgetFloor`)
-and never exceeds the worker's run timeout. The same change adds a
-`run_deadline` pause cause for a live sandbox call that returns a deadline
-error, and keeps an expired run deadline as a normal per-intent timeout that
-does not pause the task.
+and never exceeds the worker's run timeout. The same change names the pause
+from the task context: while it is alive, a runner transport timeout, including
+a real HTTP client timeout, pauses with `sandbox_unavailable`; `run_deadline` is
+used only when the task context itself has expired. An expired run context
+still returns a normal per-intent timeout and does not pause the task.
 
-Check: `gofmt`, `go build ./...`,
+Check: `gofmt`, `go build ./...`, `go vet ./server ./agent`,
 `go test ./agent -run 'TestSeedIntentBudgetAndFirstWriteNotify|TestAbortCausesAreWellFormed'`
-and `go test ./server -run TestSandbox` passed. CI: all checks passed.
+and `go test ./server -run 'TestSandbox|TestTaskMCP'` passed. CI: all checks
+passed on `4d2a383`.
 
 ### BaaRai/ARTEX #1492
 
@@ -946,4 +951,6 @@ gem build steam_api_client.gemspec
 - steam_api #197 and sinatra #2207 are rebased on current `main`. #196 and
   #199 merged on 2026-12-14. sinatra #2207 adds the CHANGELOG entry and the
   README sentence from the review.
-- BaaRai/ARTEX #1497 is open with all checks passing. It waits for review.
+- BaaRai/ARTEX #1497 is open. The maintainer asked for the task-context pause
+  fix; it is fixed at `4d2a383` with all checks passing, and waits for
+  re-review.
