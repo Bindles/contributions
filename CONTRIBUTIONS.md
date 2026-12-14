@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-14, 23:09 UTC
+Last checked: 2026-12-14, 23:21 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,7 +10,7 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-14, 23:09 UTC: 23 open, 38 merged, and 54 closed pull
+Profile on 2026-12-14, 23:21 UTC: 23 open, 38 merged, and 54 closed pull
 requests. All 23 open pull requests are in the table below.
 
 Rules for new work:
@@ -65,7 +65,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [216](https://github.com/laravel/rust/pull/216) | laravel/rust | — | Require a signed-in user for the example private channel | `2722bd9` | 3 files, +74/−2 |
 
 The table lists all 23 open pull requests on the profile on 2026-12-14,
-23:09 UTC.
+23:21 UTC.
 Merged and closed pull requests are listed below.
 
 GitHub shows changes requested on redis-rb #1421, steam_api #197 and
@@ -389,14 +389,16 @@ The description said Faraday was the only dependency, but the gem also uses
 `faraday-retry`, and `lib/steam_api_client.rb` requires `json` without a
 declaration. `source_code_uri` repeated `homepage_uri`, so `gem build` warned,
 and `allowed_push_host` was missing. The change names both HTTP dependencies,
-declares `json`, drops the duplicate source link, sets the push host to
+declares `json` at `>= 2.0, < 4`, drops the duplicate source link, sets the push host to
 rubygems.org, and updates the gemspec test.
 
-Check: the full minitest suite gives 302 runs, 1080 assertions, 0 failures;
+Check: the full minitest suite gives 313 runs, 1106 assertions, 0 failures;
 `gem build` succeeds with no warnings. `standardrb` passes on the branch.
-Review: the three requested points (lockfile, `json` lower bound and
-`CHANGELOG`) are fixed at `0b8bd10`. All 11 checks pass; the review state
-stays changes requested until the maintainer re-reviews.
+Review: all three requested points are fixed at `0b8bd10`: `json` is
+`>= 2.0, < 4` in the gemspec, test and lockfile, and the CHANGELOG entry is
+under `### Fixed`. The branch includes #201, so `bundler-audit` passes. All
+11 checks pass; the review state stays changes requested until the
+maintainer re-reviews.
 
 ### jpechaves/steam_api #198
 
