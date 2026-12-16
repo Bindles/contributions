@@ -1,10 +1,11 @@
 # Open-source contribution record
 
-Pull requests I sent to libraries I use. The full record — every open pull
-request with its branch, diff size, the checks I ran and the result — is in
+Pull requests I sent to libraries I use. The record lists the open pull
+requests with their issue, head commit and diff, and gives notes and check
+results for the pull requests written up below. It is in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-**82 merged pull requests.**
+**99 open, 82 merged pull requests.**
 
 ## Best evidence
 
@@ -27,13 +28,11 @@ request with its branch, diff size, the checks I ran and the result — is in
   `BaaRai/ARTEX` #1493, #1496 and #1497, plus the earlier `rust-anything` #1541,
   #1542 and #1784, `console` #321, `terminal-table` #155 and three
   documentation fixes in `indicatif`, `dialoguer` and `crossterm`.
-- **Open:** listed in
+- **Open:** the pull requests open at the last check are listed in
   [CONTRIBUTIONS.md](CONTRIBUTIONS.md#open-pull-requests). The strongest are
   `rails/importmap-rails` #339 and `tokio-rs/bytes` #881 above,
-  `redis/redis-rb` #1424 (fork safety, timeouts, pub/sub errors),
-  `bkeepers/dotenv` #554 (quoted values in a command substitution) and
-  `laravel/rust` #216 (a guest could subscribe to the example private
-  channel). The record's open table is the 2026-12-14 snapshot.
+  `redis/redis-rb` #1424 (fork safety, timeouts, pub/sub errors) and
+  `bkeepers/dotenv` #554 (quoted values in a command substitution).
 
 ## Rules I follow
 
