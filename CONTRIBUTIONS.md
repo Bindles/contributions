@@ -872,10 +872,52 @@ merged pull requests.
 The branch `bindles/colored-hex-non-ascii` remains on the fork. It rejected
 non-ASCII hex input and covered both the short and long forms.
 
+## 16 December Rust branch check
+
+Checked the four Rust branches on 2026-12-16. None is merged and none has an
+open or closed pull request. All five related issues (#10810, #3154, #1760,
+#2033 and #5798) are still open. No comment asks for an answer, so no comment
+was posted.
+
+Both jj branches were six commits behind `origin/main`. They were rebased onto
+current `main` and force-pushed to the jj fork. The new heads are `ff2c918`
+for copy detection and `e056283` for `jj purge`. After the rebase,
+`test_diff_command` passes 40 tests, `test_git_backend` passes 7 tests,
+`test_purge_command` passes 8 tests, and nightly `cargo fmt --all -- --check`
+passes in both clones.
+
+The fd branch is based on current `master` and still has two commits. It fixes
+both #1760 and #2033. Two other open pull requests, #2041 and #2061, also fix
+#2033; both conflict with current `master` and neither has a review. The
+helix branch is based on current `master` and has one commit. No language
+ships a `conceal.scm` query yet, so users need a local query file to see
+conceal at work. The helix changes were not viewed in a real terminal.
+
+Next steps, in order:
+
+1. Split the fd #2033 commit into its own branch before opening a pull
+   request, or coordinate with #2041 and #2061. One issue per pull request is
+   easier to review.
+2. Add first-party Helix conceal queries for one or two languages and test
+   them with `cargo xtask query-check`.
+3. Allow empty Helix conceal replacements. The query code rejects an empty
+   `conceal` value, so queries cannot hide markup.
+4. Add Windows or platform-neutral tests for fd parallel batch mode. The new
+   integration tests return early on Windows.
+5. Add memory bounds or spooling for fd parallel batch output.
+6. Rename or alias `jj purge --ignored` to `--include-ignored` to match
+   `jj file track`.
+7. Measure the #10810 reproduction and add a Helix large-file conceal
+   benchmark before more optimization.
+
 ## Branches without a pull request
 
 | Branch | Repository | Head | Base | Content |
 |---|---|---|---|---|
+| `bindles/copy-detection-path-filter` | jj-vcs/jj fork | `ff2c918` | upstream `main`, 1 commit | No PR; path filter for copy detection (#10810). 8 files, +420/−75; focused tests pass after rebase |
+| `bindles/jj-purge` | jj-vcs/jj fork | `e056283` | upstream `main`, 1 commit | No PR; add `jj purge` (#3154). 11 files, +1051/−101; 8 tests pass after rebase |
+| `bindles/fd-exec-batch` | sharkdp/fd fork | `1bbc0dc` | upstream `master`, 2 commits | No PR; parallel `--exec-batch` (#1760) and ordered batch commands (#2033). 9 files, +731/−34 |
+| `bindles/helix-conceal` | helix-editor/helix fork | `e379fce` | upstream `master`, 1 commit | No PR; conceal mode (#5798). 18 files, +862/−25; UI not viewed in a terminal |
 | `chore/lf-line-endings` | BaaRai/ARTEX fork | `9daf8da` | upstream `main`, 1 commit | Pin Go and web files to LF so gofmt and Biome do not report CRLF on Windows; no PR |
 | `wave/parallel-1` | BaaRai/ARTEX fork | `8068cb4a` | — | Integration snapshots from 15 December for PRs #1403, #1561, #1571 and #995; pushed, no PR |
 | `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
@@ -1044,3 +1086,11 @@ gem build steam_api_client.gemspec
   The merged change has 5 files, +203/−32; the review fixes are in it.
 - BaaRai/ARTEX #1562 was closed as a duplicate of #1546. The branch
   `fix/1542-claim-heartbeat-expiry` is pushed at `a6afb90`.
+- The four Rust branches (copy detection, `jj purge`, fd parallel batch and
+  helix conceal) have no pull request yet. All five related issues remain
+  open; no review comment needs an answer. Heads and checks are in the
+  16 December Rust branch check section.
+- Top follow-ups for those branches: split fd #2033 from #1760 because open
+  PRs #2041 and #2061 cover #2033; add Helix conceal queries and empty
+  replacements; add Windows fd tests; align `jj purge --ignored` with
+  `jj file track --include-ignored`.
