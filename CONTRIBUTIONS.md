@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-16, 06:43 UTC
+Last checked: 2026-12-16, 21:47 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,8 +10,8 @@ the merged and closed pull requests that have notes here, the branches kept
 without a pull request, the checks that were run, and the items still open.
 The profile has other closed work that is not part of this record.
 
-Profile on 2026-12-16, 06:43 UTC: 99 open, 82 merged, and 58 closed
-without merge. All 99 open pull requests are in the table below.
+Profile on 2026-12-16, 21:47 UTC: 33 open, 152 merged, and 80 closed
+without merge. All 33 open pull requests are in the table below.
 
 Rules for new work:
 
@@ -40,116 +40,42 @@ Full details are in [Pull request details](#pull-request-details).
 
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
-| [1561](https://github.com/BaaRai/ARTEX/pull/1561) | BaaRai/ARTEX | #1221 | fix(intercept): skip request body data when extracting targets | `36a90e3` | 5 files, +396/−4 |
-| [1569](https://github.com/BaaRai/ARTEX/pull/1569) | BaaRai/ARTEX | #1527 | fix(web): use logical CSS utilities for RTL support | `cb402a0` | 92 files, +510/−366 |
-| [1570](https://github.com/BaaRai/ARTEX/pull/1570) | BaaRai/ARTEX | #1522 | feat(findings): archive and restore findings | `c4fce23` | 26 files, +743/−75 |
-| [1576](https://github.com/BaaRai/ARTEX/pull/1576) | BaaRai/ARTEX | #995 | feat(browser): add opt-in headed shared-browser mode (#995) | `8811309` | 19 files, +271/−11 |
-| [1577](https://github.com/BaaRai/ARTEX/pull/1577) | BaaRai/ARTEX | #1403 | feat(templates): seed deterministic goals from Task Templates (#1403) | `81fcf47` | 30 files, +1285/−80 |
+| [1569](https://github.com/BaaRai/ARTEX/pull/1569) | BaaRai/ARTEX | #1527 | fix(web): use logical CSS utilities for RTL support | `f8c4860` | 93 files, +515/−371 |
+| [1570](https://github.com/BaaRai/ARTEX/pull/1570) | BaaRai/ARTEX | #1522 | feat(findings): archive and restore findings | `c600307` | 27 files, +748/−74 |
+| [1576](https://github.com/BaaRai/ARTEX/pull/1576) | BaaRai/ARTEX | #995 | feat(browser): add opt-in headed shared-browser mode (#995) | `3148e46` | 20 files, +272/−11 |
+| [1577](https://github.com/BaaRai/ARTEX/pull/1577) | BaaRai/ARTEX | #1403 | feat(templates): seed deterministic goals from Task Templates (#1403) | `2f48dcc` | 31 files, +1301/−81 |
 | [1579](https://github.com/BaaRai/ARTEX/pull/1579) | BaaRai/ARTEX | #1412 | fix(agent): accept OpenAI-compatible content chunk lists (#1412) | `e527b17` | 5 files, +902/−0 |
 | [1580](https://github.com/BaaRai/ARTEX/pull/1580) | BaaRai/ARTEX | #1194 | fix(intercept): show holder intent summary in lease conflicts (#1194) | `381facb` | 9 files, +396/−22 |
-| [43](https://github.com/Bindles/bufferx/pull/43) | Bindles/bufferx | — | T176: responsive panel and keyboard focus | `971ab2a` | 9 files, +130/−46 |
+| [1627](https://github.com/BaaRai/ARTEX/pull/1627) | BaaRai/ARTEX | #1521 | feat(findings): add structured affected URLs | `0738749` | 17 files, +831/−61 |
 | [554](https://github.com/bkeepers/dotenv/pull/554) | bkeepers/dotenv | #530 | Preserve quoted variable values in command substitutions | `94ebf77` | 3 files, +28/−4 |
 | [357](https://github.com/dtolnay/semver/pull/357) | dtolnay/semver | #354 | Document Comparator invariants | `0d28687` | 1 file, +11/−0 |
 | [358](https://github.com/dtolnay/semver/pull/358) | dtolnay/semver | #326 | Implement PartialEq and Eq for Error | `60f5626` | 3 files, +26/−0 |
 | [359](https://github.com/dtolnay/semver/pull/359) | dtolnay/semver | #322 | Document wildcard aliases in version requirements | `0171187` | 1 file, +3/−1 |
 | [360](https://github.com/dtolnay/semver/pull/360) | dtolnay/semver | — | Document pre-release caveat for partial comparators | `7dd6f07` | 1 file, +18/−0 |
-| [2423](https://github.com/erkamyaman/rust-anything/pull/2423) | erkamyaman/rust-anything | — | test: register gate_junit suite in contributor guide and test areas | `ca39c32` | 2 files, +3/−1 |
-| [2424](https://github.com/erkamyaman/rust-anything/pull/2424) | erkamyaman/rust-anything | — | fix(ruby): export inline module_function definitions and one-line group gems | `ecd62ad` | 1 file, +144/−17 |
-| [2425](https://github.com/erkamyaman/rust-anything/pull/2425) | erkamyaman/rust-anything | — | fix(java): ignore comments and whitespace in import specifiers | `f19f2a5` | 1 file, +45/−7 |
-| [2426](https://github.com/erkamyaman/rust-anything/pull/2426) | erkamyaman/rust-anything | — | fix(c): resolve returned pointers to their actual parameter | `ddba502` | 1 file, +168/−15 |
-| [2427](https://github.com/erkamyaman/rust-anything/pull/2427) | erkamyaman/rust-anything | — | fix(kotlin): recognize *Tests.kt files and parse Android imports | `6cad6c2` | 2 files, +63/−7 |
-| [2428](https://github.com/erkamyaman/rust-anything/pull/2428) | erkamyaman/rust-anything | — | fix(csharp): ignore formatting around member calls and qualified types | `67b687d` | 1 file, +77/−16 |
-| [2429](https://github.com/erkamyaman/rust-anything/pull/2429) | erkamyaman/rust-anything | — | fix(php): keep functions whose defaults change in the wrapper | `d130768` | 1 file, +137/−22 |
-| [2430](https://github.com/erkamyaman/rust-anything/pull/2430) | erkamyaman/rust-anything | — | fix(mismatch): read only real number markers as numbers | `b2c0885` | 1 file, +43/−6 |
-| [2431](https://github.com/erkamyaman/rust-anything/pull/2431) | erkamyaman/rust-anything | — | fix(reports): validate saved known-failure progress and truncate history commits safely | `8073fff` | 2 files, +105/−2 |
-| [2432](https://github.com/erkamyaman/rust-anything/pull/2432) | erkamyaman/rust-anything | — | fix(python-obligations): read variables inside nested shell defaults | `61af188` | 1 file, +25/−7 |
-| [2433](https://github.com/erkamyaman/rust-anything/pull/2433) | erkamyaman/rust-anything | — | fix(python): ignore unbound module segments in type-alias shadowing | `4e44d59` | 1 file, +46/−5 |
-| [2434](https://github.com/erkamyaman/rust-anything/pull/2434) | erkamyaman/rust-anything | — | fix(ts): track destructured module state and Object generic JSDoc maps | `ab3e982` | 2 files, +28/−5 |
-| [2435](https://github.com/erkamyaman/rust-anything/pull/2435) | erkamyaman/rust-anything | — | fix(obligations): keep erased type-only imports out of runtime checks | `3b5767b` | 5 files, +58/−26 |
-| [2441](https://github.com/erkamyaman/rust-anything/pull/2441) | erkamyaman/rust-anything | — | fix(lift): wrap only top-level JS function declarations | `07518d2` | 1 file, +63/−5 |
-| [2442](https://github.com/erkamyaman/rust-anything/pull/2442) | erkamyaman/rust-anything | — | fix(app-capture): publish case config only after case files move | `016e722` | 1 file, +36/−4 |
-| [2443](https://github.com/erkamyaman/rust-anything/pull/2443) | erkamyaman/rust-anything | — | fix(coverage): reject fractional Python float markers | `62dfafd` | 2 files, +20/−1 |
-| [2444](https://github.com/erkamyaman/rust-anything/pull/2444) | erkamyaman/rust-anything | — | fix(mcp): validate app_record stderr and error_bodies before recording | `6b32357` | 1 file, +56/−2 |
-| [2445](https://github.com/erkamyaman/rust-anything/pull/2445) | erkamyaman/rust-anything | — | fix(effects): blank nested Swift block comments to the outer end | `1d52f2d` | 1 file, +12/−5 |
-| [2446](https://github.com/erkamyaman/rust-anything/pull/2446) | erkamyaman/rust-anything | — | fix(http): reject conflicting Content-Length request headers | `f36a445` | 1 file, +32/−3 |
-| [2450](https://github.com/erkamyaman/rust-anything/pull/2450) | erkamyaman/rust-anything | — | fix(analyze): resolve root directory imports to index files | `f60938d` | 1 file, +13/−1 |
-| [2451](https://github.com/erkamyaman/rust-anything/pull/2451) | erkamyaman/rust-anything | — | fix(ruby-codegen): avoid shadow local names that match parameters | `ae4e700` | 1 file, +121/−22 |
-| [2452](https://github.com/erkamyaman/rust-anything/pull/2452) | erkamyaman/rust-anything | — | fix(python-codegen): keep string defaults that use the other quote | `9a59942` | 1 file, +19/−3 |
-| [2453](https://github.com/erkamyaman/rust-anything/pull/2453) | erkamyaman/rust-anything | — | fix(process): stop waiting on stdin when a descendant holds it | `8118da3` | 1 file, +53/−0 |
-| [2454](https://github.com/erkamyaman/rust-anything/pull/2454) | erkamyaman/rust-anything | — | fix(whole-app): ignore entry-point words in comments and strings | `dadd484` | 1 file, +38/−3 |
-| [2455](https://github.com/erkamyaman/rust-anything/pull/2455) | erkamyaman/rust-anything | — | fix(csharp-codegen): unescape method names in driver targets | `1a8b45f` | 1 file, +54/−1 |
-| [2474](https://github.com/erkamyaman/rust-anything/pull/2474) | erkamyaman/rust-anything | — | fix(java-codegen): avoid generated locals that match method parameters | `7ec6ac9` | 1 file, +180/−45 |
-| [2475](https://github.com/erkamyaman/rust-anything/pull/2475) | erkamyaman/rust-anything | — | fix(explain): ignore commented-out functions in brief signatures | `bcafd5b` | 1 file, +116/−6 |
-| [2476](https://github.com/erkamyaman/rust-anything/pull/2476) | erkamyaman/rust-anything | — | fix(bridge): keep string literals and keys when substituting type parameters | `cbf6078` | 1 file, +97/−6 |
-| [2477](https://github.com/erkamyaman/rust-anything/pull/2477) | erkamyaman/rust-anything | — | fix(php-codegen): validate marker-shaped values before decoding | `b1a7757` | 1 file, +32/−5 |
-| [2478](https://github.com/erkamyaman/rust-anything/pull/2478) | erkamyaman/rust-anything | — | fix(mutation): skip qualified test attributes | `cbf5c7d` | 2 files, +18/−1 |
-| [2479](https://github.com/erkamyaman/rust-anything/pull/2479) | erkamyaman/rust-anything | — | fix(sourcemap): treat URL schemes case-insensitively | `ac1e930` | 1 file, +55/−6 |
-| [2485](https://github.com/erkamyaman/rust-anything/pull/2485) | erkamyaman/rust-anything | — | fix(python-harness): decode dataclass init=False and derived fields | `09af3ea` | 1 file, +21/−1 |
-| [2486](https://github.com/erkamyaman/rust-anything/pull/2486) | erkamyaman/rust-anything | — | fix(go-codegen): keep wire schema names distinct for case-only exports | `22a270b` | 1 file, +47/−1 |
-| [2487](https://github.com/erkamyaman/rust-anything/pull/2487) | erkamyaman/rust-anything | — | fix(swift-codegen): keep unsigned range in shorthand dictionaries | `9c252fe` | 1 file, +48/−0 |
-| [2488](https://github.com/erkamyaman/rust-anything/pull/2488) | erkamyaman/rust-anything | — | fix(c-codegen): escape struct tags that are Rust keywords | `77f1227` | 1 file, +62/−6 |
-| [2489](https://github.com/erkamyaman/rust-anything/pull/2489) | erkamyaman/rust-anything | — | fix(powershell-codegen): require exact marker values when decoding | `a2a1479` | 1 file, +28/−9 |
-| [2493](https://github.com/erkamyaman/rust-anything/pull/2493) | erkamyaman/rust-anything | — | fix(profile): keep sources under library-named checkout folders | `68902c6` | 1 file, +35/−8 |
-| [2494](https://github.com/erkamyaman/rust-anything/pull/2494) | erkamyaman/rust-anything | — | fix(nested): decode short base64 JSON payloads | `027d742` | 1 file, +44/−1 |
-| [2495](https://github.com/erkamyaman/rust-anything/pull/2495) | erkamyaman/rust-anything | — | fix(fuzz): require tuple values to match the declared length | `3cc3268` | 1 file, +14/−3 |
-| [2496](https://github.com/erkamyaman/rust-anything/pull/2496) | erkamyaman/rust-anything | — | fix(anneal): pass request and receipt paths relative to the crate | `da7c076` | 1 file, +21/−2 |
-| [2497](https://github.com/erkamyaman/rust-anything/pull/2497) | erkamyaman/rust-anything | — | fix(tswire): keep runtime helper JS names apart from exports | `dcff51c` | 1 file, +138/−8 |
-| [2498](https://github.com/erkamyaman/rust-anything/pull/2498) | erkamyaman/rust-anything | — | fix(gate): recognize leading-dot floats in original number scans | `07b8bf1` | 1 file, +28/−2 |
-| [2499](https://github.com/erkamyaman/rust-anything/pull/2499) | erkamyaman/rust-anything | — | fix(batch): keep escaped quotes in Ruby parameter defaults | `1441322` | 1 file, +18/−7 |
-| [2500](https://github.com/erkamyaman/rust-anything/pull/2500) | erkamyaman/rust-anything | — | fix(delivery): count the real envelope when outlining objects | `573b359` | 1 file, +25/−1 |
-| [2501](https://github.com/erkamyaman/rust-anything/pull/2501) | erkamyaman/rust-anything | — | fix(package): reject version ranges when pinning the original CLI | `e2faa6c` | 1 file, +14/−4 |
-| [2502](https://github.com/erkamyaman/rust-anything/pull/2502) | erkamyaman/rust-anything | — | fix(stdlib-copies): parse Python imports with trailing comments | `d6b0895` | 1 file, +23/−3 |
-| [2503](https://github.com/erkamyaman/rust-anything/pull/2503) | erkamyaman/rust-anything | — | fix(front-door): ignore comment markers inside literals when keeping helper modules | `9565447` | 1 file, +117/−1 |
-| [2504](https://github.com/erkamyaman/rust-anything/pull/2504) | erkamyaman/rust-anything | — | fix(risks): detect TS regex literals after arrows and array openers | `bf4563b` | 1 file, +3/−1 |
-| [2505](https://github.com/erkamyaman/rust-anything/pull/2505) | erkamyaman/rust-anything | — | fix(android): rank final SDK and NDK releases above release candidates | `af74176` | 2 files, +52/−14 |
-| [2506](https://github.com/erkamyaman/rust-anything/pull/2506) | erkamyaman/rust-anything | — | fix(batch): sanitize non-alphanumeric export names for batch types | `2df09f3` | 1 file, +29/−6 |
-| [2507](https://github.com/erkamyaman/rust-anything/pull/2507) | erkamyaman/rust-anything | — | fix(spec): ignore longer macro names in placeholder scan | `b8e00dc` | 1 file, +39/−1 |
-| [2508](https://github.com/erkamyaman/rust-anything/pull/2508) | erkamyaman/rust-anything | — | fix(tolerance): recognize leading-dot floats in output lines | `71b4528` | 1 file, +26/−5 |
-| [2509](https://github.com/erkamyaman/rust-anything/pull/2509) | erkamyaman/rust-anything | — | fix(setup): write through symlinks with missing targets | `7ef2a70` | 1 file, +61/−2 |
-| [2510](https://github.com/erkamyaman/rust-anything/pull/2510) | erkamyaman/rust-anything | — | fix(shadow): ignore comments and literals when detecting default exports | `5d8396c` | 1 file, +112/−1 |
-| [2513](https://github.com/erkamyaman/rust-anything/pull/2513) | erkamyaman/rust-anything | — | fix(csharp-harness): check only the current platform's library | `b1d184b` | 1 file, +34/−8 |
-| [2514](https://github.com/erkamyaman/rust-anything/pull/2514) | erkamyaman/rust-anything | — | fix(obligations): use cooked template text for shell expansion | `d2dafd1` | 1 file, +33/−1 |
-| [2515](https://github.com/erkamyaman/rust-anything/pull/2515) | erkamyaman/rust-anything | — | fix(doctor): report missing skill files as outdated | `d3c5fc2` | 1 file, +16/−4 |
-| [2516](https://github.com/erkamyaman/rust-anything/pull/2516) | erkamyaman/rust-anything | — | fix(python-obligations): follow parser factories returning constructors | `8005da7` | 1 file, +37/−3 |
-| [2517](https://github.com/erkamyaman/rust-anything/pull/2517) | erkamyaman/rust-anything | — | fix(ts-obligations): expand chained yargs alias groups to a fixed point | `9779ab3` | 1 file, +32/−3 |
-| [2518](https://github.com/erkamyaman/rust-anything/pull/2518) | erkamyaman/rust-anything | — | fix(ts-exports): ignore declare fields when blocking classes | `f380789` | 1 file, +13/−1 |
-| [2519](https://github.com/erkamyaman/rust-anything/pull/2519) | erkamyaman/rust-anything | — | test(fuzz): make Ctrl-C recovery test stable under load | `1f379d5` | 1 file, +132/−11 |
 | [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Preserve non-SGR ANSI escape sequences during colorize | `5ffad4a` | 4 files, +40/−3 |
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | fix(new): stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
-| [202](https://github.com/jpechaves/steam_api/pull/202) | jpechaves/steam_api | #143 | fix(config): redact the API token in Configuration#to_h | `da0c3c4` | 3 files, +27/−1 |
-| [203](https://github.com/jpechaves/steam_api/pull/203) | jpechaves/steam_api | #146 | fix(errors): keep ApiError messages encoding-safe and bounded | `49e8578` | 3 files, +27/−4 |
 | [204](https://github.com/jpechaves/steam_api/pull/204) | jpechaves/steam_api | #175 | fix(release): fail when a git capture command fails | `b4b2c7a` | 2 files, +60/−5 |
-| [205](https://github.com/jpechaves/steam_api/pull/205) | jpechaves/steam_api | #187 | fix(bin): harden CLI parsing and setup pinning | `7e4c352` | 9 files, +315/−32 |
 | [206](https://github.com/jpechaves/steam_api/pull/206) | jpechaves/steam_api | #152 | fix(errors): map 504 and 451 and retry gateway timeouts | `70dfdb0` | 7 files, +36/−14 |
 | [207](https://github.com/jpechaves/steam_api/pull/207) | jpechaves/steam_api | #149 | fix(response): accept bodies parsed by Faraday JSON middleware | `ed23a01` | 5 files, +38/−2 |
 | [208](https://github.com/jpechaves/steam_api/pull/208) | jpechaves/steam_api | #145 | fix(models): harden store search and DLC unwrap against malformed payloads | `ea1a341` | 4 files, +55/−3 |
-| [209](https://github.com/jpechaves/steam_api/pull/209) | jpechaves/steam_api | #193 | docs: repair contributor orientation and CoC contact | `5e88bb9` | 2 files, +9/−5 |
-| [210](https://github.com/jpechaves/steam_api/pull/210) | jpechaves/steam_api | #194 | chore: add repo hygiene config and Rake tasks | `96b58a5` | 8 files, +39/−4 |
 | [211](https://github.com/jpechaves/steam_api/pull/211) | jpechaves/steam_api | #192 | docs(model): expose Model.fields and keep the manual in sync | `be7dd0c` | 6 files, +357/−11 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add render_template client method | `e439bed` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign keys settings methods | `93add67` | 5 files, +177/−34 |
-| [186](https://github.com/pandaman64/lean-regex/pull/186) | pandaman64/lean-regex | — | Improve parser error messages | `aa6c849` | 4 files, +786/−573 |
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `c94370e` | 11 files, +259/−29 |
 | [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `d214a7d` | 1 file, +10/−0 |
 | [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `f2d65c6` | 14 files, +71/−5 |
 | [1421](https://github.com/redis/redis-rb/pull/1421) | redis/redis-rb | — | Document that pub/sub needs a dedicated connection | `9cab97f` | 1 file, +48/−0 |
 | [1424](https://github.com/redis/redis-rb/pull/1424) | redis/redis-rb | — | Fix fork safety, timeout classes, pub/sub errors and command gaps | `3e98fe8` | 13 files, +545/−33 |
+| [1425](https://github.com/redis/redis-rb/pull/1425) | redis/redis-rb | #1422 | Bump redis-client to 0.32.0 | `3d5fbac` | 1 file, +1/−1 |
 | [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in get_disjoint_mut | `ffba150` | 1 file, +6/−2 |
 | [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `772b44e` | 4 files, +45/−0 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement From<Cow<'static, str>> for Bytes | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked Bytes::try_slice | `b303b97` | 3 files, +82/−8 |
+| [716](https://github.com/zed-industries/gpui/pull/716) | zed-industries/gpui | #596 | gpui_platform_windows: Reopen straddling window bounds on the correct display | `55728cf` | 3 files, +38/−14 |
 
-The table lists all 99 open pull requests on the profile on
-2026-12-16, 06:43 UTC.
-Merged and closed pull requests are listed below.
-
-On 15 December 2026, BaaRai/ARTEX #1497 merged as `ba561626d8` and
-jpechaves/steam_api #197 merged as `ccc39c6bbe`.
-
-GitHub shows changes requested on `BaaRai/ARTEX` #1561;
-`jpechaves/steam_api` #204, #206 and #211; and `redis/redis-rb` #1421.
-The other open pull requests have no review decision, or they need review.
+The table lists all 33 open pull requests on the profile on 2026-12-16, 21:47 UTC.
+Merged and closed pull requests are listed below, with notes for selected work.
 
 ## Merged and closed since 11 December
 

@@ -5,7 +5,7 @@ requests with their issue, head commit and diff, and gives notes and check
 results for the pull requests written up below. It is in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-**99 open, 82 merged pull requests.**
+**33 open, 152 merged pull requests** (last check: 2026-12-16, 21:46 UTC).
 
 ## Best evidence
 
@@ -47,7 +47,6 @@ results for the pull requests written up below. It is in
 
 [`iron`](https://github.com/Bindles/iron) — a backend framework in Rust on tokio
 and axum, with resource routing, controllers, an ActiveRecord-shaped ORM,
-migrations, ERB views, sessions and CSRF. About 1,500 test functions. The test
-job is green. Two other workflows are red as of 13 December 2026: the browser
-gate and the supply chain scan. See the
-[workflow page](https://github.com/Bindles/iron/actions).
+migrations, ERB views, sessions and CSRF. The README records 3,971 tests and
+doc examples in 145 suites (14 December 2026), and the test job is green. See
+the [workflow page](https://github.com/Bindles/iron/actions).
