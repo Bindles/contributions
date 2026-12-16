@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-14, 23:21 UTC
+Last checked: 2026-12-16, 06:11 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,8 +10,9 @@ closed pull requests that have notes here, the branches kept without a pull
 request, the checks that were run, and the items still open. The profile has
 other closed work that is not part of this record.
 
-Profile on 2026-12-14, 23:21 UTC: 23 open, 38 merged, and 54 closed pull
-requests. All 23 open pull requests are in the table below.
+Profile on 2026-12-16, 06:11 UTC: 98 open, 82 merged, and 140 closed pull
+requests. The open pull request table below is the 2026-12-14 snapshot of 23
+open pull requests; pull requests opened after that date are not listed yet.
 
 Rules for new work:
 
@@ -64,22 +65,24 @@ Full details are in [Pull request details](#pull-request-details).
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked `Bytes::try_slice` | `b303b97` | 3 files, +82/−8 |
 | [216](https://github.com/laravel/rust/pull/216) | laravel/rust | — | Require a signed-in user for the example private channel | `2722bd9` | 3 files, +74/−2 |
 
-The table lists all 23 open pull requests on the profile on 2026-12-14,
+The table lists the 23 open pull requests on the profile on 2026-12-14,
 23:21 UTC.
 Merged and closed pull requests are listed below.
 
-GitHub shows changes requested on redis-rb #1421, steam_api #197 and
-BaaRai/ARTEX #1497. All three threads have replies; they wait for the
-maintainer to re-review. The other open pull requests have no review decision,
-or they need review.
+Update 2026-12-16: BaaRai/ARTEX #1497 merged on 15 December 2026 as
+`ba561626d8`, and jpechaves/steam_api #197 merged on 15 December 2026 as
+`ccc39c6bbe`. GitHub still shows changes requested on redis-rb #1421; its
+threads have replies and it waits for the maintainer to re-review. The other
+open pull requests have no review decision, or they need review.
 
 ## Merged and closed since 11 December
 
-Merged: 28 pull requests. The `rust-anything` batch (#2299 to #2315, 17
-pull requests) landed on 13 December, and #2349 and #2350 landed on 14
+Merged: 30 tracked pull requests. The `rust-anything` batch (#2299 to #2315,
+17 pull requests) landed on 13 December, and #2349 and #2350 landed on 14
 December. `laravel/rust` #205, #206 and #208 landed on 12 December.
 `indexmap` #457 and `itertools` #1154 also merged. `steam_api` #196 and #199
-and `BaaRai/ARTEX` #1493 and #1496 merged on 14 December.
+and `BaaRai/ARTEX` #1493 and #1496 merged on 14 December. `steam_api` #197 and
+`BaaRai/ARTEX` #1497 merged on 15 December.
 
 Closed without merge: `laravel/rust` #204, #207, #209, #210, #211 and #215
 (the skill docs were replaced by a later batch), `sharkdp/fd` #2259 (the
@@ -109,13 +112,13 @@ The detail blocks below describe earlier heads. The table above is current.
 ## 14 December pass
 
 - **BaaRai/ARTEX** #1493 and #1496 merged on 14 December at 22:13 UTC. #1497
-  is open. The maintainer asked for two fixes: derive the pause cause from the
-  task context, and keep a real HTTP transport timeout as `sandbox_unavailable`.
-  Both are fixed at `4d2a383` with all checks passing. #1492 was closed as a
-  duplicate of #1376, which already made the same sha256 change on `main`.
-- **steam_api #197**: the three review points are fixed at `0b8bd10`; all 11
-  checks pass. The review still shows changes requested until the maintainer
-  re-reviews.
+  merged on 15 December as `ba561626d8`; the merged head is `8b6e4b4` (5 files,
+  +203/−32). The review fixes are in it: the seed budget keeps a 10-minute floor
+  and a half-run-timeout cap, and a runner transport timeout while the task
+  context is alive stays `sandbox_unavailable`. #1492 was closed as a duplicate
+  of #1376, which already made the same sha256 change on `main`.
+- **steam_api #197**: merged on 15 December as `ccc39c6bbe` (head `0b8bd10`).
+  The three review points are fixed and all 11 checks pass.
 
 ## Pull request details
 
@@ -383,7 +386,8 @@ the PR body has an "AI assistance" line. Commit messages have no AI footer.
 
 ### jpechaves/steam_api #197
 
-Branch `bindles/gemspec-metadata`.
+Branch `bindles/gemspec-metadata`. Merged on 15 December 2026 as
+`ccc39c6bbe` (head `0b8bd10`).
 
 The description said Faraday was the only dependency, but the gem also uses
 `faraday-retry`, and `lib/steam_api_client.rb` requires `json` without a
@@ -397,8 +401,7 @@ Check: the full minitest suite gives 313 runs, 1106 assertions, 0 failures;
 Review: all three requested points are fixed at `0b8bd10`: `json` is
 `>= 2.0, < 4` in the gemspec, test and lockfile, and the CHANGELOG entry is
 under `### Fixed`. The branch includes #201, so `bundler-audit` passes. All
-11 checks pass; the review state stays changes requested until the
-maintainer re-reviews.
+11 checks pass. The maintainer approved and merged it on 15 December 2026.
 
 ### jpechaves/steam_api #198
 
@@ -714,22 +717,25 @@ Check: `gofmt`, `go build ./...`, `go test ./db -run 'Scope'` and the new
 
 ### BaaRai/ARTEX #1497
 
-Branch `fix/1295-seed-budget-run-deadline`, one commit, 12 files, +208/−48. Open.
+Branch `fix/1295-seed-budget-run-deadline`. Merged on 15 December 2026 as
+`ba561626d8`; the merged head is `8b6e4b4` (5 files, +203/−32).
 
 The seed-intent cap was 20% of the task or worker budget: 240 s at the default
 `run_seconds=1200`, and 180 s when nothing was configured. One slow streamed
 completion can take longer, so a normal seed run was killed by its own cap.
-The cap now stays at 20% but has a 10-minute floor (`SeedIntentBudgetFloor`)
-and never exceeds the worker's run timeout. The same change names the pause
-from the task context: while it is alive, a runner transport timeout, including
-a real HTTP client timeout, pauses with `sandbox_unavailable`; `run_deadline` is
-used only when the task context itself has expired. An expired run context
-still returns a normal per-intent timeout and does not pause the task.
+The cap now stays at 20% but has a 10-minute floor (`SeedIntentBudgetFloor`),
+is never more than half the worker's run timeout, and is clamped to the task
+budget when one is set. While the task context is alive, a runner transport
+timeout (a wrapped `context.DeadlineExceeded`) pauses with
+`sandbox_unavailable` and logs a transport timeout. An expired task context
+skips that callback, so `run_deadline` is used only when the task context
+itself has expired.
 
-Check: `gofmt`, `go build ./...`, `go vet ./server ./agent`,
+Check: CI passed on `8b6e4b4`; the review fixes include the seed-budget and
+HTTP timeout tests. The earlier local checks on `4d2a383` also passed:
+`gofmt`, `go build ./...`, `go vet ./server ./agent`,
 `go test ./agent -run 'TestSeedIntentBudgetAndFirstWriteNotify|TestAbortCausesAreWellFormed'`
-and `go test ./server -run 'TestSandbox|TestTaskMCP'` passed. CI: all checks
-passed on `4d2a383`.
+and `go test ./server -run 'TestSandbox|TestTaskMCP'`.
 
 ### BaaRai/ARTEX #1492
 
@@ -753,12 +759,14 @@ the same name, so vet failed. Closed as a duplicate with a comment that links
 | [199](https://github.com/jpechaves/steam_api/pull/199) | jpechaves/steam_api | Make release dry runs read-only and tree-independent | `b601325` | `4072b4d` | 2026-12-14 |
 | [1493](https://github.com/BaaRai/ARTEX/pull/1493) | BaaRai/ARTEX | End a sandbox call on its own context as `ErrRunnerCanceled` | `bcb0ef8` | `e24929dd` | 2026-12-14 |
 | [1496](https://github.com/BaaRai/ARTEX/pull/1496) | BaaRai/ARTEX | Promote a legacy host `cidr` scope row on approval | `a6fbdfb` | `77d61730` | 2026-12-14 |
+| [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | Fix gemspec metadata and bound the `json` dependency | `0b8bd10` | `ccc39c6b` | 2026-12-15 |
+| [1497](https://github.com/BaaRai/ARTEX/pull/1497) | BaaRai/ARTEX | Floor the seed budget and keep transport timeouts as runner outages | `8b6e4b4` | `ba561626` | 2026-12-15 |
 
 Terminal-table #155 had no checks on its branch. Its local suite passed 167
-examples. Indicatif #877 had 11 passing checks. The four rows added on 14
-December passed all their checks.
+examples. Indicatif #877 had 11 passing checks. The six rows added on 14 and
+15 December passed all their checks.
 
-These are the merged pull requests with notes here. The profile has 32 other
+These are the merged pull requests with notes here. The profile has 74 other
 merged pull requests.
 
 ## Closed pull requests
@@ -766,6 +774,7 @@ merged pull requests.
 | # | Repository | Reason |
 |---|---|---|
 | [1492](https://github.com/BaaRai/ARTEX/pull/1492) | BaaRai/ARTEX | Duplicate. #1376 merged the same sha256 change on 2026-12-14 (`caf2cbfb`); the test name collided with the merged test, so vet failed. |
+| [1562](https://github.com/BaaRai/ARTEX/pull/1562) | BaaRai/ARTEX | Duplicate of #1546 (first-come rule). The branch `fix/1542-claim-heartbeat-expiry` is pushed at `a6afb90`. |
 | [234](https://github.com/colored-rs/colored/pull/234) | colored-rs/colored | Duplicate. Open PR #230 already fixed issue #228 in the same file. |
 | [183](https://github.com/laravel/rust/pull/183) | laravel/rust | Duplicate. Open PR #182 makes the same three-line change to the database skill. |
 | [189](https://github.com/laravel/rust/pull/189) | laravel/rust | Repeat. Closed PR #177 already added README setup instructions, and #152 was declined. |
@@ -792,6 +801,7 @@ non-ASCII hex input and covered both the short and long forms.
 | Branch | Repository | Head | Base | Content |
 |---|---|---|---|---|
 | `chore/lf-line-endings` | BaaRai/ARTEX fork | `9daf8da` | upstream `main`, 1 commit | Pin Go and web files to LF so gofmt and Biome do not report CRLF on Windows; no PR |
+| `wave/parallel-1` | BaaRai/ARTEX fork | `8068cb4a` | — | Integration snapshots from 15 December for PRs #1403, #1561, #1571 and #995; pushed, no PR |
 | `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
 | `bindles/terminal-table-polish` | tj/terminal-table fork | `a123521` | upstream `master`, 4 commits | No PR. Packaging, equality, stale-row fix (PR #150 closed after #151 removed the cache) and docs; 13 files, +151/−62 |
 | `bindles/walkdir-polish` | BurntSushi/walkdir fork | `5798a00` | `c9b5568`, 3 commits | Docs, error messages, dead 2.x sources, clippy fixes; 16 files, +222/−1583 |
@@ -879,9 +889,10 @@ is the current head on GitHub. Local clones are clean where they exist; this
 record does not keep a local clone for every open pull request. The merged and
 closed branches remain on their forks.
 
-The checked working trees are clean. The ARTEX local `main`, the four PR
-branches and the line-ending branch are pushed to the fork. This record is
-committed and pushed.
+The checked working trees are clean. The ARTEX local `main` is at upstream
+`main` (`e9d4217e`); every local branch with unique work is pushed to the fork.
+`fix/1295-runner-canceled` is merged in `main` and its remote branch is gone.
+This record is committed and pushed.
 
 Commits in the local workspace use `Bindles <bindlez@gmail.com>`. All six
 importmap-rails #339 commits, the indicatif commit `1bf3a5e`, and the three new
@@ -935,10 +946,10 @@ gem build steam_api_client.gemspec
 - dua-cli #455 was superseded by maintainer PR #456, which merged the same fix.
   All four checks on #455 passed before it was closed.
 - steam_api #196, #197, #198 and #199 each show 11 checks; all pass. #196 and
-  #199 merged on 2026-12-14.
+  #199 merged on 2026-12-14; #197 merged on 2026-12-15.
 - Maintainer review: fd #2259 asked for a new design (done); steam_api #197
-  asked for the json bound, the lockfile line and the changelog move (done,
-  waiting for re-review); #198 and #199 were approved, and #199 merged on
+  asked for the json bound, the lockfile line and the changelog move (done;
+  merged on 2026-12-15); #198 and #199 were approved, and #199 merged on
   2026-12-14.
 - fd #2259 has a new design on 2026-12-11: `{/}` and `{/.}` use the path when
   the file name starts with `-`. The design is posted as a PR comment, and the
@@ -948,11 +959,12 @@ gem build steam_api_client.gemspec
   note about pub/sub with a connection pool instead. #1421 adds that note and
   leaves the behavior unchanged.
 - steam_api #197 now has `json >= 2.0, < 4`, the lockfile line and the
-  CHANGELOG entry under Fixed, all at `0b8bd10`. All 11 checks pass; the review
-  still shows changes requested until the maintainer re-reviews.
+  CHANGELOG entry under Fixed, all at `0b8bd10`. All 11 checks pass. The
+  maintainer approved and merged it on 2026-12-15 as `ccc39c6bbe`.
 - steam_api #197 and sinatra #2207 are rebased on current `main`. #196 and
   #199 merged on 2026-12-14. sinatra #2207 adds the CHANGELOG entry and the
   README sentence from the review.
-- BaaRai/ARTEX #1497 is open. The maintainer asked for the task-context pause
-  fix; it is fixed at `4d2a383` with all checks passing, and waits for
-  re-review.
+- BaaRai/ARTEX #1497 merged on 2026-12-15 as `ba561626d8` (head `8b6e4b4`).
+  The merged change has 5 files, +203/−32; the review fixes are in it.
+- BaaRai/ARTEX #1562 was closed as a duplicate of #1546. The branch
+  `fix/1542-claim-heartbeat-expiry` is pushed at `a6afb90`.
