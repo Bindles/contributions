@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-17, 17:32 UTC
+Last checked: 2026-12-17, 22:24 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,8 +10,8 @@ the merged and closed pull requests that have notes here, the branches kept
 without a pull request, the checks that were run, and the items still open.
 The profile has other closed work that is not part of this record.
 
-Profile on 2026-12-17, 17:32 UTC: 24 open, 162 merged, and 81 closed
-without merge. All 24 open pull requests are in the table below.
+Profile on 2026-12-17, 22:24 UTC: 22 open, 163 merged, and 82 closed
+without merge. All 22 open pull requests are in the table below.
 
 Rules for new work:
 
@@ -40,13 +40,12 @@ Full details are in [Pull request details](#pull-request-details).
 
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
-| [1569](https://github.com/BaaRai/ARTEX/pull/1569) | BaaRai/ARTEX | #1527 | fix(web): use logical CSS utilities for RTL support | `0c8b970` | 94 files, +520/−376 |
-| [1570](https://github.com/BaaRai/ARTEX/pull/1570) | BaaRai/ARTEX | #1522 | feat(findings): archive and restore findings | `5b5682f` | 27 files, +748/−74 |
-| [1577](https://github.com/BaaRai/ARTEX/pull/1577) | BaaRai/ARTEX | #1403 | feat(templates): seed deterministic goals from Task Templates (#1403) | `b277c78` | 31 files, +1301/−81 |
-| [1580](https://github.com/BaaRai/ARTEX/pull/1580) | BaaRai/ARTEX | #1194 | fix(intercept): show holder intent summary in lease conflicts (#1194) | `381facb` | 9 files, +396/−22 |
-| [1627](https://github.com/BaaRai/ARTEX/pull/1627) | BaaRai/ARTEX | #1521 | feat(findings): add structured affected URLs | `5479243` | 19 files, +941/−62 |
-| [45](https://github.com/Bindles/bufferx/pull/45) | Bindles/bufferx | — | T175: add safe isolated soak harness | `fd8ec38` | 2 files, +925/−0 |
-| [46](https://github.com/Bindles/bufferx/pull/46) | Bindles/bufferx | — | T032: fit Drive lanes at 1040x720 | `24a58fc` | 8 files, +91/−42 |
+| [1569](https://github.com/BaaRai/ARTEX/pull/1569) | BaaRai/ARTEX | #1527 | fix(web): use logical CSS utilities for RTL support | `d7f52d5` | 94 files, +567/−378 |
+| [1570](https://github.com/BaaRai/ARTEX/pull/1570) | BaaRai/ARTEX | #1522 | feat(findings): archive and restore findings | `de3e7ea` | 28 files, +813/−82 |
+| [1577](https://github.com/BaaRai/ARTEX/pull/1577) | BaaRai/ARTEX | #1403 | feat(templates): seed deterministic goals from Task Templates (#1403) | `1ba7611` | 33 files, +1548/−104 |
+| [1580](https://github.com/BaaRai/ARTEX/pull/1580) | BaaRai/ARTEX | #1194 | fix(intercept): show holder intent summary in lease conflicts (#1194) | `d719f44` | 12 files, +860/−23 |
+| [1627](https://github.com/BaaRai/ARTEX/pull/1627) | BaaRai/ARTEX | #1521 | feat(findings): add structured affected URLs | `f9a31c0` | 20 files, +1152/−67 |
+| [45](https://github.com/Bindles/bufferx/pull/45) | Bindles/bufferx | — | T175: add safe isolated soak harness | `f9604ba` | 2 files, +925/−0 |
 | [554](https://github.com/bkeepers/dotenv/pull/554) | bkeepers/dotenv | #530 | Preserve quoted variable values in command substitutions | `94ebf77` | 3 files, +28/−4 |
 | [357](https://github.com/dtolnay/semver/pull/357) | dtolnay/semver | #354 | Document Comparator invariants | `0d28687` | 1 file, +11/−0 |
 | [358](https://github.com/dtolnay/semver/pull/358) | dtolnay/semver | #326 | Implement PartialEq and Eq for Error | `60f5626` | 3 files, +26/−0 |
@@ -55,33 +54,36 @@ Full details are in [Pull request details](#pull-request-details).
 | [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Preserve non-SGR ANSI escape sequences during colorize | `5ffad4a` | 4 files, +40/−3 |
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | fix(new): stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
-| [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add render_template client method | `e439bed` | 3 files, +70/−0 |
-| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign keys settings methods | `93add67` | 5 files, +177/−34 |
+| [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add render_template client method | `4a7f5a2` | 3 files, +70/−0 |
+| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign keys settings methods | `de6a870` | 5 files, +177/−34 |
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `c94370e` | 11 files, +259/−29 |
 | [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `d214a7d` | 1 file, +10/−0 |
 | [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `f2d65c6` | 14 files, +71/−5 |
-| [777](https://github.com/rust-lang/hashbrown/pull/777) | rust-lang/hashbrown | #775 | Document panic in get_disjoint_mut | `ffba150` | 1 file, +6/−2 |
 | [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `772b44e` | 4 files, +45/−0 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement From<Cow<'static, str>> for Bytes | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked Bytes::try_slice | `b303b97` | 3 files, +82/−8 |
 
-The table lists all 24 open pull requests on the profile on 2026-12-17, 17:32 UTC.
+The table lists all 22 open pull requests on the profile on 2026-12-17, 22:24 UTC.
 Merged and closed pull requests are listed below, with notes for selected work.
 
 ## Merged and closed since 11 December
 
-Merged: 30 tracked pull requests. The `rust-anything` batch (#2299 to #2315,
-17 pull requests) landed on 13 December, and #2349 and #2350 landed on 14
-December. `laravel/rust` #205, #206 and #208 landed on 12 December.
-`indexmap` #457 and `itertools` #1154 also merged. `steam_api` #196 and #199
-and `BaaRai/ARTEX` #1493 and #1496 merged on 14 December. `steam_api` #197 and
-`BaaRai/ARTEX` #1497 merged on 15 December.
+Merged group runs from 14 to 17 December: `steam_api` #196 to #199 and #204 to
+#208; `BaaRai/ARTEX` #1493, #1496, #1497 and #1579 (the last merged on 16
+December with 5 files, +902/−0); `zed-industries/gpui` #716, approved by
+Veykril and merged on 17 December (3 files, +38/−14); `redis/redis-rb` #1421
+(1 file, +48/−0) and #1425 (1 file, +1/−1), both merged on 17 December. Earlier
+in the period: the `rust-anything` batch #2299 to #2315 (17 pull requests on 13
+December), #2349 and #2350 on 14 December, a second batch #2485 to #2519 on 16
+December, `laravel/rust` #205, #206 and #208 on 12 December, `indexmap` #457 and
+`itertools` #1154.
 
 Closed without merge: `laravel/rust` #204, #207, #209, #210, #211 and #215
 (the skill docs were replaced by a later batch), `sharkdp/fd` #2259 (the
 reviewer declined the `./` prefix design), `redis-rb` #1420 (replaced by
-#1424), `redis-rb` #1424 (closed unmerged on 2026-12-17), `indexmap` #458 and
-`BaaRai/ARTEX` #1492 (duplicate of #1376).
+#1421), `redis-rb` #1424 (closed unmerged on 2026-12-17 after the maintainer
+asked to split its combined changes into separate issues and pull requests),
+`indexmap` #458 and `BaaRai/ARTEX` #1492 (duplicate of #1376).
 
 ## 13 December pass
 
@@ -113,6 +115,29 @@ The detail blocks below describe earlier heads. The table above is current.
   of #1376, which already made the same sha256 change on `main`.
 - **steam_api #197**: merged on 15 December as `ccc39c6bbe` (head `0b8bd10`).
   The three review points are fixed and all 11 checks pass.
+
+## 17 December pass
+
+All open pull requests were checked against their review comments. Every
+review thread has a reply or a fix on its branch.
+
+| Pull request | Head | What changed on 17 December | Checks |
+|---|---|---|---|
+| BaaRai/ARTEX #1569 | `d7f52d5` | Rebased on `9c5069c6`; fixed the five review items in `92da9d0`; limited RTL side-variant exemptions to placement, border and corner rounding, restricted the resizable exemption to the exact `aria-[orientation=horizontal]:after:left-0` token, and formatted the geometry list for Biome. | `node --test scripts/rtl-logical.test.mjs` 2/2 pass; `web` CI passed after `d7f52d5`; the other completed jobs pass. |
+| BaaRai/ARTEX #1570 | `de3e7ea` | Rebased; report excludes archived findings, Chat Bridge wording reports them as excluded, schema mirrors `findings.archived_at`, archived links keep the flag, mock severity counts update on archive/restore, and `TestTaskReportExcludesArchivedFindings` was added. | Go build and focused tests pass; PostgreSQL tests skip locally without `ARTEX_PG_DSN`. |
+| BaaRai/ARTEX #1577 | `1ba7611` | Rebased; removed the post-publish `SeedGoals` write, persisted queued goals in `tasks.seed_goals`, rejected NUL and control characters, blocked blank goal rows, fixed reducer dirty state on late saves, and gave editor rows stable keys. | Go build, reducer tests, i18n check, `tsc` and Biome pass; PostgreSQL tests skip locally without `ARTEX_PG_DSN`. |
+| BaaRai/ARTEX #1580 | `d719f44` | Rebased; sanitized holder summaries, anchored the budget banner check to line start, included `mutation_leases` in the fallback envelope, and moved the forged-marker assertions into store-free `TestCheckActiveLeaseForNewIntentNeutralizesForgedHolderSummary` (`d719f44`). | All CI jobs pass (go-checks, go tests, govulncheck and shell; unrelated path jobs skip). |
+| BaaRai/ARTEX #1627 | `f9a31c0` | Rebased; atomic report and URL save, compact list cap of 5 with total and truncated fields, http and https only URL schemes, archive-lock-protected URL writes with `WithEvidenceTx` and `LockFindingEvidenceTx`, JSON decode errors rejected before normalization, and the rollback test submits `# changed report`. Added `TestUpdateFindingReportRejectsInvalidAffectedURLsJSON`. | `go build ./db ./server`, `TestNormalizeAffectedURLs`, `TestFindingDTOAffectedURLs` and `TestUpdateFindingReportRejectsInvalidAffectedURLsJSON` pass; PostgreSQL tests skip locally without `ARTEX_PG_DSN`. |
+| meilisearch-ruby #725 | `4a7f5a2` | Branch head refreshed by repository automation; no actionable review comments remain. Waits on maintainer review. | CI passes. |
+| meilisearch-ruby #726 | `de6a870` | Branch head refreshed by repository automation; no actionable review comments remain. Waits on maintainer review. | CI passes. |
+| Bindles/bufferx #45 | `f9604ba` | Draft T175 soak harness merged current `main`; resolved the `docs/HANDOFF.md` conflict by keeping notes 79, 78 and 77. Stays draft until the 8-hour soak with 4 real signed-in profiles passes. | `node --check tools/soak.js` passes; Actions jobs fail at startup with zero steps on `main` and this branch (pre-existing runner issue). |
+
+Merged on 17 December: `zed-industries/gpui` #716 (approved by Veykril),
+`redis/redis-rb` #1421, `redis/redis-rb` #1425, `steam_api` #204, #206, #207 and
+#208, and `Bindles/bufferx` #46. Closed: `redis-rb` #1424 (maintainer asked to
+split the combined change into separate issues and pull requests; the split
+database-tracking follow-up will record `selected_db` only from SELECTs that
+execute and keep tracking atomic with SELECT execution).
 
 ## Pull request details
 
@@ -755,12 +780,21 @@ the same name, so vet failed. Closed as a duplicate with a comment that links
 | [1496](https://github.com/BaaRai/ARTEX/pull/1496) | BaaRai/ARTEX | Promote a legacy host `cidr` scope row on approval | `a6fbdfb` | `77d61730` | 2026-12-14 |
 | [197](https://github.com/jpechaves/steam_api/pull/197) | jpechaves/steam_api | Fix gemspec metadata and bound the `json` dependency | `0b8bd10` | `ccc39c6b` | 2026-12-15 |
 | [1497](https://github.com/BaaRai/ARTEX/pull/1497) | BaaRai/ARTEX | Floor the seed budget and keep transport timeouts as runner outages | `8b6e4b4` | `ba561626` | 2026-12-15 |
+| [1579](https://github.com/BaaRai/ARTEX/pull/1579) | BaaRai/ARTEX | Accept OpenAI-compatible content chunk lists | `e527b17` | `8acde562` | 2026-12-16 |
+| [205](https://github.com/jpechaves/steam_api/pull/205) | jpechaves/steam_api | Harden CLI parsing and setup pinning | `7e4c352` | `385d6cba` | 2026-12-16 |
+| [716](https://github.com/zed-industries/gpui/pull/716) | zed-industries/gpui | Reopen a straddling window on the display that holds most of its bounds | `55728cf` | `c9f56208` | 2026-12-17 |
+| [1421](https://github.com/redis/redis-rb/pull/1421) | redis/redis-rb | Document that pub/sub needs a dedicated connection | `9cab97f` | `20e48a1a` | 2026-12-17 |
+| [1425](https://github.com/redis/redis-rb/pull/1425) | redis/redis-rb | Bump redis-client to 0.32.0 | `3d5fbac` | `18c17ab0` | 2026-12-17 |
+| [204](https://github.com/jpechaves/steam_api/pull/204) | jpechaves/steam_api | Fail release when a git capture command fails | `6389ffe` | `72fa6d2a` | 2026-12-17 |
+| [206](https://github.com/jpechaves/steam_api/pull/206) | jpechaves/steam_api | Map 504 and 451 and retry gateway timeouts | `7cea9c6` | `cac7f69b` | 2026-12-17 |
+| [207](https://github.com/jpechaves/steam_api/pull/207) | jpechaves/steam_api | Accept bodies parsed by Faraday JSON middleware | `80b08c6` | `ef4b446f` | 2026-12-17 |
+| [208](https://github.com/jpechaves/steam_api/pull/208) | jpechaves/steam_api | Harden store search and DLC unwrap against malformed payloads | `825cf9b` | `55bf0143` | 2026-12-17 |
 
 Terminal-table #155 had no checks on its branch. Its local suite passed 167
-examples. Indicatif #877 had 11 passing checks. The six rows added on 14 and
-15 December passed all their checks.
+examples. Indicatif #877 had 11 passing checks. The rows added on 14 to 17
+December passed all their checks.
 
-These are the merged pull requests with notes here. The profile has 74 other
+These are the merged pull requests with notes here. The profile has 146 other
 merged pull requests.
 
 ## Closed pull requests
@@ -786,7 +820,7 @@ merged pull requests.
 | [197](https://github.com/laravel/rust/pull/197) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
 | [198](https://github.com/laravel/rust/pull/198) | laravel/rust | Closed by a maintainer on 2026-12-10, with no comment. |
 | [1420](https://github.com/redis/redis-rb/pull/1420) | redis/redis-rb | Closed by me on 2026-12-11. The maintainer declined the approach: returning `nil` hides a misconfigured pool and changes public behavior. A README note replaces it in #1421. |
-| [1424](https://github.com/redis/redis-rb/pull/1424) | redis/redis-rb | Closed unmerged on 2026-12-17. |
+| [1424](https://github.com/redis/redis-rb/pull/1424) | redis/redis-rb | Closed unmerged on 2026-12-17 after the maintainer asked to split the combined change into separate issues and pull requests. The split database-tracking follow-up will record SELECTs only from executed batches and keep tracking atomic with SELECT execution. |
 
 The branch `bindles/colored-hex-non-ascii` remains on the fork. It rejected
 non-ASCII hex input and covered both the short and long forms.
@@ -961,6 +995,10 @@ gem build steam_api_client.gemspec
 ## Open items
 
 - Maintainer review and merge are outside my control.
+- BaaRai/ARTEX #1569, #1570, #1577, #1580 and #1627 are open with `CHANGES_REQUESTED`; the review items are fixed on the branches (heads `d7f52d5`, `de3e7ea`, `1ba7611`, `d719f44`, `f9a31c0`) and replies are posted on every thread. They wait on BaaRai to re-review.
+- meilisearch-ruby #725 (`4a7f5a2`) and #726 (`de6a870`) have no actionable review comments; they wait on maintainer review.
+- Bindles/bufferx #45 (`f9604ba`) is a draft and now mergeable (its conflict is resolved). It stays draft until the 8-hour soak with 4 real signed-in, running profiles passes.
+- `redis-rb` #1421 and #1425 merged on 2026-12-17; #1424 is closed. `zed-industries/gpui` #716 merged on 2026-12-17 after approval.
 - importmap-rails #339 is open with 45 passing checks. It is ready for review.
 - console-rs/indicatif #877 merged on 2026-12-09 as `e946637`.
 - chrono #1834 was closed because chrono is unmaintained. Do not reopen it or
