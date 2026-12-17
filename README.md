@@ -5,7 +5,7 @@ requests with their issue, head commit and diff, and gives notes and check
 results for the pull requests written up below. It is in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-**33 open, 152 merged pull requests** (last check: 2026-12-16, 21:46 UTC).
+**24 open, 162 merged pull requests** (last check: 2026-12-17, 17:32 UTC).
 
 ## Best evidence
 
@@ -31,8 +31,14 @@ results for the pull requests written up below. It is in
 - **Open:** the pull requests open at the last check are listed in
   [CONTRIBUTIONS.md](CONTRIBUTIONS.md#open-pull-requests). The strongest are
   `rails/importmap-rails` #339 and `tokio-rs/bytes` #881 above,
-  `redis/redis-rb` #1424 (fork safety, timeouts, pub/sub errors) and
+  `sinatra/sinatra` #2207 (allow any host when host protection is disabled) and
   `bkeepers/dotenv` #554 (quoted values in a command substitution).
+
+## Refresh
+
+Run `python scripts/update_contributions.py` from the repository root with an
+authenticated `gh` CLI. It updates the counts, timestamp and open pull request
+table from live GitHub data. Selected-work notes are edited by hand.
 
 ## Rules I follow
 
