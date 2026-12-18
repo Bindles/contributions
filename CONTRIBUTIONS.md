@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-18, 02:36 UTC
+Last checked: 2026-12-18, 17:59 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,8 +10,8 @@ the merged and closed pull requests that have notes here, the branches kept
 without a pull request, the checks that were run, and the items still open.
 The profile has other closed work that is not part of this record.
 
-Profile on 2026-12-18, 02:36 UTC: 23 open, 163 merged, and 82 closed
-without merge. All 23 open pull requests are in the table below.
+Profile on 2026-12-18, 17:59 UTC: 33 open, 163 merged, and 82 closed
+without merge. All 33 open pull requests are in the table below.
 
 Rules for new work:
 
@@ -55,16 +55,26 @@ Full details are in [Pull request details](#pull-request-details).
 | [16566](https://github.com/helix-editor/helix/pull/16566) | helix-editor/helix | — | feat: add opt-in conceal mode | `f7ac7d2` | 20 files, +1092/−25 |
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | fix(new): stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
+| [301](https://github.com/matklad/once_cell/pull/301) | matklad/once_cell | #289 | Document no_std support in the README | `1f16ed2` | 1 file, +15/−0 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add render_template client method | `4a7f5a2` | 3 files, +70/−0 |
 | [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign keys settings methods | `de6a870` | 5 files, +177/−34 |
 | [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `c94370e` | 11 files, +259/−29 |
+| [340](https://github.com/rails/importmap-rails/pull/340) | rails/importmap-rails | #286 | Document importmap pin paths and package specifiers | `c74315b` | 1 file, +31/−0 |
 | [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `d214a7d` | 1 file, +10/−0 |
 | [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `f2d65c6` | 14 files, +71/−5 |
+| [567](https://github.com/rails/sprockets-rails/pull/567) | rails/sprockets-rails | #496 | Fix sourceMappingURL false positives for inline source maps and .map paths | `b1ab6e5` | 2 files, +27/−1 |
+| [568](https://github.com/rails/sprockets-rails/pull/568) | rails/sprockets-rails | #398 | Clarify config.assets.resolve_with defaults | `a32d7d2` | 1 file, +8/−7 |
+| [1436](https://github.com/redis/redis-rb/pull/1436) | redis/redis-rb | #1426 | Pass inherit_socket to transport config and support Sentinel | `14d14a6` | 3 files, +66/−10 |
+| [1437](https://github.com/redis/redis-rb/pull/1437) | redis/redis-rb | #1427 | Map all redis-client timeout errors to Redis::TimeoutError | `2ba18a9` | 3 files, +35/−0 |
+| [1438](https://github.com/redis/redis-rb/pull/1438) | redis/redis-rb | #1428 | Translate subscription socket errors and support connected? while subscribed | `4ce9980` | 4 files, +105/−1 |
+| [1439](https://github.com/redis/redis-rb/pull/1439) | redis/redis-rb | #1429 | Accept splatted keys in zunionstore, zinterstore and zdiffstore | `6d0054e` | 3 files, +35/−4 |
+| [1440](https://github.com/redis/redis-rb/pull/1440) | redis/redis-rb | #1430 | Add LPOS wrapper on Redis and Redis::Distributed | `9682d2b` | 5 files, +73/−0 |
+| [1441](https://github.com/redis/redis-rb/pull/1441) | redis/redis-rb | #1431 | Track selected database and default typed keyspace subscriptions to it | `a271260` | 6 files, +302/−25 |
 | [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `772b44e` | 4 files, +45/−0 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement From<Cow<'static, str>> for Bytes | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked Bytes::try_slice | `b303b97` | 3 files, +82/−8 |
 
-The table lists all 23 open pull requests on the profile on 2026-12-18, 02:36 UTC.
+The table lists all 33 open pull requests on the profile on 2026-12-18, 17:59 UTC.
 Merged and closed pull requests are listed below, with notes for selected work.
 
 ## Merged and closed since 11 December
@@ -902,6 +912,57 @@ on both. The Unix integration tests return early on Windows. Manual runs of
 the built binary on Windows show paired output for two batch commands. No PRs
 or comments were posted for #2041 or #2061.
 
+## 18 December status check
+
+A later check at 17:59 UTC on 2026-12-18 shows 33 open, 163 merged and 82
+closed without merge. No pull request merged or closed since the 02:36 UTC
+check. Ten open pull requests are new: six redis-rb split PRs (#1436 to #1441,
+from closed #1424), `rails/importmap-rails` #340, `rails/sprockets-rails` #567
+and #568, and `matklad/once_cell` #301. The open table above has their heads
+and sizes.
+
+- `rails/importmap-rails` #340 is mergeable and all 45 checks pass.
+- `rails/sprockets-rails` #567 and #568 have failing jobs in the older Ruby and
+  Sprockets matrix. Some newer jobs pass. `matklad/once_cell` #301 has a failed
+  Rust check.
+- `redis/redis-rb` #1441 has a failed Rubocop check. #1436 also fails checks,
+  and #1437 to #1440 were still running at this check.
+- The five `BaaRai/ARTEX` pull requests (#1569, #1570, #1577, #1580 and #1627)
+  still show the 17 December change request. Bindles pushed fixes and replies
+  after it, and all five have green checks. They wait on re-review. No new
+  maintainer question needs an answer.
+- The other open pull requests wait on maintainer review or CI. No open pull
+  request merged or closed on 18 December before this check.
+
+Rust branches:
+
+- Helix draft PR #16566 remains open and mergeable. It needs review and has no
+  CI checks. Its fork head is `f7ac7d2` (two commits: conceal mode, then empty
+  replacements and the LaTeX query). The local clone was stale at `e379fce`;
+  that commit has the same tree as fork commit `802f6ee`, so no code was lost.
+  The local clone now matches `f7ac7d2`. The UI still needs a real-terminal
+  check before the PR can leave draft.
+- The jj branches (`bindles/copy-detection-path-filter` at `ff2c918` and
+  `bindles/jj-purge` at `e056283`) remain on the fork and local clone. They are
+  now 23 commits behind upstream `main`; they were current after the 16
+  December rebase. They need a rebase and focused tests before PRs are opened.
+  Issues #10810 and #3154 remain open with no new comments.
+- The fd branches (`bindles/fd-exec-batch` at `c90739e` and
+  `bindles/fd-exec-batch-order` at `8ec28c2`) still match the fork and are
+  current with upstream `master`. No PRs exist for them. Open PRs #2041 and
+  #2061 still fix #2033, both conflict with `master`, and neither has a review.
+  Coordinate before opening the #2033 PR.
+- The old combined fd head `1bbc0dc` is no longer on a fork branch. Its changes
+  are in the two fd branches, and the local object is still in the reflog. No
+  unique code was lost.
+- Closed PR #2259 keeps its branch `bindles/fd-exec-dash-basename` (`438aac8`)
+  on the fd fork. Closed `laravel/rust` #216 is unmerged since 15 December; its
+  work remains in `work/laravel-rust` and on the fork. The separate local
+  branch `bindles/audit-2026-12` (`d484875`) had changes not on any remote ref;
+  it is now preserved on the fork as `archive/laravel-audit-2026-12`. The
+  preserved no-PR branches for xsv, walkdir, terminal-table, chrono and dua-cli
+  are still on their forks. No work from the branches table was lost.
+
 ## Branches without a pull request
 
 | Branch | Repository | Head | Base | Content |
@@ -1088,10 +1149,12 @@ gem build steam_api_client.gemspec
   (`f7ac7d2`); local checks pass, no CI checks have started, and the UI needs
   a real-terminal check. All five related issues remain open; no review
   comment needs an answer. Heads and checks are in the 16 December Rust branch
-  check and 18 December fd branch split sections. Keep PR creation and
-  discussion for the jj and fd branches with Bindles: jj `AI_POLICY.md` asks
-  contributors to create pull requests and answer feedback themselves, and
-  the fd maintainer asked that AI-generated comments not be posted.
+  check, 18 December fd branch split and 18 December status check sections.
+  The jj branches are 23 commits behind upstream `main` at the 18 December
+  check. Keep PR creation and discussion for the jj and fd branches with
+  Bindles: jj `AI_POLICY.md` asks contributors to create pull requests and
+  answer feedback themselves, and the fd maintainer asked that AI-generated
+  comments not be posted.
 - The fd work is split: `bindles/fd-exec-batch` (`c90739e`) covers #1760 and
   `bindles/fd-exec-batch-order` (`8ec28c2`) covers #2033. Both are based on
   upstream `master` and pushed to the fd fork. No PRs #2041 or #2061 were

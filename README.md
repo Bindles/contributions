@@ -5,7 +5,7 @@ requests with their issue, head commit and diff, and gives notes and check
 results for the pull requests written up below. It is in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-**23 open, 163 merged pull requests** (last check: 2026-12-18, 02:36 UTC).
+**33 open, 163 merged pull requests** (last check: 2026-12-18, 17:59 UTC).
 
 ## Best evidence
 
@@ -32,7 +32,7 @@ results for the pull requests written up below. It is in
   `indexmap` #457; `itertools` #1154; plus the earlier `rust-anything` #1541,
   #1542 and #1784, `console` #321, `terminal-table` #155 and three
   documentation fixes in `indicatif`, `dialoguer` and `crossterm`.
-- **Open:** the 23 pull requests open at the last check are listed in
+- **Open:** the 33 pull requests open at the 17:59 UTC check are listed in
   [CONTRIBUTIONS.md](CONTRIBUTIONS.md#open-pull-requests). The strongest are
   `rails/importmap-rails` #339 and `tokio-rs/bytes` #881 above,
   `sinatra/sinatra` #2207 (allow any host when host protection is disabled),
@@ -42,7 +42,11 @@ results for the pull requests written up below. It is in
   summary) and #1627 (structured affected URLs). The last review fixes were
   pushed on 17 and 18 December, all five have green CI, and they await re-review.
   Also open: draft `helix-editor/helix` #16566 (opt-in conceal mode; local
-  tests pass, no CI checks yet, UI not yet viewed in a terminal).
+  tests pass, no CI checks yet, UI not yet viewed in a terminal). Ten pull
+  requests opened on 18 December: six redis-rb split PRs (#1436 to #1441),
+  `rails/importmap-rails` #340 (all 45 checks pass), `rails/sprockets-rails`
+  #567 and #568, and `matklad/once_cell` #301. Several new PRs still have
+  failing or running checks.
 
 ## Refresh
 
