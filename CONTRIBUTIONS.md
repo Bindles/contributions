@@ -866,6 +866,14 @@ Next steps, in order:
 7. Measure the #10810 reproduction and add a Helix large-file conceal
    benchmark before more optimization.
 
+17 December update: Helix items 2 and 3 are done on `a31a0c9e`. An empty
+`conceal` property now hides text instead of failing query compilation, and the
+branch adds `runtime/queries/latex/conceal.scm` for common math symbols.
+`cargo test -p helix-core conceal` passes 5 tests, `cargo fmt --all -- --check`
+and `cargo check -p helix-term` pass, and a temporary loader test confirmed the
+LaTeX query hides the expected commands. The Helix UI is still not viewed in a
+real terminal.
+
 ## Branches without a pull request
 
 | Branch | Repository | Head | Base | Content |
@@ -873,7 +881,7 @@ Next steps, in order:
 | `bindles/copy-detection-path-filter` | jj-vcs/jj fork | `ff2c918` | upstream `main`, 1 commit | No PR; path filter for copy detection (#10810). 8 files, +420/−75; focused tests pass after rebase |
 | `bindles/jj-purge` | jj-vcs/jj fork | `e056283` | upstream `main`, 1 commit | No PR; add `jj purge` (#3154). 11 files, +1051/−101; 8 tests pass after rebase |
 | `bindles/fd-exec-batch` | sharkdp/fd fork | `1bbc0dc` | upstream `master`, 2 commits | No PR; parallel `--exec-batch` (#1760) and ordered batch commands (#2033). 9 files, +731/−34 |
-| `bindles/helix-conceal` | helix-editor/helix fork | `e379fce` | upstream `master`, 1 commit | No PR; conceal mode (#5798). 18 files, +862/−25; UI not viewed in a terminal |
+| `bindles/helix-conceal` | helix-editor/helix fork | `a31a0c9` | upstream `master`, 2 commits | No PR; conceal mode (#5798), empty replacement hiding and a LaTeX conceal query. 20 files, +1092/−25; core conceal tests pass; UI not viewed in a terminal |
 | `chore/lf-line-endings` | BaaRai/ARTEX fork | `9daf8da` | upstream `main`, 1 commit | Pin Go and web files to LF so gofmt and Biome do not report CRLF on Windows; no PR |
 | `wave/parallel-1` | BaaRai/ARTEX fork | `8068cb4a` | — | Integration snapshots from 15 December for PRs #1403, #1561, #1571 and #995; pushed, no PR |
 | `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
@@ -1055,6 +1063,6 @@ gem build steam_api_client.gemspec
   pull requests and answer feedback themselves, and the fd maintainer asked
   that AI-generated comments not be posted.
 - Top follow-ups for those branches: split fd #2033 from #1760 because open
-  PRs #2041 and #2061 cover #2033; add Helix conceal queries and empty
-  replacements; add Windows fd tests; align `jj purge --ignored` with
-  `jj file track --include-ignored`.
+  PRs #2041 and #2061 cover #2033; add Windows fd tests and memory bounds;
+  align `jj purge --ignored` with `jj file track --include-ignored`; view the
+  Helix conceal UI in a real terminal and measure the #10810 reproduction.
