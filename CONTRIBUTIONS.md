@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-17, 22:24 UTC
+Last checked: 2026-12-18, 01:50 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,7 +10,7 @@ the merged and closed pull requests that have notes here, the branches kept
 without a pull request, the checks that were run, and the items still open.
 The profile has other closed work that is not part of this record.
 
-Profile on 2026-12-17, 22:24 UTC: 22 open, 163 merged, and 82 closed
+Profile on 2026-12-18, 01:50 UTC: 22 open, 163 merged, and 82 closed
 without merge. All 22 open pull requests are in the table below.
 
 Rules for new work:
@@ -41,8 +41,8 @@ Full details are in [Pull request details](#pull-request-details).
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
 | [1569](https://github.com/BaaRai/ARTEX/pull/1569) | BaaRai/ARTEX | #1527 | fix(web): use logical CSS utilities for RTL support | `d7f52d5` | 94 files, +567/−378 |
-| [1570](https://github.com/BaaRai/ARTEX/pull/1570) | BaaRai/ARTEX | #1522 | feat(findings): archive and restore findings | `de3e7ea` | 28 files, +813/−82 |
-| [1577](https://github.com/BaaRai/ARTEX/pull/1577) | BaaRai/ARTEX | #1403 | feat(templates): seed deterministic goals from Task Templates (#1403) | `1ba7611` | 33 files, +1548/−104 |
+| [1570](https://github.com/BaaRai/ARTEX/pull/1570) | BaaRai/ARTEX | #1522 | feat(findings): archive and restore findings | `70e8f6c` | 28 files, +828/−84 |
+| [1577](https://github.com/BaaRai/ARTEX/pull/1577) | BaaRai/ARTEX | #1403 | feat(templates): seed deterministic goals from Task Templates (#1403) | `0d79099` | 33 files, +1566/−104 |
 | [1580](https://github.com/BaaRai/ARTEX/pull/1580) | BaaRai/ARTEX | #1194 | fix(intercept): show holder intent summary in lease conflicts (#1194) | `d719f44` | 12 files, +860/−23 |
 | [1627](https://github.com/BaaRai/ARTEX/pull/1627) | BaaRai/ARTEX | #1521 | feat(findings): add structured affected URLs | `f9a31c0` | 20 files, +1152/−67 |
 | [45](https://github.com/Bindles/bufferx/pull/45) | Bindles/bufferx | — | T175: add safe isolated soak harness | `f9604ba` | 2 files, +925/−0 |
@@ -63,7 +63,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement From<Cow<'static, str>> for Bytes | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked Bytes::try_slice | `b303b97` | 3 files, +82/−8 |
 
-The table lists all 22 open pull requests on the profile on 2026-12-17, 22:24 UTC.
+The table lists all 22 open pull requests on the profile on 2026-12-18, 01:50 UTC.
 Merged and closed pull requests are listed below, with notes for selected work.
 
 ## Merged and closed since 11 December
@@ -124,8 +124,8 @@ review thread has a reply or a fix on its branch.
 | Pull request | Head | What changed on 17 December | Checks |
 |---|---|---|---|
 | BaaRai/ARTEX #1569 | `d7f52d5` | Rebased on `9c5069c6`; fixed the five review items in `92da9d0`; limited RTL side-variant exemptions to placement, border and corner rounding, restricted the resizable exemption to the exact `aria-[orientation=horizontal]:after:left-0` token, and formatted the geometry list for Biome. | `node --test scripts/rtl-logical.test.mjs` 2/2 pass; all CI jobs pass after `d7f52d5`. |
-| BaaRai/ARTEX #1570 | `de3e7ea` | Rebased; report excludes archived findings, Chat Bridge wording reports them as excluded, schema mirrors `findings.archived_at`, archived links keep the flag, mock severity counts update on archive/restore, and `TestTaskReportExcludesArchivedFindings` was added. | Go build and focused tests pass; PostgreSQL tests skip locally without `ARTEX_PG_DSN`. |
-| BaaRai/ARTEX #1577 | `1ba7611` | Rebased; removed the post-publish `SeedGoals` write, persisted queued goals in `tasks.seed_goals`, rejected NUL and control characters, blocked blank goal rows, fixed reducer dirty state on late saves, and gave editor rows stable keys. | Go build, reducer tests, i18n check, `tsc` and Biome pass; PostgreSQL tests skip locally without `ARTEX_PG_DSN`. |
+| BaaRai/ARTEX #1570 | `70e8f6c` | Rebased; report excludes archived findings, Chat Bridge wording reports them as excluded, schema mirrors `findings.archived_at`, archived links keep the flag, task list/detail and archive snapshot mock severity counts derive from active findings, and `TestTaskReportExcludesArchivedFindings` was added. | All CI jobs pass on `70e8f6c1` (go-checks, go tests, govulncheck, shell and web; unrelated path jobs skip). |
+| BaaRai/ARTEX #1577 | `0d79099` | Rebased; removed the post-publish `SeedGoals` write, persisted queued goals in `tasks.seed_goals`, rejected NUL and control characters, blocked blank goal rows, fixed reducer dirty state on late saves, cleared `goalsDirty` only when the save sent goals, added a reducer test for metadata-only saves, and gave editor rows stable keys. | All CI jobs pass on `0d790998` (go-checks, go tests, govulncheck, shell and web; unrelated path jobs skip). |
 | BaaRai/ARTEX #1580 | `d719f44` | Rebased; sanitized holder summaries, anchored the budget banner check to line start, included `mutation_leases` in the fallback envelope, and moved the forged-marker assertions into store-free `TestCheckActiveLeaseForNewIntentNeutralizesForgedHolderSummary` (`d719f44`). | All CI jobs pass (go-checks, go tests, govulncheck and shell; unrelated path jobs skip). |
 | BaaRai/ARTEX #1627 | `f9a31c0` | Rebased; atomic report and URL save, compact list cap of 5 with total and truncated fields, http and https only URL schemes, archive-lock-protected URL writes with `WithEvidenceTx` and `LockFindingEvidenceTx`, JSON decode errors rejected before normalization, and the rollback test submits `# changed report`. Added `TestUpdateFindingReportRejectsInvalidAffectedURLsJSON`. | `go build ./db ./server`, `TestNormalizeAffectedURLs`, `TestFindingDTOAffectedURLs` and `TestUpdateFindingReportRejectsInvalidAffectedURLsJSON` pass; PostgreSQL tests skip locally without `ARTEX_PG_DSN`. |
 | meilisearch-ruby #725 | `4a7f5a2` | Branch head refreshed by repository automation; no actionable review comments remain. Waits on maintainer review. | CI passes. |
@@ -830,7 +830,10 @@ non-ASCII hex input and covered both the short and long forms.
 Checked the four Rust branches on 2026-12-16. None is merged and none has an
 open or closed pull request. All five related issues (#10810, #3154, #1760,
 #2033 and #5798) are still open. No comment asks for an answer, so no comment
-was posted.
+was posted. Keep PR creation and comments for these branches with the author:
+jj `AI_POLICY.md` asks contributors to create pull requests and answer
+feedback themselves, and the fd maintainer asked that AI-generated comments
+not be posted.
 
 Both jj branches were six commits behind `origin/main`. They were rebased onto
 current `main` and force-pushed to the jj fork. The new heads are `ff2c918`
@@ -995,7 +998,7 @@ gem build steam_api_client.gemspec
 ## Open items
 
 - Maintainer review and merge are outside my control.
-- BaaRai/ARTEX #1569, #1570, #1577, #1580 and #1627 are open with `CHANGES_REQUESTED`; the review items are fixed on the branches (heads `d7f52d5`, `de3e7ea`, `1ba7611`, `d719f44`, `f9a31c0`) and replies are posted on every thread. They wait on BaaRai to re-review.
+- BaaRai/ARTEX #1569, #1570, #1577, #1580 and #1627 are open with `CHANGES_REQUESTED`; the review items are fixed on the branches (heads `d7f52d5`, `70e8f6c`, `0d79099`, `d719f44`, `f9a31c0`), all CI jobs pass on every branch, and replies are posted on every thread (the #1569 DirectionProvider thread has a scope reply). They wait on BaaRai to re-review.
 - meilisearch-ruby #725 (`4a7f5a2`) and #726 (`de6a870`) have no actionable review comments; they wait on maintainer review.
 - Bindles/bufferx #45 (`f9604ba`) is a draft and now mergeable (its conflict is resolved). It stays draft until the 8-hour soak with 4 real signed-in, running profiles passes.
 - `redis-rb` #1421 and #1425 merged on 2026-12-17; #1424 is closed. `zed-industries/gpui` #716 merged on 2026-12-17 after approval.
@@ -1026,9 +1029,10 @@ gem build steam_api_client.gemspec
   asked for the json bound, the lockfile line and the changelog move (done;
   merged on 2026-12-15); #198 and #199 were approved, and #199 merged on
   2026-12-14.
-- fd #2259 has a new design on 2026-12-11: `{/}` and `{/.}` use the path when
-  the file name starts with `-`. The design is posted as a PR comment, and the
-  code is pushed. It waits for the maintainer.
+- fd #2259 was closed on 2026-12-11 by the maintainer, who asked that
+  AI-generated comments not be posted on PRs (see fd `CONTRIBUTING.md`). The
+  branch and the `{/}` / `{/.}` design remain on the fork. Do not reopen it or
+  post AI-written text on fd.
 - redis #1420 is closed. The maintainer declined the approach: returning `nil`
   hides a misconfigured pool and changes public behavior. He suggests a README
   note about pub/sub with a connection pool instead. #1421 adds that note and
@@ -1046,7 +1050,10 @@ gem build steam_api_client.gemspec
 - The four Rust branches (copy detection, `jj purge`, fd parallel batch and
   helix conceal) have no pull request yet. All five related issues remain
   open; no review comment needs an answer. Heads and checks are in the
-  16 December Rust branch check section.
+  16 December Rust branch check section. Keep PR creation and discussion for
+  these branches with Bindles: jj `AI_POLICY.md` asks contributors to create
+  pull requests and answer feedback themselves, and the fd maintainer asked
+  that AI-generated comments not be posted.
 - Top follow-ups for those branches: split fd #2033 from #1760 because open
   PRs #2041 and #2061 cover #2033; add Helix conceal queries and empty
   replacements; add Windows fd tests; align `jj purge --ignored` with

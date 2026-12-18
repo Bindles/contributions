@@ -5,7 +5,7 @@ requests with their issue, head commit and diff, and gives notes and check
 results for the pull requests written up below. It is in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-**22 open, 163 merged pull requests** (last check: 2026-12-17, 22:24 UTC).
+**22 open, 163 merged pull requests** (last check: 2026-12-18, 01:50 UTC).
 
 ## Best evidence
 
@@ -40,7 +40,7 @@ results for the pull requests written up below. It is in
   `BaaRai/ARTEX` pull requests under review: #1569 (RTL logical CSS), #1570
   (finding archive), #1577 (template goals), #1580 (lease holder intent
   summary) and #1627 (structured affected URLs). The last review fixes were
-  pushed on 17 December and await re-review.
+  pushed on 17 December, all five have green CI, and they await re-review.
 
 ## Refresh
 
