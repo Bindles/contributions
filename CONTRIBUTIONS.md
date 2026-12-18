@@ -119,7 +119,9 @@ The detail blocks below describe earlier heads. The table above is current.
 ## 17 December pass
 
 All open pull requests were checked against their review comments. Every
-review thread has a reply or a fix on its branch.
+review thread has a reply or a fix on its branch, and all five ARTEX pull
+requests have zero unresolved review threads. Follow-up refinements from
+#1569, #1570 and #1627 are tracked in BaaRai/ARTEX #1674.
 
 | Pull request | Head | What changed on 17 December | Checks |
 |---|---|---|---|
@@ -1006,7 +1008,7 @@ gem build steam_api_client.gemspec
 ## Open items
 
 - Maintainer review and merge are outside my control.
-- BaaRai/ARTEX #1569, #1570, #1577, #1580 and #1627 are open with `CHANGES_REQUESTED`; the review items are fixed on the branches (heads `d7f52d5`, `70e8f6c`, `0d79099`, `d719f44`, `f9a31c0`), all CI jobs pass on every branch, and replies are posted on every thread (the #1569 DirectionProvider thread has a scope reply). They wait on BaaRai to re-review.
+- BaaRai/ARTEX #1569, #1570, #1577, #1580 and #1627 are open with `CHANGES_REQUESTED`; the review items are fixed on the branches (heads `d7f52d5`, `70e8f6c`, `0d79099`, `d719f44`, `f9a31c0`), all CI jobs pass on every branch, and replies are posted on every thread (the #1569 DirectionProvider thread has a scope reply and is resolved), and deferred refinements are tracked in #1674. They wait on BaaRai to re-review.
 - meilisearch-ruby #725 (`4a7f5a2`) and #726 (`de6a870`) have no actionable review comments; they wait on maintainer review.
 - Bindles/bufferx #45 (`f9604ba`) is a draft and now mergeable (its conflict is resolved). It stays draft until the 8-hour soak with 4 real signed-in, running profiles passes.
 - `redis-rb` #1421 and #1425 merged on 2026-12-17; #1424 is closed. `zed-industries/gpui` #716 merged on 2026-12-17 after approval.
