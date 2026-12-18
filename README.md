@@ -5,7 +5,7 @@ requests with their issue, head commit and diff, and gives notes and check
 results for the pull requests written up below. It is in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-**23 open, 163 merged pull requests** (last check: 2026-12-18, 02:15 UTC).
+**23 open, 163 merged pull requests** (last check: 2026-12-18, 02:36 UTC).
 
 ## Best evidence
 
@@ -41,8 +41,8 @@ results for the pull requests written up below. It is in
   (finding archive), #1577 (template goals), #1580 (lease holder intent
   summary) and #1627 (structured affected URLs). The last review fixes were
   pushed on 17 and 18 December, all five have green CI, and they await re-review.
-  Also open: draft `helix-editor/helix` #16566 (opt-in conceal mode; tests
-  pass, UI not yet viewed in a terminal).
+  Also open: draft `helix-editor/helix` #16566 (opt-in conceal mode; local
+  tests pass, no CI checks yet, UI not yet viewed in a terminal).
 
 ## Refresh
 

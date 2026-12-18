@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-18, 02:15 UTC
+Last checked: 2026-12-18, 02:36 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,7 +10,7 @@ the merged and closed pull requests that have notes here, the branches kept
 without a pull request, the checks that were run, and the items still open.
 The profile has other closed work that is not part of this record.
 
-Profile on 2026-12-18, 02:15 UTC: 23 open, 163 merged, and 82 closed
+Profile on 2026-12-18, 02:36 UTC: 23 open, 163 merged, and 82 closed
 without merge. All 23 open pull requests are in the table below.
 
 Rules for new work:
@@ -64,7 +64,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement From<Cow<'static, str>> for Bytes | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked Bytes::try_slice | `b303b97` | 3 files, +82/−8 |
 
-The table lists all 23 open pull requests on the profile on 2026-12-18, 02:15 UTC.
+The table lists all 23 open pull requests on the profile on 2026-12-18, 02:36 UTC.
 Merged and closed pull requests are listed below, with notes for selected work.
 
 ## Merged and closed since 11 December
@@ -849,19 +849,19 @@ passes in both clones.
 The fd branch is based on current `master` and still has two commits. It fixes
 both #1760 and #2033. Two other open pull requests, #2041 and #2061, also fix
 #2033; both conflict with current `master` and neither has a review. The
-helix branch is based on current `master` and has one commit. No language
-ships a `conceal.scm` query yet, so users need a local query file to see
-conceal at work. The helix changes were not viewed in a real terminal.
+helix branch is based on current `master` and has two commits. Upstream has
+no `conceal.scm` query yet; the branch adds a LaTeX query. The helix changes
+were not viewed in a real terminal.
 
-Next steps, in order:
+Next steps from the 16 December check:
 
 1. Split the fd #2033 commit into its own branch before opening a pull
    request, or coordinate with #2041 and #2061. One issue per pull request is
    easier to review.
 2. Add first-party Helix conceal queries for one or two languages and test
-   them with `cargo xtask query-check`.
+   them with `cargo xtask query-check`. (Done in draft PR #16566.)
 3. Allow empty Helix conceal replacements. The query code rejects an empty
-   `conceal` value, so queries cannot hide markup.
+   `conceal` value, so queries cannot hide markup. (Done in draft PR #16566.)
 4. Add Windows or platform-neutral tests for fd parallel batch mode. The new
    integration tests return early on Windows.
 5. Add memory bounds or spooling for fd parallel batch output.
@@ -975,7 +975,7 @@ record does not keep a local clone for every open pull request. The merged and
 closed branches remain on their forks.
 
 The checked working trees are clean. The ARTEX local `main` is at upstream
-`main` (`e9d4217e`); every local branch with unique work is pushed to the fork.
+`main` (`9c5069c6`); every local branch with unique work is pushed to the fork.
 `fix/1295-runner-canceled` is merged in `main` and its remote branch is gone.
 This record is committed and pushed.
 
@@ -1059,12 +1059,14 @@ gem build steam_api_client.gemspec
 - BaaRai/ARTEX #1562 was closed as a duplicate of #1546. The branch
   `fix/1542-claim-heartbeat-expiry` is pushed at `a6afb90`.
 - Three Rust branches (copy detection, `jj purge` and fd parallel batch) have
-  no pull request yet. Helix conceal is draft PR #16566 (`f7ac7d2`). All five
-  related issues remain open; no review comment needs an answer. Heads and
-  checks are in the 16 December Rust branch check section. Keep PR creation
-  and discussion for the jj and fd branches with Bindles: jj `AI_POLICY.md`
-  asks contributors to create pull requests and answer feedback themselves,
-  and the fd maintainer asked that AI-generated comments not be posted.
+  no pull request yet. Helix conceal is draft PR #16566 (`f7ac7d2`); local
+  checks pass, no CI checks have started, and the UI needs a real-terminal
+  check. All five related issues remain open; no review comment needs an
+  answer. Heads and checks are in the 16 December Rust branch check section.
+  Keep PR creation and discussion for the jj and fd branches with Bindles: jj
+  `AI_POLICY.md` asks contributors to create pull requests and answer feedback
+  themselves, and the fd maintainer asked that AI-generated comments not be
+  posted.
 - Top follow-ups for those branches: split fd #2033 from #1760 because open
   PRs #2041 and #2061 cover #2033; add Windows fd tests and memory bounds;
   align `jj purge --ignored` with `jj file track --include-ignored`; view the
