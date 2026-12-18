@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-18, 01:50 UTC
+Last checked: 2026-12-18, 02:15 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,8 +10,8 @@ the merged and closed pull requests that have notes here, the branches kept
 without a pull request, the checks that were run, and the items still open.
 The profile has other closed work that is not part of this record.
 
-Profile on 2026-12-18, 01:50 UTC: 22 open, 163 merged, and 82 closed
-without merge. All 22 open pull requests are in the table below.
+Profile on 2026-12-18, 02:15 UTC: 23 open, 163 merged, and 82 closed
+without merge. All 23 open pull requests are in the table below.
 
 Rules for new work:
 
@@ -52,6 +52,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [359](https://github.com/dtolnay/semver/pull/359) | dtolnay/semver | #322 | Document wildcard aliases in version requirements | `0171187` | 1 file, +3/−1 |
 | [360](https://github.com/dtolnay/semver/pull/360) | dtolnay/semver | — | Document pre-release caveat for partial comparators | `7dd6f07` | 1 file, +18/−0 |
 | [107](https://github.com/fazibear/colorize/pull/107) | fazibear/colorize | #101 | Preserve non-SGR ANSI escape sequences during colorize | `5ffad4a` | 4 files, +40/−3 |
+| [16566](https://github.com/helix-editor/helix/pull/16566) | helix-editor/helix | — | feat: add opt-in conceal mode | `f7ac7d2` | 20 files, +1092/−25 |
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | fix(new): stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
 | [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add render_template client method | `4a7f5a2` | 3 files, +70/−0 |
@@ -63,7 +64,7 @@ Full details are in [Pull request details](#pull-request-details).
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement From<Cow<'static, str>> for Bytes | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked Bytes::try_slice | `b303b97` | 3 files, +82/−8 |
 
-The table lists all 22 open pull requests on the profile on 2026-12-18, 01:50 UTC.
+The table lists all 23 open pull requests on the profile on 2026-12-18, 02:15 UTC.
 Merged and closed pull requests are listed below, with notes for selected work.
 
 ## Merged and closed since 11 December
@@ -130,6 +131,7 @@ requests have zero unresolved review threads. Follow-up refinements from
 | BaaRai/ARTEX #1577 | `0d79099` | Rebased; removed the post-publish `SeedGoals` write, persisted queued goals in `tasks.seed_goals`, rejected NUL and control characters, blocked blank goal rows, fixed reducer dirty state on late saves, cleared `goalsDirty` only when the save sent goals, added a reducer test for metadata-only saves, and gave editor rows stable keys. | All CI jobs pass on `0d790998` (go-checks, go tests, govulncheck, shell and web; unrelated path jobs skip). |
 | BaaRai/ARTEX #1580 | `d719f44` | Rebased; sanitized holder summaries, anchored the budget banner check to line start, included `mutation_leases` in the fallback envelope, and moved the forged-marker assertions into store-free `TestCheckActiveLeaseForNewIntentNeutralizesForgedHolderSummary` (`d719f44`). | All CI jobs pass (go-checks, go tests, govulncheck and shell; unrelated path jobs skip). |
 | BaaRai/ARTEX #1627 | `f9a31c0` | Rebased; atomic report and URL save, compact list cap of 5 with total and truncated fields, http and https only URL schemes, archive-lock-protected URL writes with `WithEvidenceTx` and `LockFindingEvidenceTx`, JSON decode errors rejected before normalization, and the rollback test submits `# changed report`. Added `TestUpdateFindingReportRejectsInvalidAffectedURLsJSON`. | `go build ./db ./server`, `TestNormalizeAffectedURLs`, `TestFindingDTOAffectedURLs` and `TestUpdateFindingReportRejectsInvalidAffectedURLsJSON` pass; PostgreSQL tests skip locally without `ARTEX_PG_DSN`. |
+| helix-editor/helix #16566 | `f7ac7d2` | New draft PR: opt-in conceal mode (#5798), empty replacement hiding and LaTeX conceal query; core conceal tests, fmt and helix-term check pass; UI not viewed in a real terminal. | `cargo test -p helix-core conceal` 5 pass; `cargo fmt --all -- --check`; `cargo check -p helix-term`; LaTeX query loader check passed. |
 | meilisearch-ruby #725 | `4a7f5a2` | Branch head refreshed by repository automation; no actionable review comments remain. Waits on maintainer review. | CI passes. |
 | meilisearch-ruby #726 | `de6a870` | Branch head refreshed by repository automation; no actionable review comments remain. Waits on maintainer review. | CI passes. |
 | Bindles/bufferx #45 | `f9604ba` | Draft T175 soak harness merged current `main`; resolved the `docs/HANDOFF.md` conflict by keeping notes 79, 78 and 77. Stays draft until the 8-hour soak with 4 real signed-in profiles passes. | `node --check tools/soak.js` passes; Actions jobs fail at startup with zero steps on `main` and this branch (pre-existing runner issue). |
@@ -868,13 +870,13 @@ Next steps, in order:
 7. Measure the #10810 reproduction and add a Helix large-file conceal
    benchmark before more optimization.
 
-17 December update: Helix items 2 and 3 are done on `a31a0c9e`. An empty
-`conceal` property now hides text instead of failing query compilation, and the
-branch adds `runtime/queries/latex/conceal.scm` for common math symbols.
-`cargo test -p helix-core conceal` passes 5 tests, `cargo fmt --all -- --check`
-and `cargo check -p helix-term` pass, and a temporary loader test confirmed the
-LaTeX query hides the expected commands. The Helix UI is still not viewed in a
-real terminal.
+17 December update: Helix items 2 and 3 are done on `f7ac7d2` in draft PR
+#16566. An empty `conceal` property now hides text instead of failing query
+compilation, and the branch adds `runtime/queries/latex/conceal.scm` for common
+math symbols. `cargo test -p helix-core conceal` passes 5 tests, `cargo fmt
+--all -- --check` and `cargo check -p helix-term` pass, and a temporary loader
+test confirmed the LaTeX query hides the expected commands. The PR is a draft
+because the Helix UI is still not viewed in a real terminal.
 
 ## Branches without a pull request
 
@@ -883,7 +885,6 @@ real terminal.
 | `bindles/copy-detection-path-filter` | jj-vcs/jj fork | `ff2c918` | upstream `main`, 1 commit | No PR; path filter for copy detection (#10810). 8 files, +420/−75; focused tests pass after rebase |
 | `bindles/jj-purge` | jj-vcs/jj fork | `e056283` | upstream `main`, 1 commit | No PR; add `jj purge` (#3154). 11 files, +1051/−101; 8 tests pass after rebase |
 | `bindles/fd-exec-batch` | sharkdp/fd fork | `1bbc0dc` | upstream `master`, 2 commits | No PR; parallel `--exec-batch` (#1760) and ordered batch commands (#2033). 9 files, +731/−34 |
-| `bindles/helix-conceal` | helix-editor/helix fork | `a31a0c9` | upstream `master`, 2 commits | No PR; conceal mode (#5798), empty replacement hiding and a LaTeX conceal query. 20 files, +1092/−25; core conceal tests pass; UI not viewed in a terminal |
 | `chore/lf-line-endings` | BaaRai/ARTEX fork | `9daf8da` | upstream `main`, 1 commit | Pin Go and web files to LF so gofmt and Biome do not report CRLF on Windows; no PR |
 | `wave/parallel-1` | BaaRai/ARTEX fork | `8068cb4a` | — | Integration snapshots from 15 December for PRs #1403, #1561, #1571 and #995; pushed, no PR |
 | `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
@@ -1057,14 +1058,15 @@ gem build steam_api_client.gemspec
   The merged change has 5 files, +203/−32; the review fixes are in it.
 - BaaRai/ARTEX #1562 was closed as a duplicate of #1546. The branch
   `fix/1542-claim-heartbeat-expiry` is pushed at `a6afb90`.
-- The four Rust branches (copy detection, `jj purge`, fd parallel batch and
-  helix conceal) have no pull request yet. All five related issues remain
-  open; no review comment needs an answer. Heads and checks are in the
-  16 December Rust branch check section. Keep PR creation and discussion for
-  these branches with Bindles: jj `AI_POLICY.md` asks contributors to create
-  pull requests and answer feedback themselves, and the fd maintainer asked
-  that AI-generated comments not be posted.
+- Three Rust branches (copy detection, `jj purge` and fd parallel batch) have
+  no pull request yet. Helix conceal is draft PR #16566 (`f7ac7d2`). All five
+  related issues remain open; no review comment needs an answer. Heads and
+  checks are in the 16 December Rust branch check section. Keep PR creation
+  and discussion for the jj and fd branches with Bindles: jj `AI_POLICY.md`
+  asks contributors to create pull requests and answer feedback themselves,
+  and the fd maintainer asked that AI-generated comments not be posted.
 - Top follow-ups for those branches: split fd #2033 from #1760 because open
   PRs #2041 and #2061 cover #2033; add Windows fd tests and memory bounds;
   align `jj purge --ignored` with `jj file track --include-ignored`; view the
-  Helix conceal UI in a real terminal and measure the #10810 reproduction.
+  Helix conceal UI in a real terminal before marking draft PR #16566 ready;
+  measure the #10810 reproduction.
