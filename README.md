@@ -32,7 +32,7 @@ results for the pull requests written up below. It is in
   `indexmap` #457; `itertools` #1154; plus the earlier `rust-anything` #1541,
   #1542 and #1784, `console` #321, `terminal-table` #155 and three
   documentation fixes in `indicatif`, `dialoguer` and `crossterm`.
-- **Open:** the 22 pull requests open at the last check are listed in
+- **Open:** the 23 pull requests open at the last check are listed in
   [CONTRIBUTIONS.md](CONTRIBUTIONS.md#open-pull-requests). The strongest are
   `rails/importmap-rails` #339 and `tokio-rs/bytes` #881 above,
   `sinatra/sinatra` #2207 (allow any host when host protection is disabled),
@@ -40,7 +40,7 @@ results for the pull requests written up below. It is in
   `BaaRai/ARTEX` pull requests under review: #1569 (RTL logical CSS), #1570
   (finding archive), #1577 (template goals), #1580 (lease holder intent
   summary) and #1627 (structured affected URLs). The last review fixes were
-  pushed on 17 December, all five have green CI, and they await re-review.
+  pushed on 17 and 18 December, all five have green CI, and they await re-review.
   Also open: draft `helix-editor/helix` #16566 (opt-in conceal mode; tests
   pass, UI not yet viewed in a terminal).
 
