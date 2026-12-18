@@ -846,10 +846,11 @@ for copy detection and `e056283` for `jj purge`. After the rebase,
 `test_purge_command` passes 8 tests, and nightly `cargo fmt --all -- --check`
 passes in both clones.
 
-The fd branch is based on current `master` and still has two commits. It fixes
-both #1760 and #2033. Two other open pull requests, #2041 and #2061, also fix
-#2033; both conflict with current `master` and neither has a review. The
-helix branch is based on current `master` and has two commits. Upstream has
+The fd work was later split into two branches based on current `master`; see
+the 18 December fd branch split section below. Two other open pull requests,
+#2041 and #2061, also fix #2033; both conflict with current `master` and
+neither has a review. The helix branch is based on current `master` and has
+two commits. Upstream has
 no `conceal.scm` query yet; the branch adds a LaTeX query. The helix changes
 were not viewed in a real terminal.
 
@@ -857,7 +858,8 @@ Next steps from the 16 December check:
 
 1. Split the fd #2033 commit into its own branch before opening a pull
    request, or coordinate with #2041 and #2061. One issue per pull request is
-   easier to review.
+   easier to review. (Split done; see the fd branch split section. Coordinate
+   with #2041 and #2061 before opening the PR.)
 2. Add first-party Helix conceal queries for one or two languages and test
    them with `cargo xtask query-check`. (Done in draft PR #16566.)
 3. Allow empty Helix conceal replacements. The query code rejects an empty
@@ -878,13 +880,36 @@ math symbols. `cargo test -p helix-core conceal` passes 5 tests, `cargo fmt
 test confirmed the LaTeX query hides the expected commands. The PR is a draft
 because the Helix UI is still not viewed in a real terminal.
 
+## 18 December fd branch split
+
+The fd work was split into two branches based on upstream `master` (`d5e5384`).
+Both are pushed to the sharkdp/fd fork. The old combined head `1bbc0dc` was
+force-pushed away from `bindles/fd-exec-batch`.
+
+- `bindles/fd-exec-batch` (`c90739e`) is for #1760. It adds parallel
+  `--exec-batch` batches with explicit `--threads`, keeps commands in
+  command-line order inside each batch, and buffers each batch's output.
+  Parallel tests are on this branch.
+- `bindles/fd-exec-batch-order` (`8ec28c2`) is for #2033. It flushes every
+  batch command together at shared batch-size and argument-size limits, so
+  commands stay in command-line order for each batch. It documents the order
+  and includes the serial order tests. It does not include the parallel work.
+
+Checks on both branches: `cargo fmt --all -- --check` and `git diff --check`
+pass. `cargo test --bin fd` passes on each branch (169 tests on the #1760
+branch, 168 tests on the #2033 branch). The integration test target compiles
+on both. The Unix integration tests return early on Windows. Manual runs of
+the built binary on Windows show paired output for two batch commands. No PRs
+or comments were posted for #2041 or #2061.
+
 ## Branches without a pull request
 
 | Branch | Repository | Head | Base | Content |
 |---|---|---|---|---|
 | `bindles/copy-detection-path-filter` | jj-vcs/jj fork | `ff2c918` | upstream `main`, 1 commit | No PR; path filter for copy detection (#10810). 8 files, +420/−75; focused tests pass after rebase |
 | `bindles/jj-purge` | jj-vcs/jj fork | `e056283` | upstream `main`, 1 commit | No PR; add `jj purge` (#3154). 11 files, +1051/−101; 8 tests pass after rebase |
-| `bindles/fd-exec-batch` | sharkdp/fd fork | `1bbc0dc` | upstream `master`, 2 commits | No PR; parallel `--exec-batch` (#1760) and ordered batch commands (#2033). 9 files, +731/−34 |
+| `bindles/fd-exec-batch` | sharkdp/fd fork | `c90739e` | upstream `master`, 1 commit | No PR; parallel `--exec-batch` (#1760). 9 files, +680/−26; 169 unit tests pass, integration target compiles |
+| `bindles/fd-exec-batch-order` | sharkdp/fd fork | `8ec28c2` | upstream `master`, 1 commit | No PR; `--exec-batch` command order (#2033). 5 files, +238/−27; 168 unit tests pass, integration target compiles |
 | `chore/lf-line-endings` | BaaRai/ARTEX fork | `9daf8da` | upstream `main`, 1 commit | Pin Go and web files to LF so gofmt and Biome do not report CRLF on Windows; no PR |
 | `wave/parallel-1` | BaaRai/ARTEX fork | `8068cb4a` | — | Integration snapshots from 15 December for PRs #1403, #1561, #1571 and #995; pushed, no PR |
 | `bindles/xsv-polish` | BurntSushi/xsv fork | `df149cd` | upstream `master`, 13 commits | No PR, upstream unmaintained. README rewrite, `BLOG.md`, docs test, stats fix; 451 tests pass |
@@ -1058,17 +1083,21 @@ gem build steam_api_client.gemspec
   The merged change has 5 files, +203/−32; the review fixes are in it.
 - BaaRai/ARTEX #1562 was closed as a duplicate of #1546. The branch
   `fix/1542-claim-heartbeat-expiry` is pushed at `a6afb90`.
-- Three Rust branches (copy detection, `jj purge` and fd parallel batch) have
-  no pull request yet. Helix conceal is draft PR #16566 (`f7ac7d2`); local
-  checks pass, no CI checks have started, and the UI needs a real-terminal
-  check. All five related issues remain open; no review comment needs an
-  answer. Heads and checks are in the 16 December Rust branch check section.
-  Keep PR creation and discussion for the jj and fd branches with Bindles: jj
-  `AI_POLICY.md` asks contributors to create pull requests and answer feedback
-  themselves, and the fd maintainer asked that AI-generated comments not be
-  posted.
-- Top follow-ups for those branches: split fd #2033 from #1760 because open
-  PRs #2041 and #2061 cover #2033; add Windows fd tests and memory bounds;
+- Four Rust branches (copy detection, `jj purge`, fd parallel batch and fd
+  batch order) have no pull request yet. Helix conceal is draft PR #16566
+  (`f7ac7d2`); local checks pass, no CI checks have started, and the UI needs
+  a real-terminal check. All five related issues remain open; no review
+  comment needs an answer. Heads and checks are in the 16 December Rust branch
+  check and 18 December fd branch split sections. Keep PR creation and
+  discussion for the jj and fd branches with Bindles: jj `AI_POLICY.md` asks
+  contributors to create pull requests and answer feedback themselves, and
+  the fd maintainer asked that AI-generated comments not be posted.
+- The fd work is split: `bindles/fd-exec-batch` (`c90739e`) covers #1760 and
+  `bindles/fd-exec-batch-order` (`8ec28c2`) covers #2033. Both are based on
+  upstream `master` and pushed to the fd fork. No PRs #2041 or #2061 were
+  changed and no comments were posted.
+- Top follow-ups for those branches: coordinate with open PRs #2041 and #2061
+  before opening the fd #2033 PR; add Windows fd tests and memory bounds;
   align `jj purge --ignored` with `jj file track --include-ignored`; view the
   Helix conceal UI in a real terminal before marking draft PR #16566 ready;
   measure the #10810 reproduction.
