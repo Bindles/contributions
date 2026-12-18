@@ -954,7 +954,9 @@ Rust branches:
   Coordinate before opening the #2033 PR.
 - The old combined fd head `1bbc0dc` is no longer on a fork branch. Its changes
   are in the two fd branches, and the local object is still in the reflog. No
-  unique code was lost.
+  unique code was lost. The older local snapshot `pr2259` (`bdee827`, before the
+  redesign) had no remote ref; it is now preserved on the fd fork as
+  `archive/fd-pr2259-old-design`.
 - Closed PR #2259 keeps its branch `bindles/fd-exec-dash-basename` (`438aac8`)
   on the fd fork. Closed `laravel/rust` #216 is unmerged since 15 December; its
   work remains in `work/laravel-rust` and on the fork. The separate local
