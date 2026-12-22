@@ -1,7 +1,7 @@
 # Open-source contribution record
 
 Author: Bindles <bindlez@gmail.com>
-Last checked: 2026-12-18, 17:59 UTC
+Last checked: 2026-12-22, 18:49 UTC
 GitHub account: [Bindles](https://github.com/Bindles)
 Repository: https://github.com/Bindles/contributions
 
@@ -10,8 +10,8 @@ the merged and closed pull requests that have notes here, the branches kept
 without a pull request, the checks that were run, and the items still open.
 The profile has other closed work that is not part of this record.
 
-Profile on 2026-12-18, 17:59 UTC: 33 open, 163 merged, and 82 closed
-without merge. All 33 open pull requests are in the table below.
+Profile on 2026-12-22, 18:49 UTC: 63 open, 169 merged, and 85 closed
+without merge. All 63 open pull requests are in the table below.
 
 Rules for new work:
 
@@ -40,12 +40,13 @@ Full details are in [Pull request details](#pull-request-details).
 
 | # | Repository | Issue | Change | Head | Diff |
 |---|---|---|---|---|---|
-| [1569](https://github.com/BaaRai/ARTEX/pull/1569) | BaaRai/ARTEX | #1527 | fix(web): use logical CSS utilities for RTL support | `d7f52d5` | 94 files, +567/−378 |
 | [1570](https://github.com/BaaRai/ARTEX/pull/1570) | BaaRai/ARTEX | #1522 | feat(findings): archive and restore findings | `70e8f6c` | 28 files, +828/−84 |
 | [1577](https://github.com/BaaRai/ARTEX/pull/1577) | BaaRai/ARTEX | #1403 | feat(templates): seed deterministic goals from Task Templates (#1403) | `0d79099` | 33 files, +1566/−104 |
-| [1580](https://github.com/BaaRai/ARTEX/pull/1580) | BaaRai/ARTEX | #1194 | fix(intercept): show holder intent summary in lease conflicts (#1194) | `d719f44` | 12 files, +860/−23 |
-| [1627](https://github.com/BaaRai/ARTEX/pull/1627) | BaaRai/ARTEX | #1521 | feat(findings): add structured affected URLs | `f9a31c0` | 20 files, +1152/−67 |
+| [1580](https://github.com/BaaRai/ARTEX/pull/1580) | BaaRai/ARTEX | #1194 | fix(intercept): show holder intent summary in lease conflicts (#1194) | `ac90ca7` | 12 files, +875/−23 |
+| [1627](https://github.com/BaaRai/ARTEX/pull/1627) | BaaRai/ARTEX | #1521 | feat(findings): add structured affected URLs | `6b098cc` | 21 files, +1244/−80 |
 | [45](https://github.com/Bindles/bufferx/pull/45) | Bindles/bufferx | — | T175: add safe isolated soak harness | `f9604ba` | 2 files, +925/−0 |
+| [2](https://github.com/Bindles/iron/pull/2) | Bindles/iron | — | Iron 2.0 roadmap pass and Go parity | `da1ad72` | 579 files, +159794/−3705 |
+| [1](https://github.com/Bindles/ironauth/pull/1) | Bindles/ironauth | — | Add scoped auth envelope and one-use TOTP replay guard | `63afe8a` | 29 files, +3635/−418 |
 | [554](https://github.com/bkeepers/dotenv/pull/554) | bkeepers/dotenv | #530 | Preserve quoted variable values in command substitutions | `94ebf77` | 3 files, +28/−4 |
 | [357](https://github.com/dtolnay/semver/pull/357) | dtolnay/semver | #354 | Document Comparator invariants | `0d28687` | 1 file, +11/−0 |
 | [358](https://github.com/dtolnay/semver/pull/358) | dtolnay/semver | #326 | Implement PartialEq and Eq for Error | `60f5626` | 3 files, +26/−0 |
@@ -55,26 +56,55 @@ Full details are in [Pull request details](#pull-request-details).
 | [16566](https://github.com/helix-editor/helix/pull/16566) | helix-editor/helix | — | feat: add opt-in conceal mode | `f7ac7d2` | 20 files, +1092/−25 |
 | [10079](https://github.com/jekyll/jekyll/pull/10079) | jekyll/jekyll | #9627 | Inject LiveReload into pages without a head tag | `007d992` | 2 files, +45/−4 |
 | [10080](https://github.com/jekyll/jekyll/pull/10080) | jekyll/jekyll | #10012 | fix(new): stop using deprecated Gemfile platform names | `b79fb28` | 3 files, +11/−3 |
+| [10096](https://github.com/jekyll/jekyll/pull/10096) | jekyll/jekyll | #9638 | docs: document local test dependencies and common issues | `c50c165` | 2 files, +38/−0 |
+| [10097](https://github.com/jekyll/jekyll/pull/10097) | jekyll/jekyll | #8091 | Add Cache API tutorial to menu and refresh it | `b293463` | 3 files, +88/−44 |
 | [301](https://github.com/matklad/once_cell/pull/301) | matklad/once_cell | #289 | Document no_std support in the README | `1f16ed2` | 1 file, +15/−0 |
-| [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add render_template client method | `4a7f5a2` | 3 files, +70/−0 |
-| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign keys settings methods | `de6a870` | 5 files, +177/−34 |
-| [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `c94370e` | 11 files, +259/−29 |
-| [340](https://github.com/rails/importmap-rails/pull/340) | rails/importmap-rails | #286 | Document importmap pin paths and package specifiers | `c74315b` | 1 file, +31/−0 |
-| [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `d214a7d` | 1 file, +10/−0 |
+| [725](https://github.com/meilisearch/meilisearch-ruby/pull/725) | meilisearch/meilisearch-ruby | #703 | Add render_template client method | `f89b7d4` | 3 files, +87/−0 |
+| [726](https://github.com/meilisearch/meilisearch-ruby/pull/726) | meilisearch/meilisearch-ruby | #707 | Add foreign keys settings methods | `db15de1` | 6 files, +243/−34 |
+| [735](https://github.com/meilisearch/meilisearch-ruby/pull/735) | meilisearch/meilisearch-ruby | #694 | Document search limit behavior with client-side filtering | `977a761` | 2 files, +20/−0 |
+| [339](https://github.com/rails/importmap-rails/pull/339) | rails/importmap-rails | #292 | Respect additional importmap paths in CLI commands | `2fd2a8b` | 12 files, +261/−29 |
+| [342](https://github.com/rails/importmap-rails/pull/342) | rails/importmap-rails | #319 | Sanitize vendored filenames for package imports | `5343685` | 3 files, +29/−1 |
+| [343](https://github.com/rails/importmap-rails/pull/343) | rails/importmap-rails | #293 | Detect outdated versions for specific file pins | `e7b2b6e` | 3 files, +78/−8 |
+| [344](https://github.com/rails/importmap-rails/pull/344) | rails/importmap-rails | #276 | Reject dot-relative pin paths and name missing pins in warnings | `3469159` | 2 files, +41/−5 |
+| [627](https://github.com/rails/jbuilder/pull/627) | rails/jbuilder | #428 | Document callable key format examples | `efa97a0` | 1 file, +9/−1 |
+| [628](https://github.com/rails/jbuilder/pull/628) | rails/jbuilder | #454 | Strip UTF-8 BOM from jbuilder templates | `3fdd29f` | 2 files, +6/−0 |
+| [629](https://github.com/rails/jbuilder/pull/629) | rails/jbuilder | #493 | Add regression tests for serializing classes | `f57614c` | 2 files, +10/−0 |
+| [294](https://github.com/rails/propshaft/pull/294) | rails/propshaft | #257 | Resolve absolute sourceMappingURL URLs | `7d0a6e6` | 10 files, +67/−11 |
+| [60816](https://github.com/rails/rails/pull/60816) | rails/rails | #34964 | Avoid validating and saving records twice in cyclic autosave associations | `7c7ee37` | 2 files, +69/−2 |
+| [60819](https://github.com/rails/rails/pull/60819) | rails/rails | #38707 | Persist user-assigned values equal to type defaults on non-null columns without defaults | `686beb5` | 3 files, +29/−0 |
+| [60820](https://github.com/rails/rails/pull/60820) | rails/rails | #44479 | Update touch attributes in memory when incrementing with touch | `5f12532` | 3 files, +31/−1 |
+| [60823](https://github.com/rails/rails/pull/60823) | rails/rails | #32912 | Fix polymorphic_name for subclasses that are not using STI | `c620419` | 2 files, +63/−1 |
+| [60824](https://github.com/rails/rails/pull/60824) | rails/rails | #32803 | Wrap has_and_belongs_to_many *_ids attributes in wrap_parameters | `11eaff5` | 2 files, +23/−0 |
+| [60825](https://github.com/rails/rails/pull/60825) | rails/rails | #50645 | Don't assign array where values from through scope to new join records | `f2d0089` | 2 files, +20/−0 |
+| [60827](https://github.com/rails/rails/pull/60827) | rails/rails | #46684 | Fix YAML serialized Hash attributes raising Psych::DisallowedClass when assigned a HashWithIndifferentAccess | `545b3ef` | 2 files, +17/−0 |
+| [60828](https://github.com/rails/rails/pull/60828) | rails/rails | #17887 | Evaluate through association source scopes with the through record | `d0d5a8e` | 2 files, +56/−1 |
+| [60830](https://github.com/rails/rails/pull/60830) | rails/rails | #42716 | Fix preloading scoped has_one through associations across databases | `bac042c` | 2 files, +21/−0 |
+| [60834](https://github.com/rails/rails/pull/60834) | rails/rails | #41010 | Avoid join alias collision with joined table names | `3a2a0c7` | 2 files, +30/−0 |
+| [60863](https://github.com/rails/rails/pull/60863) | rails/rails | #51570 | Make update in a migration change irreversible | `4fbd6cb` | 3 files, +32/−1 |
+| [60864](https://github.com/rails/rails/pull/60864) | rails/rails | #60240 | Return original encrypted case only when it matches the stored value | `e802fd3` | 2 files, +19/−1 |
 | [565](https://github.com/rails/sprockets-rails/pull/565) | rails/sprockets-rails | #519 | Warn when no asset resolver is configured | `f2d65c6` | 14 files, +71/−5 |
 | [567](https://github.com/rails/sprockets-rails/pull/567) | rails/sprockets-rails | #496 | Fix sourceMappingURL false positives for inline source maps and .map paths | `b1ab6e5` | 2 files, +27/−1 |
-| [568](https://github.com/rails/sprockets-rails/pull/568) | rails/sprockets-rails | #398 | Clarify config.assets.resolve_with defaults | `a32d7d2` | 1 file, +8/−7 |
-| [1436](https://github.com/redis/redis-rb/pull/1436) | redis/redis-rb | #1426 | Pass inherit_socket to transport config and support Sentinel | `14d14a6` | 3 files, +66/−10 |
-| [1437](https://github.com/redis/redis-rb/pull/1437) | redis/redis-rb | #1427 | Map all redis-client timeout errors to Redis::TimeoutError | `2ba18a9` | 3 files, +35/−0 |
-| [1438](https://github.com/redis/redis-rb/pull/1438) | redis/redis-rb | #1428 | Translate subscription socket errors and support connected? while subscribed | `4ce9980` | 4 files, +105/−1 |
-| [1439](https://github.com/redis/redis-rb/pull/1439) | redis/redis-rb | #1429 | Accept splatted keys in zunionstore, zinterstore and zdiffstore | `6d0054e` | 3 files, +35/−4 |
-| [1440](https://github.com/redis/redis-rb/pull/1440) | redis/redis-rb | #1430 | Add LPOS wrapper on Redis and Redis::Distributed | `9682d2b` | 5 files, +73/−0 |
-| [1441](https://github.com/redis/redis-rb/pull/1441) | redis/redis-rb | #1431 | Track selected database and default typed keyspace subscriptions to it | `a271260` | 6 files, +302/−25 |
+| [569](https://github.com/rails/sprockets-rails/pull/569) | rails/sprockets-rails | #548 | Treat non-precompiled assets as not found for asset resolvers | `091e4bb` | 3 files, +12/−2 |
+| [570](https://github.com/rails/sprockets-rails/pull/570) | rails/sprockets-rails | #512 | Register asset URL postprocessor after config initializers | `1d2769e` | 2 files, +21/−1 |
+| [1436](https://github.com/redis/redis-rb/pull/1436) | redis/redis-rb | #1426 | Pass inherit_socket to transport config and support Sentinel | `801a440` | 5 files, +76/−22 |
+| [1437](https://github.com/redis/redis-rb/pull/1437) | redis/redis-rb | #1427 | Map all redis-client timeout errors to Redis::TimeoutError | `48e4753` | 7 files, +93/−0 |
+| [1438](https://github.com/redis/redis-rb/pull/1438) | redis/redis-rb | #1428 | Translate subscription socket errors and support connected? while subscribed | `3ab8768` | 6 files, +80/−1 |
+| [1439](https://github.com/redis/redis-rb/pull/1439) | redis/redis-rb | #1429 | Accept splatted keys in zunionstore, zinterstore and zdiffstore | `88d7399` | 5 files, +112/−5 |
+| [1440](https://github.com/redis/redis-rb/pull/1440) | redis/redis-rb | #1430 | Add LPOS wrapper on Redis and Redis::Distributed | `9fdbd7d` | 5 files, +99/−0 |
+| [1442](https://github.com/redis/redis-rb/pull/1442) | redis/redis-rb | #1431 | Default typed keyspace subscriptions to the client's configured database | `3f000fa` | 4 files, +151/−22 |
+| [1443](https://github.com/redis/redis-rb/pull/1443) | redis/redis-rb | #955 | Support unwatch in cluster mode | `53841da` | 5 files, +61/−5 |
+| [799](https://github.com/ruby/rake/pull/799) | ruby/rake | #364 | Show output redirection in verbose sh command echo | `7dd1491` | 2 files, +147/−7 |
 | [2207](https://github.com/sinatra/sinatra/pull/2207) | sinatra/sinatra | #2106 | Allow any host when protection is disabled | `772b44e` | 4 files, +45/−0 |
+| [2215](https://github.com/sinatra/sinatra/pull/2215) | sinatra/sinatra | #2208 | Disable legacy XSS filter by default in XSSHeader | `bc3201c` | 4 files, +45/−12 |
+| [2216](https://github.com/sinatra/sinatra/pull/2216) | sinatra/sinatra | #1869 | Convert Rack::BadRequest errors to Sinatra::BadRequest | `c68cbe7` | 3 files, +36/−0 |
+| [2217](https://github.com/sinatra/sinatra/pull/2217) | sinatra/sinatra | #2011 | Support Forwarded header in IPSpoofing | `3c34efe` | 3 files, +27/−2 |
 | [879](https://github.com/tokio-rs/bytes/pull/879) | tokio-rs/bytes | #861 | Implement From<Cow<'static, str>> for Bytes | `3067a18` | 2 files, +20/−1 |
 | [881](https://github.com/tokio-rs/bytes/pull/881) | tokio-rs/bytes | #807 | Add checked Bytes::try_slice | `b303b97` | 3 files, +82/−8 |
+| [822](https://github.com/zed-industries/gpui/pull/822) | zed-industries/gpui | #239 | gpui_platform_windows: Scroll one page for the page-scroll wheel setting | `9de330e` | 3 files, +80/−14 |
+| [823](https://github.com/zed-industries/gpui/pull/823) | zed-industries/gpui | #172 | gpui_platform_windows: Skip the legacy accent for transparent windows | `167c3d1` | 2 files, +28/−7 |
+| [824](https://github.com/zed-industries/gpui/pull/824) | zed-industries/gpui | #515 | gpui_platform_windows: Discard pending foreground tasks on shutdown | `97f152e` | 3 files, +35/−1 |
 
-The table lists all 33 open pull requests on the profile on 2026-12-18, 17:59 UTC.
+The table lists all 63 open pull requests on the profile on 2026-12-22, 18:49 UTC.
 Merged and closed pull requests are listed below, with notes for selected work.
 
 ## Merged and closed since 11 December

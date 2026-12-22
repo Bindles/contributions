@@ -5,7 +5,7 @@ requests with their issue, head commit and diff, and gives notes and check
 results for the pull requests written up below. It is in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-**33 open, 163 merged pull requests** (last check: 2026-12-18, 17:59 UTC).
+**63 open, 169 merged pull requests** (last check: 2026-12-22, 18:49 UTC).
 
 ## Best evidence
 
